@@ -35,6 +35,48 @@ python3 -m venv .venv
 
 **默认配置开箱即用**，不需要创建任何配置文件即可运行。执行 `ota doctor` 可查看当前 Python 虚拟环境、运行目录、缓存环境变量与适配器状态（只读检查）。
 
+### Windows 免安装版下载与使用
+
+Windows 10 / 11（x64）用户如果不想安装 Python，可以直接从 [Releases 页面](https://github.com/kkbbgg/OtaAtlas/releases/latest) 下载免安装版本。两种发行形态功能完全一致，只是把命令入口从 `ota` 换成 `OtaAtlas.exe`：
+
+| 形态 | 文件名 | 体积 | 适用场景与特点 |
+|---|---|---|---|
+| 单文件版 | `OtaAtlas-0.1.0-windows-x64.exe` | 约 21.3 MiB | 单文件即拷即用，适合 U 盘携带或临时使用；每次启动需自解压依赖到系统临时目录，冷启动约 1.9 秒 |
+| 目录压缩包版 | `OtaAtlas-0.1.0-windows-x64.zip` | 约 21.2 MiB | 启动更快（约 0.9 秒），适合放在固定文件夹长期使用；**必须完整解压整个压缩包**，保持 `OtaAtlas.exe` 与 `_internal/` 目录在一起，不能单独把 exe 拖出来运行 |
+
+双击不带参数运行 `OtaAtlas.exe` 会打印帮助信息并等待按回车键退出，不会一闪而过。在 PowerShell 或 CMD 中的常用命令示例（后续章节中的 `ota` 均可直接替换为 `OtaAtlas.exe`）：
+
+```powershell
+# 1. 查看运行环境、数据目录与适配器状态
+.\OtaAtlas.exe doctor
+
+# 2. 离线搜索机型目录
+.\OtaAtlas.exe devices --search "一加Ace3Pro"
+
+# 3. 只读列出收录的版本与官方链接（不下载 ROM）
+.\OtaAtlas.exe download --device "ace3pro" --list-versions -n 0
+
+# 4. 远程提取最新包中的 boot.img（仅下载所需数据块，不下整包）
+.\OtaAtlas.exe extract --device "一加 Ace 3 Pro" -p boot
+```
+
+- **默认数据落盘位置**：所有运行数据默认生成在 **`OtaAtlas.exe` 所在目录**（而不是当前终端路径）：
+  - `downloads/`：整包下载保存目录；
+  - `extracted/`：分区镜像默认输出目录；
+  - `var/`：本地 SQLite 缓存与历史库（写盘前自动脱敏）；
+  - `logs/`：本地运行日志；
+  - `config/config.toml`：可选自定义配置文件（不存在时自动使用默认配置）。
+  - 若 `OtaAtlas.exe` 所在目录没有写入权限（例如放在受系统保护的目录中），会自动回退到 `%LOCALAPPDATA%\OtaAtlas`；也可以通过环境变量 `OTA_ATLAS_HOME` 指定任意目录。
+- **卸载与彻底清理**：免安装版为纯绿色软件，不写注册表。不再需要时，直接删除整个软件文件夹（包含解压出的 `_internal/` 以及生成的 `downloads/`、`extracted/`、`var/`、`logs/`）即可；如果曾因目录不可写触发过回退，再一并删除 `%LOCALAPPDATA%\OtaAtlas`。若下载的 ROM 放在了自定义目录，请单独清理对应的大体积文件。
+- **SmartScreen 提示与哈希校验**：本软件未购买商业代码签名证书，首次运行若弹出「Windows 已保护你的电脑」，点击「更多信息」→「仍要运行」即可。建议下载后对照 Release 页面的 `SHA256SUMS.txt` 核验文件完整性：
+
+  ```powershell
+  Get-FileHash .\OtaAtlas-0.1.0-windows-x64.exe -Algorithm SHA256
+  Get-FileHash .\OtaAtlas-0.1.0-windows-x64.zip -Algorithm SHA256
+  ```
+
+- **交互确认与脚本调用**：在交互式终端里使用 `--device` 模糊匹配机型时，程序会列出候选并等待你确认；在批处理脚本或非交互环境中，确认首选候选后请加 `--yes`（只读的 `--list-versions` 始终免确认）。
+
 ### 30 秒跑通
 
 下面 4 条命令覆盖了最常见的使用方式（未激活虚拟环境时可将 `ota` 换成 `python -m ota_atlas`）：
@@ -56,6 +98,7 @@ ota download --device "一加 Ace 3 Pro"
 **目录导航**
 
 - [快速上手与安装](#快速上手与安装)
+- [Windows 免安装版下载与使用](#windows-免安装版下载与使用)
 - [命令总纲（先看大纲速查）](#命令总纲)
 - [常用组合场景（6 条端到端流水线）](#常用组合场景)
 - [命令详细手册（参数与边界详解）](#命令详细手册)

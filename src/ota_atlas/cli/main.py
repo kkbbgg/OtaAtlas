@@ -59,7 +59,20 @@ _CAP_LABELS = {Capability.SEARCH: "查询", Capability.RESOLVE: "解析", Capabi
 def _print_json(data: Any) -> None:
     if hasattr(data, "model_dump"):
         data = data.model_dump(mode="json")
-    print(json.dumps(data, ensure_ascii=False, indent=2, default=str))
+    text = json.dumps(data, ensure_ascii=False, indent=2, default=str) + "\n"
+    stream = sys.stdout
+    # When piped or redirected to a file on Windows, sys.stdout defaults to the
+    # locale codepage (gbk / cp1252), which produces non-UTF-8 JSON files that
+    # standard parsers reject, or raises UnicodeEncodeError on cp1252. Emit UTF-8
+    # bytes on non-TTY streams, while keeping native console writes on real TTYs
+    # (WindowsConsoleIO writes UTF-16 via Win32) and StringIO/capsys-like objects.
+    buffer = getattr(stream, "buffer", None)
+    is_tty = bool(stream.isatty()) if hasattr(stream, "isatty") else False
+    if buffer is not None and not is_tty:
+        buffer.write(text.encode("utf-8"))
+        buffer.flush()
+    else:
+        stream.write(text)
 
 
 @contextmanager

@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import os
+import sys
 import tomllib
+import uuid
+from functools import lru_cache
 from pathlib import Path
 
 from pydantic import BaseModel, Field
@@ -11,19 +14,96 @@ from pydantic import BaseModel, Field
 PROJECT_ROOT_MARKER = "pyproject.toml"
 
 
-def default_root() -> Path:
-    """Resolve the project root.
+def is_frozen() -> bool:
+    """Return True when running inside a frozen executable (e.g. PyInstaller)."""
+    return bool(getattr(sys, "frozen", False))
 
-    Priority: ``OTA_ATLAS_HOME`` env var -> project root next to the package
-    (editable install) -> current working directory. Nothing is written here.
+
+def _fallback_user_root() -> Path:
+    """Per-user writable data root used when the executable directory is read-only."""
+    local_appdata = os.environ.get("LOCALAPPDATA")
+    if local_appdata:
+        return Path(local_appdata).expanduser().resolve() / "OtaAtlas"
+    return (Path.home() / ".local" / "share" / "OtaAtlas").resolve()
+
+
+@lru_cache(maxsize=32)
+def _directory_writable(dir_str: str) -> bool:
+    """Probe real write permission with a transient tiny file (leaves nothing behind).
+
+    Uses a single direct ``os.open`` per attempt instead of ``tempfile``: on Windows,
+    ``tempfile`` retries ``PermissionError`` whenever ``os.access(dir, W_OK)`` is True,
+    which loops practically forever on directories whose ACL denies write access.
+    """
+    target = Path(dir_str)
+    probe_parent = target if target.is_dir() else None
+    if probe_parent is None:
+        for parent in target.parents:
+            if parent.exists():
+                probe_parent = parent if parent.is_dir() else parent.parent
+                break
+    if probe_parent is None:
+        return False
+    for _ in range(3):
+        probe = probe_parent / f".ota_wtest_{uuid.uuid4().hex}"
+        fd: int | None = None
+        created = False
+        try:
+            fd = os.open(str(probe), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            created = True
+            os.write(fd, b"0")
+            return True
+        except FileExistsError:
+            continue
+        except OSError:
+            return False
+        finally:
+            if fd is not None:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+            if created:
+                try:
+                    os.unlink(str(probe))
+                except OSError:
+                    pass
+    return False
+
+
+def default_root() -> Path:
+    """Resolve the writable runtime root.
+
+    Priority: ``OTA_ATLAS_HOME`` env var -> for frozen executables the directory
+    containing the executable (falling back to ``%LOCALAPPDATA%/OtaAtlas`` when
+    read-only) -> project root next to the package (editable install) -> current
+    working directory.
     """
     env = os.environ.get("OTA_ATLAS_HOME")
     if env:
         return Path(env).expanduser().resolve()
+    if is_frozen():
+        exe_dir = Path(sys.executable).resolve().parent
+        if _directory_writable(str(exe_dir)):
+            return exe_dir
+        return _fallback_user_root()
     candidate = Path(__file__).resolve().parents[3]
     if (candidate / PROJECT_ROOT_MARKER).exists():
         return candidate
     return Path.cwd()
+
+
+def _frozen_data_candidates() -> list[Path]:
+    """Bundled ``data/`` locations for frozen executables (onefile and onedir)."""
+    candidates: list[Path] = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.append(Path(meipass).resolve() / "data")
+    exe_dir = Path(sys.executable).resolve().parent
+    internal_data = (exe_dir / "_internal" / "data").resolve()
+    if internal_data not in candidates:
+        candidates.append(internal_data)
+    return candidates
 
 
 def _contains_readonly_data(data_dir: Path) -> bool:
@@ -42,10 +122,11 @@ def default_data_dir() -> Path:
     Priority:
     1. ``<OTA_ATLAS_HOME>/data`` when it explicitly contains non-empty datasets
        (allows callers to override the bundled catalog via their runtime home);
-    2. ``data/`` next to the package checkout root (works even when ``OTA_ATLAS_HOME``
-       points to an empty runtime directory);
+    2. For frozen executables: bundled ``data/`` inside ``sys._MEIPASS`` or
+       ``<exe_dir>/_internal``; for source runs: ``data/`` next to the checkout root
+       (works even when ``OTA_ATLAS_HOME`` points to an empty runtime directory);
     3. ``<cwd>/data`` when it contains non-empty datasets (e.g. non-editable runs);
-    4. Fallback to the package checkout ``data/`` path when no candidate is populated.
+    4. Fallback to the first bundled/checkout ``data/`` path when none is populated.
 
     This function is read-only and never creates directories.
     """
@@ -54,6 +135,15 @@ def default_data_dir() -> Path:
         home_data = Path(env).expanduser().resolve() / "data"
         if _contains_readonly_data(home_data):
             return home_data
+    if is_frozen():
+        frozen_candidates = _frozen_data_candidates()
+        for cand in frozen_candidates:
+            if _contains_readonly_data(cand):
+                return cand
+        cwd_data = Path.cwd() / "data"
+        if _contains_readonly_data(cwd_data):
+            return cwd_data
+        return frozen_candidates[0]
     checkout_data = Path(__file__).resolve().parents[3] / "data"
     if _contains_readonly_data(checkout_data):
         return checkout_data

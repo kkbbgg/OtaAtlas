@@ -633,7 +633,7 @@ class LatestPackageResolver:
     def _load_snapshot_data(self) -> dict[str, Any]:
         path = self.snapshot_path
         if not path.exists():
-            fallback = Path(__file__).resolve().parents[3] / "data" / "latest_snapshot.json"
+            fallback = default_data_dir() / "latest_snapshot.json"
             if fallback.exists():
                 path = fallback
         if not path.exists():
