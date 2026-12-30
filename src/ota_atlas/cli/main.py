@@ -277,7 +277,7 @@ def query_cmd(
     )
 
 
-@app.command("search")
+@app.command("search", hidden=True)
 def search_cmd(
     brand: str = typer.Option(..., "--brand", "-b", help="品牌：oppo / oneplus / realme / xiaomi / redmi"),
     model: str = typer.Option(..., "--model", "-m", help="机型代号，例如 houji / PJZ110 / RMX3706"),
@@ -290,7 +290,7 @@ def search_cmd(
     no_cache: bool = typer.Option(False, "--no-cache", help="不读取缓存"),
     json_output: bool = typer.Option(False, "--json", help="以 JSON 输出"),
 ) -> None:
-    """查询官方公开稳定版全量包（ota query 的别名，参数与行为完全一致）。"""
+    """ota query 的兼容别名（不在帮助列表展示，参数与行为与 query 完全一致）。"""
     _run_query(
         brand=brand,
         model=model,

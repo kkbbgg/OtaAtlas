@@ -142,5 +142,9 @@ def test_search_alias_and_query_help(monkeypatch, tmp_path):
         assert result.exit_code == 0, result.output
     top = runner.invoke(app, ["--help"])
     assert top.exit_code == 0
-    for name in ("query", "search", "resolve", "download"):
-        assert name in _strip_ansi(top.output)
+    top_text = _strip_ansi(top.output)
+    for name in ("query", "resolve", "download"):
+        assert name in top_text
+    # `search` is a hidden compatibility alias: still callable, but not listed in top-level command rows.
+    command_rows = [line for line in top_text.splitlines() if line.strip("│ ").startswith("search ")]
+    assert command_rows == [], f"hidden alias 'search' must not appear as a command row: {command_rows}"

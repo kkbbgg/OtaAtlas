@@ -7,7 +7,7 @@
 OtaAtlas 是一个多品牌 Android **官方 OTA 全量包查询、`downloadCheck` 链接解析与下载校验**工具，同时提供命令行程序（`ota`）与 Python 包（`ota_atlas`）。
 
 - **支持品牌**：OPPO、一加（OnePlus）、realme（欧加系）以及小米（Xiaomi，含 Redmi 机型）。
-- **统一入口**：命令行命令为 `ota`（与 `python -m ota_atlas` 等价），提供 `query` / `search`、`resolve`、`download`、`verify`、`parts`、`extract` 等子命令。
+- **统一入口**：命令行命令为 `ota`（与 `python -m ota_atlas` 等价），提供 `devices`、`query`、`resolve`、`download`、`verify`、`parts`、`extract` 等子命令。
 - **按机型名直达最新全量包**：只需给机型名称（支持模糊输入），即可在 `ota download` / `ota extract` / `ota parts` 中通过 `--device` 自动定位最新官方全量包：既支持下载整包，也支持远程按需只拉取指定分区（如 `boot.img`、`init_boot.img`）的数据块而不下载整包。
 - **合规边界**：仅访问厂商公开 OTA 接口与官方 CDN，仅支持公开稳定版全量包；不包含账号登录、风控绕过或真实设备标识伪造功能。
 
@@ -15,7 +15,7 @@ OtaAtlas 是一个多品牌 Android **官方 OTA 全量包查询、`downloadChec
 
 | 能力 | OPPO / 一加 / realme（欧加系） | 小米 / Redmi |
 |---|---|---|
-| 在线查询（`query` / `search`） | 公开 `/update/v6` 接口（AES-CTR + RSA-OAEP 加密）；支持 `cn`、`cn_cmcc`、`in`、`global`（`gl`）等区域；`in`、`gl` 可用性较高，`eu`、`sg` 因机型与运营商而异 | `miotaV3` 公开免登录稳定版通道（`s=1`）；支持 `cn`、`global`、`eea`、`in` 等地区；自动从版本串推断 Android 版本，并支持通过 HTTP Range 读取包内元数据补全补丁日期 |
+| 在线查询（`query`） | 公开 `/update/v6` 接口（AES-CTR + RSA-OAEP 加密）；支持 `cn`、`cn_cmcc`、`in`、`global`（`gl`）等区域；`in`、`gl` 可用性较高，`eu`、`sg` 因机型与运营商而异 | `miotaV3` 公开免登录稳定版通道（`s=1`）；支持 `cn`、`global`、`eea`、`in` 等地区；自动从版本串推断 Android 版本，并支持通过 HTTP Range 读取包内元数据补全补丁日期 |
 | 链接解析（`resolve`） | `downloadCheck` 动态链接（`HEAD` 请求携带公开协议头）解析为 302 CDN 直链并读取 `Expires` 有效期；支持 `*.allawnfs.com`、`*.allawnofs.com` 等官方 CDN 直链 | `*.miui.com` 官方 CDN 直链处理；默认主链接 `superota`，备用镜像 `ultimateota`、`cdnorg`；返回 `expires_at=null`（链接中的 `t` 为签名时间戳而非过期时间） |
 | 下载与校验（`download` / `verify`） | 多段并发 + 断点续传；401/403/410 时自动用原始链接重解析；支持 MD5/SHA256 校验（官方仅提供 payload 哈希时 `verified` 为 `null`） | 多段并发 + 断点续传 + 镜像自动切换；官方整包 MD5 校验，不匹配文件自动隔离为 `.bad` 后缀 |
 
@@ -183,17 +183,21 @@ ota download --device "红米K90" --yes --json
 
 ### 3. 查询官方稳定版全量包
 
-`search` 是 `query` 的等价别名，两者的参数与行为完全一致。其中 `-b/--brand`、`-m/--model` 与 `-v/--version` 均为必填参数（`[required]`），遗漏时命令行会直接提示缺少必填选项。
+`query` 用于向厂商官方接口查询“从指定当前版本升级，下一版推送哪个全量包”，适合追踪特定基线版本升级路径、海外地区或运营商通道。其中 `-b/--brand`、`-m/--model` 与 `-v/--version` 均为必填参数（`[required]`），遗漏时命令行会直接提示缺少必填选项。
+
+> 命令分工速览：只想确认手机型号代号用 `ota devices`；只想按机型名直接下载最新包或提取镜像用 `ota download/extract --device <机型名>`；需要指定当前内部版本串追踪“下一跳升级包”或查询海外分区时用 `ota query`。
 
 ```bash
 # 小米 / Redmi 示例
-ota search --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM
+ota query --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM
 ota query --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM --json
 
 # 欧加系示例（-v / --version 需传入设备内部 OTA 版本串）
-ota search --brand realme --model RMX3706 --region cn --version "RMX3706_11.A.36_0360_202305152136"
-ota search --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45_0450_202503211524" --json
+ota query --brand realme --model RMX3706 --region cn --version "RMX3706_11.A.36_0360_202305152136"
+ota query --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45_0450_202503211524" --json
 ```
+
+兼容说明：`search` 保留为 `query` 的隐藏兼容别名（参数与行为完全一致，不在 `ota --help` 命令列表中展示），已有使用 `ota search ...` 的脚本可继续正常运行；新用法建议统一使用 `query`。
 
 欧加接口的 `-v`（`--version`）参数需要填写**系统内部 OTA 版本串**（对应设备属性 `ro.build.version.ota`，可通过 `adb shell getprop ro.build.version.ota` 获取，格式如 `PJX110_11.A.38_0380_202409241710`）；传入设置界面显示的版本号（如 `14.0.1.790(CN01)`）可能被服务端拒绝并返回 `responseCode=500`。另外，欧加接口按“下一个版本”返回升级包，若需获取跨大版本的特定全量包，可直接使用官方 `downloadCheck` 链接解析或下载。
 

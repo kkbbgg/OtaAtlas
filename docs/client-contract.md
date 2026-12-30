@@ -37,7 +37,7 @@
 |---|---|
 | `brands --json` | `[{adapter_id, brands[], capabilities[], display_name, description, catalog_entries}]` |
 | `devices ... --json` | `[{brand, codename, primary_name, names[], aliases[], series, year, regions[], source, source_url, updated_at}]` |
-| `query` / `search`（别名）`... --json` | `QueryResult {packages: OtaPackage[], cached, fetched_at, adapter_id, warnings[]}` |
+| `query ... --json`（`search` 为隐藏兼容别名） | `QueryResult {packages: OtaPackage[], cached, fetched_at, adapter_id, warnings[]}` |
 | `resolve <link> --json` | `ResolveResult {resolved: ResolvedLink, adapter_id, brand, kind}` |
 | `download ... --json` | `DownloadResult`（见下） |
 | `verify <file> --json` | `VerifyResult {path, size_bytes, md5, sha256, expected_md5, expected_sha256, ok, mismatches[]}` |
