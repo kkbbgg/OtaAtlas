@@ -159,6 +159,7 @@ links/OnePlus Pad Go 2 5G (EU)/OPD2505_16.0.5.1301(EX01).txt
 links/OnePlus Pad Go 2 5G (EU)/OPD2505_16.0.5.1302(EX01).txt
 links/OnePlus Pad Go 2 5G (EU)/OPD2505_16.0.5.701(EX01).txt
 links/OnePlus Pad Go 2 5G (EU)/OPD2505_16.0.5.711(EX01).txt
+links/OnePlus Pad Go 2 5G (EU)/OPD2505_17.0.1.200(EX01).txt
 links/OnePlus Pad Go 2 5G(GLO)/OPD2505_16.0.2.411(EX01).txt
 links/OnePlus Pad Go 2 5G(GLO)/OPD2505_16.0.2.412(EX01).txt
 links/OnePlus Pad Go 2 5G(GLO)/OPD2505_16.0.5.1202(EX01).txt
@@ -182,6 +183,7 @@ links/OnePlus Pad Go 2 WiFi (EU)/OPD2504_16.0.5.1301(EX01).txt
 links/OnePlus Pad Go 2 WiFi (EU)/OPD2504_16.0.5.1302(EX01).txt
 links/OnePlus Pad Go 2 WiFi (EU)/OPD2504_16.0.5.701(EX01).txt
 links/OnePlus Pad Go 2 WiFi (EU)/OPD2504_16.0.5.711(EX01).txt
+links/OnePlus Pad Go 2 WiFi (EU)/OPD2504_17.0.1.200(EX01).txt
 links/OnePlus Pad Go 2 WiFi (GLO)/OPD2504_16.0.2.411(EX01).txt
 links/OnePlus Pad Go 2 WiFi (GLO)/OPD2504_16.0.2.412(EX01).txt
 links/OnePlus Pad Go 2 WiFi (GLO)/OPD2504_16.0.5.1200(EX01).txt

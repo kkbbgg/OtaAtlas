@@ -9,6 +9,9 @@
 |---|---|---|
 | `core.runtime` | `build_runtime(settings=None) -> Runtime` | 组装 settings / Store / HttpTransport / registry / catalog / query / resolver / naming |
 | `core.catalog` | `CatalogService.search(query=None, brand=None, region=None, series=None, limit=None)` | 统一机型搜索与筛选（各客户端共用） |
+| `core.catalog` | `CatalogService.find_candidates(query, brand=None, region=None, limit=10) -> list[DeviceCandidate]` | 模糊机型匹配，返回 `{entry, score, tier, exact, matched_text}` |
+| `core.latest` | `LatestPackageResolver(rt).resolve_latest(...) -> LocatedPackage` | 按机型定位最新全量包（实时索引 → 快照+官方补查 → 官方直查），核验官方链接 |
+| `core.latest` | `LatestPackageResolver(rt).list_versions(...) -> tuple[list[VersionListItem], list[str]]` | 只读列出收录版本与官方链接（绝不下载 ROM） |
 | `core.services` | `QueryService.search(DeviceQuery, use_cache=True, refresh=False)` | 官方查询（缓存 + 历史 + last_query） |
 | `core.services` | `ResolveService.resolve_text(link)` / `resolve_package(pkg)` | 动态链接解析 / 直链过期重解析 |
 | `core.services` | `NamingService.plan_for_package(pkg)` / `plan_for_link(resolved, source_link, re_resolve)` | 生成友好文件名或回退原文件名 |
@@ -24,8 +27,9 @@
 {"ok": false, "error": {"code": "invalid_query", "message": "...", "hint": "...", "details": {}}}
 ```
 
-- 错误码：`invalid_query`、`unsupported_capability`、`not_found`、`upstream_error`、`network_error`、`rate_limited`、`resolve_error`、`link_expired`、`download_error`、`insufficient_space`、`checksum_mismatch`、`config_error`、`unexpected_error`。
-- 退出码：`0` 成功；`1` 业务/校验失败；`2` 用法错误；`130` 用户取消。
+- 错误码：`invalid_query`、`latest_lookup_failed`、`unsupported_capability`、`not_found`、`upstream_error`、`network_error`、`rate_limited`、`resolve_error`、`link_expired`、`download_error`、`insufficient_space`、`checksum_mismatch`、`config_error`、`unexpected_error`。
+- 退出码：`0` 成功；`1` 业务/校验/定位失败；`2` 用法错误（互斥参数同时指定、缺少必填参数等）；`130` 用户取消（`Ctrl+C` 中断）。
+  - 注：交互式终端中用户在机型确认提示处输入 `n` / `q` 主动取消时，CLI 输出“已取消操作”并以退出码 `1` 结束（`typer.Exit(1)`），避免脚本误将取消视为成功继续执行。
 
 ## 3. CLI `--json` 输出结构
 
@@ -39,6 +43,12 @@
 | `verify <file> --json` | `VerifyResult {path, size_bytes, md5, sha256, expected_md5, expected_sha256, ok, mismatches[]}` |
 | `parts ... --json` | `{source, source_mode, meta, block_size, manifest_size, partition_count, partitions: PartitionInfo[]}` |
 | `extract ... --json` | `{source, source_mode, output_dir, results: ExtractResult[], skipped_unsupported[]}` |
+| `download --device X --list-versions [--json]` | `{ok: true, device: {brand, model_code, display_name, chinese_name, region}, recommended_version, count, versions: VersionListItem[], notes[]}`（纯只读，不下载） |
+
+`--device` 模式附加字段（仅传入 `--device` 时出现，原有字段保持不变）：
+- `download` / `parts` / `extract` 的 JSON 结果会额外包含 `"located": LocatedPackage`；`download --device ... --extract p1,p2` 还会包含 `"extract_results": ExtractResult[]`。
+- `LocatedPackage` 字段：`brand, adapter_id, model_code, display_name, chinese_name, region, source_url, version_label, ota_version, size_bytes, md5, origin_type, origin_detail, index_attempted, index_status, official_refresh_attempted, official_refresh_status, notes[]`。
+- `VersionListItem` 字段：`version_label, url, size_bytes, region, source, recommended`。
 | `history --json` | `[{id, created_at, kind, brand, model, region, branch, version, summary}]` |
 | `cache --json` | `{total, valid, expired}` 或 `{cleared}` |
 | `config --json` | 生效配置（含 `_effective` 绝对路径） |
@@ -67,7 +77,18 @@
 - `PartitionInfo {name, size, sha256, ops_count, op_types{}, extractable, reason}`
 - `ExtractResult {partition, path, size_bytes, sha256, verified, skipped, source_mode, elapsed_seconds}`
 
-## 4. 机型目录 schema（`data/catalog/<brand>.json`）
+## 4. `--device` 机型输入与非交互确认契约
+
+- **三选一互斥**：`SOURCE`（位置参数链接）/ `--package-id` / `--device` 必须且只能提供一个，否则退出码 `2`（`BadParameter`）。`--list-versions` 必须与 `--device` 搭配且不能同时传链接或 `--package-id`。
+- **确认决策**（调用 `CatalogService.find_candidates` 后）：
+  1. 唯一精确匹配（`exact=True` 且无并列同分精确候选）：直接采用；
+  2. 模糊匹配（`exact=False`）或多候选并列精确匹配：
+     - 交互式 TTY（`sys.stdin.isatty()` 且非 `--json`）：展示候选标准机型表格并提示确认或输入序号，用户取消退出码 `1`；
+     - 非交互（非 TTY）或 `--json` 模式且未加 `--yes`：不读取 stdin、不挂起，返回退出码 `1`、错误码 `invalid_query`，`error.details.candidates` 包含 `[{primary_name, codename, brand, exact}]`；
+     - 传 `--yes`：跳过询问直接采用首选候选（按分数与地区优先级排序第 1 项）。
+  3. `--list-versions`：纯只读，跳过确认，使用首选候选并在人类可读输出中列出其它相近候选提示。
+
+## 5. 机型目录 schema（`data/catalog/<brand>.json`）
 
 ```json
 {
@@ -92,7 +113,7 @@
 - 同品牌文件内 `codename` 唯一；`by_codename` 会先精确匹配，再去除 `_global` / `_eea_global` 等后缀重试。
 - `search` 排序优先级：完全匹配代号/主名 > 精确名称/别名 > 名称中连续包含查询短语 > 名称/别名逐词命中 > 含代号命中的泛匹配。
 
-## 5. HTTP API 设计草案（规划中，尚未实现）
+## 6. HTTP API 设计草案（规划中，尚未实现）
 
 | 方法与路径 | 对应服务 | 备注 |
 |---|---|---|
@@ -108,7 +129,7 @@
 所有文件操作做路径穿越校验；`download` 任务在服务端完成，浏览器通过后端下载以保留友好文件名与断点续传能力。
 移动端建议优先采用 PWA 或瘦客户端形式调用后端接口，避免在移动端内嵌 Python 运行时。
 
-## 6. GUI 交互流程建议（规划中）
+## 7. GUI 交互流程建议（规划中）
 
 品牌页签 → 搜索/筛选（系列、年份、地区）→ 选机型 → 选地区/分支 → 手动输入当前版本串（带“如何查看版本”帮助与格式校验）→
 结果卡片（版本、系统、Android、补丁、大小、哈希、备注）→ 操作：复制直链 / 解析 / 下载 / 抽取分区。

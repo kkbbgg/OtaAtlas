@@ -1,8 +1,8 @@
 {
  "brand": "oneplus",
  "version": 1,
- "updated_at": "2026-12-28",
- "source": "Merged public sources (MobileModels, ARB metadata, oplusrom links, curated seeds)",
+ "updated_at": "2026-12-30",
+ "source": "Merged public sources (KHwang9883 MobileModels, ARB metadata, oplusrom links, curated seeds)",
  "entries": [
   {
    "brand": "oneplus",
@@ -16,6 +16,8 @@
    "aliases": [
     "OnePlus Nord India",
     "avicii",
+    "一加 Nord",
+    "一加Nord",
     "一加 Nord 印度版",
     "OnePlus Nord (IN)"
    ],
@@ -28,7 +30,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -42,6 +44,8 @@
    "aliases": [
     "OnePlus Nord Europe / Global",
     "avicii",
+    "一加 Nord",
+    "一加Nord",
     "一加 Nord 欧洲版 / 国际版"
    ],
    "series": "Nord",
@@ -52,7 +56,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -66,6 +70,8 @@
    "aliases": [
     "OnePlus Nord N100 North America",
     "bengal",
+    "一加 Nord N100",
+    "一加NordN100",
     "一加 Nord N100 北美版"
    ],
    "series": "Nord",
@@ -76,7 +82,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -90,6 +96,8 @@
    "aliases": [
     "OnePlus Nord N100 T-Mobile",
     "bengal",
+    "一加 Nord N100",
+    "一加NordN100",
     "一加 Nord N100 T-Mobile 版"
    ],
    "series": "Nord",
@@ -100,7 +108,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -114,6 +122,8 @@
    "aliases": [
     "OnePlus Nord N100 Global",
     "bengal",
+    "一加 Nord N100",
+    "一加NordN100",
     "一加 Nord N100 国际版"
    ],
    "series": "Nord",
@@ -124,7 +134,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -138,6 +148,8 @@
    "aliases": [
     "OnePlus Nord N100 Metro",
     "bengal",
+    "一加 Nord N100",
+    "一加NordN100",
     "一加 Nord N100 Metro 版"
    ],
    "series": "Nord",
@@ -148,7 +160,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -162,6 +174,8 @@
    "aliases": [
     "OnePlus Nord N10 Metro",
     "billie8",
+    "一加 Nord N10",
+    "一加NordN10",
     "一加 Nord N10 Metro 版"
    ],
    "series": "Nord",
@@ -172,7 +186,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -186,6 +200,8 @@
    "aliases": [
     "OnePlus Nord N10 North America",
     "billie8",
+    "一加 Nord N10",
+    "一加NordN10",
     "一加 Nord N10 北美版"
    ],
    "series": "Nord",
@@ -196,7 +212,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -210,6 +226,8 @@
    "aliases": [
     "OnePlus Nord N10 T-Mobile",
     "billie8t",
+    "一加 Nord N10",
+    "一加NordN10",
     "一加 Nord N10 T-Mobile 版"
    ],
    "series": "Nord",
@@ -220,7 +238,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -234,6 +252,8 @@
    "aliases": [
     "OnePlus Nord N10 Europe / Global",
     "billie8",
+    "一加 Nord N10",
+    "一加NordN10",
     "一加 Nord N10 欧洲版 / 国际版"
    ],
    "series": "Nord",
@@ -244,7 +264,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -258,6 +278,8 @@
    "aliases": [
     "OnePlus Nord CE 2 Lite India",
     "oscar",
+    "一加 Nord CE 2 Lite",
+    "一加NordCE2Lite",
     "一加 Nord CE 2 Lite 印度版",
     "OnePlus Nord CE 2 Lite (IN)"
    ],
@@ -270,7 +292,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -278,11 +300,15 @@
    "primary_name": "OnePlus Nord N300",
    "names": [
     "OnePlus Nord N300",
-    "一加 Nord N300"
+    "OnePlus Nord N300 North America",
+    "一加 Nord N300 北美版"
    ],
    "aliases": [
+    "OnePlus Nord N300 North America",
     "hilda",
-    "一加 Nord N300"
+    "一加 Nord N300",
+    "一加NordN300",
+    "一加 Nord N300 北美版"
    ],
    "series": "Nord",
    "year": null,
@@ -292,7 +318,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -306,6 +332,8 @@
    "aliases": [
     "OnePlus Nord 2T Global",
     "karen",
+    "一加 Nord 2T",
+    "一加Nord2T",
     "一加 Nord 2T 国际版"
    ],
    "series": "Nord",
@@ -316,7 +344,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -330,6 +358,8 @@
    "aliases": [
     "OnePlus Nord 2T India",
     "karen",
+    "一加 Nord 2T",
+    "一加Nord2T",
     "一加 Nord 2T 印度版"
    ],
    "series": "Nord",
@@ -340,7 +370,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -354,6 +384,8 @@
    "aliases": [
     "OnePlus Nord CE 2 Lite Europe / Global",
     "oscar",
+    "一加 Nord CE 2 Lite",
+    "一加NordCE2Lite",
     "一加 Nord CE 2 Lite 欧洲版 / 国际版",
     "OnePlus Nord CE 2 Lite (GLO)"
    ],
@@ -365,7 +397,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -384,7 +416,7 @@
    ],
    "source": "ARB DEVICE_METADATA (EU)",
    "source_url": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -398,6 +430,8 @@
    "aliases": [
     "OnePlus 10R Endurance India",
     "pickle",
+    "一加 10R / OnePlus Ace",
+    "一加10R/OnePlusAce",
     "一加 10R 长寿版 印度版"
    ],
    "series": "Ace",
@@ -408,7 +442,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -424,7 +458,11 @@
    "aliases": [
     "OnePlus 10T India",
     "ovaltine",
+    "一加 10T / OnePlus Ace Pro",
+    "一加10T/OnePlusAcePro",
     "一加 10T 印度版",
+    "一加 Ace Pro / OnePlus 10T",
+    "一加AcePro/OnePlus10T",
     "OnePlus 10T (IN)",
     "OnePlus 10T"
    ],
@@ -437,7 +475,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -453,7 +491,11 @@
    "aliases": [
     "OnePlus 10T Europe / Global",
     "ovaltine",
+    "一加 10T / OnePlus Ace Pro",
+    "一加10T/OnePlusAcePro",
     "一加 10T 欧洲版 / 国际版",
+    "一加 Ace Pro / OnePlus 10T",
+    "一加AcePro/OnePlus10T",
     "OnePlus 10T (GLO)",
     "OnePlus 10T",
     "OnePlus 10T (EU)"
@@ -467,7 +509,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -483,7 +525,11 @@
    "aliases": [
     "OnePlus 10T North America",
     "ovaltine",
+    "一加 10T / OnePlus Ace Pro",
+    "一加10T/OnePlusAcePro",
     "一加 10T 北美版",
+    "一加 Ace Pro / OnePlus 10T",
+    "一加AcePro/OnePlus10T",
     "OnePlus 10T (NA)",
     "OnePlus 10T"
    ],
@@ -496,7 +542,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -511,7 +557,11 @@
    "aliases": [
     "OnePlus 10T T-Mobile",
     "ovaltine",
-    "一加 10T T-Mobile 版"
+    "一加 10T / OnePlus Ace Pro",
+    "一加10T/OnePlusAcePro",
+    "一加 10T T-Mobile 版",
+    "一加 Ace Pro / OnePlus 10T",
+    "一加AcePro/OnePlus10T"
    ],
    "series": "Ace",
    "year": null,
@@ -521,7 +571,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -535,6 +585,8 @@
    "aliases": [
     "OnePlus 10R India",
     "pickle",
+    "一加 10R / OnePlus Ace",
+    "一加10R/OnePlusAce",
     "一加 10R 印度版"
    ],
    "series": "Ace",
@@ -545,7 +597,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -559,6 +611,8 @@
    "aliases": [
     "OnePlus 11 India",
     "salami",
+    "一加 11",
+    "一加11",
     "一加 11 印度版",
     "OnePlus 11 (IN)"
    ],
@@ -571,7 +625,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -585,6 +639,8 @@
    "aliases": [
     "OnePlus 11 Europe / Global / OnePlus 11 Concept",
     "salami",
+    "一加 11",
+    "一加11",
     "一加 11 欧洲版 / 国际版 / 一加 11 Concept",
     "OnePlus 11 (GLO)",
     "OnePlus 11 (EU)"
@@ -598,7 +654,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -612,6 +668,8 @@
    "aliases": [
     "OnePlus 11 North America",
     "salami",
+    "一加 11",
+    "一加11",
     "一加 11 北美版",
     "OnePlus 11 (NA)"
    ],
@@ -624,7 +682,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -632,11 +690,15 @@
    "primary_name": "OnePlus Nord N20",
    "names": [
     "OnePlus Nord N20",
-    "一加 Nord N20"
+    "OnePlus Nord N20 North America Unlocked Version",
+    "一加 Nord N20 北美无锁版"
    ],
    "aliases": [
+    "OnePlus Nord N20 North America Unlocked Version",
     "gunnar",
     "一加 Nord N20",
+    "一加NordN20",
+    "一加 Nord N20 北美无锁版",
     "OnePlus Nord N20 (NA)"
    ],
    "series": "Nord",
@@ -648,7 +710,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -663,6 +725,8 @@
    "aliases": [
     "OnePlus Nord CE 3 Lite Global",
     "larry",
+    "一加 Nord CE 3 Lite / OnePlus Nord N30",
+    "一加NordCE3Lite/OnePlusNordN30",
     "一加 Nord CE 3 Lite 国际版",
     "OnePlus Nord CE 3 Lite (GLO)",
     "OnePlus Nord CE 3 Lite"
@@ -675,7 +739,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -694,7 +758,7 @@
    ],
    "source": "ARB DEVICE_METADATA (EU)",
    "source_url": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -709,6 +773,8 @@
    "aliases": [
     "OnePlus Nord CE 3 Lite India",
     "larry",
+    "一加 Nord CE 3 Lite / OnePlus Nord N30",
+    "一加NordCE3Lite/OnePlusNordN30",
     "一加 Nord CE 3 Lite 印度版",
     "OnePlus Nord CE 3 Lite (IN)",
     "OnePlus Nord CE 3 Lite"
@@ -722,7 +788,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -730,13 +796,15 @@
    "primary_name": "OnePlus Nord N20 SE",
    "names": [
     "OnePlus Nord N20 SE",
-    "OnePlus Nord 20 SE",
-    "一加 Nord N20 SE"
+    "OnePlus Nord N20 SE Global",
+    "一加 Nord N20 SE 国际版"
    ],
    "aliases": [
-    "OnePlus Nord 20 SE",
+    "OnePlus Nord N20 SE Global",
     "zhaoyun-o",
-    "一加 Nord N20 SE"
+    "一加 Nord N20 SE",
+    "一加NordN20SE",
+    "一加 Nord N20 SE 国际版"
    ],
    "series": "Nord",
    "year": null,
@@ -746,7 +814,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -762,7 +830,11 @@
    "aliases": [
     "OnePlus 11R India",
     "udon",
+    "一加 11R / OnePlus Ace 2",
+    "一加11R/OnePlusAce2",
     "一加 11R 印度版",
+    "一加 Ace 2 / OnePlus 11R",
+    "一加Ace2/OnePlus11R",
     "OnePlus 11R (IN)",
     "OnePlus 11R"
    ],
@@ -775,7 +847,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -789,6 +861,8 @@
    "aliases": [
     "OnePlus Nord 3 India",
     "vitamin",
+    "一加 Ace 2V / OnePlus Nord 3",
+    "一加Ace2V/OnePlusNord3",
     "一加 Nord 3 印度版"
    ],
    "series": "Ace",
@@ -799,7 +873,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -813,6 +887,8 @@
    "aliases": [
     "OnePlus Nord 3 Europe",
     "vitamin",
+    "一加 Ace 2V / OnePlus Nord 3",
+    "一加Ace2V/OnePlusNord3",
     "一加 Nord 3 欧洲版"
    ],
    "series": "Ace",
@@ -823,7 +899,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -838,6 +914,8 @@
    "aliases": [
     "OnePlus Nord N30 North America",
     "larry",
+    "一加 Nord CE 3 Lite / OnePlus Nord N30",
+    "一加NordCE3Lite/OnePlusNordN30",
     "一加 Nord N30 北美版",
     "OnePlus Nord N30 (NA)",
     "OnePlus Nord N30"
@@ -851,7 +929,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -865,6 +943,8 @@
    "aliases": [
     "OnePlus Nord N30 T-Mobile",
     "larry",
+    "一加 Nord CE 3 Lite / OnePlus Nord N30",
+    "一加NordCE3Lite/OnePlusNordN30",
     "一加 Nord N30 T-Mobile 版"
    ],
    "series": "Nord",
@@ -875,20 +955,23 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "CPH2551",
-   "primary_name": "OnePlus Open (`hedwig`) (~`xueying-9`~)",
+   "primary_name": "OnePlus Open (`hedwig`)",
    "names": [
-    "OnePlus Open",
-    "一加 Open"
+    "OnePlus Open Global",
+    "一加 Open 国际版",
+    "OnePlus Open"
    ],
    "aliases": [
-    "OnePlus Open",
-    "一加 Open",
+    "OnePlus Open Global",
+    "xueying-9",
+    "一加 Open 国际版",
     "OnePlus Open (EU)",
+    "OnePlus Open",
     "OnePlus Open (IN)",
     "OnePlus Open (NA)"
    ],
@@ -903,7 +986,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -917,6 +1000,8 @@
    "aliases": [
     "OnePlus Nord CE 3 India",
     "ziti",
+    "一加 Nord CE 3",
+    "一加NordCE3",
     "一加 Nord CE 3 印度版",
     "OnePlus Nord CE 3 (IN)"
    ],
@@ -929,7 +1014,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -943,6 +1028,8 @@
    "aliases": [
     "OnePlus 12 India",
     "waffle",
+    "一加 12",
+    "一加12",
     "一加 12 印度版",
     "OnePlus 12 (IN)"
    ],
@@ -955,7 +1042,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -969,6 +1056,8 @@
    "aliases": [
     "OnePlus 12 Europe / Global",
     "waffle",
+    "一加 12",
+    "一加12",
     "一加 12 欧洲版 / 国际版",
     "OnePlus 12 (GLO)",
     "OnePlus 12 (EU)"
@@ -982,7 +1071,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -996,6 +1085,8 @@
    "aliases": [
     "OnePlus 12 North America",
     "waffle",
+    "一加 12",
+    "一加12",
     "一加 12 北美版",
     "OnePlus 12 (NA)"
    ],
@@ -1008,7 +1099,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1024,6 +1115,8 @@
     "OnePlus 12R India / Genshin Impact Edition",
     "martin",
     "一加 12R 印度版 / 原神刻晴定制机",
+    "一加 CPH2585",
+    "一加CPH2585",
     "OnePlus 12R (IN)",
     "OnePlus 12R"
    ],
@@ -1036,7 +1129,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1050,6 +1143,8 @@
    "aliases": [
     "OnePlus Nord N30 SE Europe",
     "fanli-o",
+    "一加 Nord N30 SE",
+    "一加NordN30SE",
     "一加 Nord N30 SE 欧洲版"
    ],
    "series": "Nord",
@@ -1060,7 +1155,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1076,6 +1171,8 @@
     "OnePlus 12R Europe / Global / Genshin Impact Edition",
     "martin",
     "一加 12R 欧洲版 / 国际版 / 原神刻晴定制机",
+    "一加 CPH2609",
+    "一加CPH2609",
     "OnePlus 12R (GLO)",
     "OnePlus 12R",
     "OnePlus 12R (EU)"
@@ -1089,7 +1186,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1105,6 +1202,8 @@
     "OnePlus 12R North America / Genshin Impact Edition",
     "martin",
     "一加 12R 北美版 / 原神刻晴定制机",
+    "一加 CPH2611",
+    "一加CPH2611",
     "OnePlus 12R (NA)",
     "OnePlus 12R"
    ],
@@ -1117,7 +1216,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1131,6 +1230,8 @@
    "aliases": [
     "OnePlus Nord CE 4 India",
     "benz",
+    "一加 Nord CE 4",
+    "一加NordCE4",
     "一加 Nord CE 4 印度版",
     "OnePlus Nord CE 4 (IN)"
    ],
@@ -1143,7 +1244,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1157,6 +1258,8 @@
    "aliases": [
     "OnePlus Nord CE 4 Lite India",
     "camry",
+    "一加 Nord CE 4 Lite",
+    "一加NordCE4Lite",
     "一加 Nord CE 4 Lite 印度版",
     "OnePlus Nord CE 4 Lite (EU)",
     "OnePlus Nord CE 4 Lite (GLO)",
@@ -1172,7 +1275,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU; ARB:GLO",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1186,6 +1289,8 @@
    "aliases": [
     "OnePlus Nord CE 4 Lite Europe / Global",
     "camry",
+    "一加 Nord CE 4 Lite",
+    "一加NordCE4Lite",
     "一加 Nord CE 4 Lite 欧洲版 / 国际版"
    ],
    "series": "Nord",
@@ -1196,7 +1301,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1211,6 +1316,8 @@
    "aliases": [
     "OnePlus 13R Europe / Global",
     "giulia",
+    "一加 Ace 5 / OnePlus 13R",
+    "一加Ace5/OnePlus13R",
     "一加 13R 欧洲版 / 国际版",
     "OnePlus 13R (GLO)",
     "OnePlus 13R",
@@ -1226,7 +1333,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1241,6 +1348,8 @@
    "aliases": [
     "OnePlus 13R North America",
     "giulia",
+    "一加 Ace 5 / OnePlus 13R",
+    "一加Ace5/OnePlus13R",
     "一加 13R 北美版",
     "OnePlus 13R (NA)",
     "OnePlus 13R"
@@ -1254,7 +1363,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1268,6 +1377,8 @@
    "aliases": [
     "OnePlus 13 India",
     "dodge",
+    "一加 13",
+    "一加13",
     "一加 13 印度版",
     "OnePlus 13 (IN)",
     "CPH2649"
@@ -1281,7 +1392,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1295,6 +1406,8 @@
    "aliases": [
     "OnePlus 13 Europe / Global",
     "dodge",
+    "一加 13",
+    "一加13",
     "一加 13 欧洲版 / 国际版",
     "OnePlus 13 (GLO)",
     "OnePlus 13 (EU)",
@@ -1309,7 +1422,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1323,6 +1436,8 @@
    "aliases": [
     "OnePlus 13 North America",
     "dodge",
+    "一加 13",
+    "一加13",
     "一加 13 北美版",
     "OnePlus 13 (NA)"
    ],
@@ -1335,7 +1450,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1349,6 +1464,8 @@
    "aliases": [
     "OnePlus Nord 4 India",
     "avalon",
+    "一加 Nord 4",
+    "一加Nord4",
     "一加 Nord 4 印度版",
     "OnePlus Nord 4 (IN)"
    ],
@@ -1361,7 +1478,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1375,6 +1492,8 @@
    "aliases": [
     "OnePlus Nord 4 Europe / Global",
     "avalon",
+    "一加 Nord 4",
+    "一加Nord4",
     "一加 Nord 4 欧洲版 / 国际版",
     "OnePlus Nord 4 (GLO)",
     "OnePlus Nord 4 (EU)"
@@ -1388,7 +1507,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1403,6 +1522,8 @@
    "aliases": [
     "OnePlus 13R India",
     "giulia",
+    "一加 Ace 5 / OnePlus 13R",
+    "一加Ace5/OnePlus13R",
     "一加 13R 印度版",
     "OnePlus 13R (IN)",
     "OnePlus 13R",
@@ -1417,7 +1538,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1431,6 +1552,8 @@
    "aliases": [
     "OnePlus Nord 5 India",
     "lexus",
+    "一加 Nord 5",
+    "一加Nord5",
     "一加 Nord 5 印度版",
     "OnePlus Nord 5 (IN)"
    ],
@@ -1443,7 +1566,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1457,6 +1580,8 @@
    "aliases": [
     "OnePlus Nord 5 Global",
     "lexus",
+    "一加 Nord 5",
+    "一加Nord5",
     "一加 Nord 5 国际版",
     "OnePlus Nord 5 (GLO)",
     "OnePlus Nord 5 (EU)"
@@ -1470,7 +1595,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1484,6 +1609,8 @@
    "aliases": [
     "OnePlus Nord CE 5 India",
     "honda",
+    "一加 Nord CE 5",
+    "一加NordCE5",
     "一加 Nord CE 5 印度版"
    ],
    "series": "Nord",
@@ -1494,7 +1621,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1508,6 +1635,8 @@
    "aliases": [
     "OnePlus Nord CE 5 Global",
     "honda",
+    "一加 Nord CE 5",
+    "一加NordCE5",
     "一加 Nord CE 5 国际版"
    ],
    "series": "Nord",
@@ -1518,7 +1647,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1533,6 +1662,8 @@
    "aliases": [
     "OnePlus 13s India",
     "pagani",
+    "一加 13T / OnePlus 13s",
+    "一加13T/OnePlus13s",
     "一加 13s 印度版",
     "OnePlus 13s (IN)",
     "OnePlus 13s"
@@ -1546,7 +1677,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1560,6 +1691,8 @@
    "aliases": [
     "OnePlus 15 India",
     "infiniti",
+    "一加 15",
+    "一加15",
     "一加 15 印度版",
     "OnePlus 15 (IN)",
     "CPH2745"
@@ -1573,7 +1706,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1587,6 +1720,8 @@
    "aliases": [
     "OnePlus 15 Europe / Global",
     "infiniti",
+    "一加 15",
+    "一加15",
     "一加 15 欧洲版 / 国际版",
     "OnePlus 15 (GLO)",
     "OnePlus 15 (EU)",
@@ -1601,7 +1736,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1615,6 +1750,8 @@
    "aliases": [
     "OnePlus 15 North America",
     "infiniti",
+    "一加 15",
+    "一加15",
     "一加 15 北美版",
     "OnePlus 15 (NA)"
    ],
@@ -1627,7 +1764,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1642,6 +1779,8 @@
    "aliases": [
     "OnePlus 15R India",
     "macan",
+    "一加 Ace 6T / OnePlus 15R",
+    "一加Ace6T/OnePlus15R",
     "一加 15R 印度版",
     "OnePlus 15R (IN)",
     "OnePlus 15R",
@@ -1656,7 +1795,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1671,6 +1810,8 @@
    "aliases": [
     "OnePlus 15R Europe / Global",
     "macan",
+    "一加 Ace 6T / OnePlus 15R",
+    "一加Ace6T/OnePlus15R",
     "一加 15R 欧洲版 / 国际版",
     "OnePlus 15R (GLO)",
     "OnePlus 15R",
@@ -1686,7 +1827,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1701,6 +1842,8 @@
    "aliases": [
     "OnePlus 15R North America",
     "macan",
+    "一加 Ace 6T / OnePlus 15R",
+    "一加Ace6T/OnePlus15R",
     "一加 15R 北美版",
     "OnePlus 15R (NA)",
     "OnePlus 15R"
@@ -1714,45 +1857,222 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "CPH2793",
-   "primary_name": "OnePlus Nord 6",
+   "primary_name": "OnePlus Turbo 6 / OnePlus Nord 6",
    "names": [
+    "OnePlus Turbo 6 / OnePlus Nord 6",
+    "OnePlus Nord 6 India",
+    "一加 Nord 6 印度版",
     "OnePlus Nord 6"
    ],
    "aliases": [
-    "OnePlus Nord 6 (IN)"
+    "OnePlus Nord 6 India",
+    "volkswagen",
+    "一加 Turbo 6 / OnePlus Nord 6",
+    "一加Turbo6/OnePlusNord6",
+    "一加 Nord 6 印度版",
+    "OnePlus Nord 6 (IN)",
+    "OnePlus Nord 6"
    ],
    "series": "Nord",
    "year": null,
    "regions": [
+    "global",
+    "cn",
     "in"
    ],
-   "source": "ARB DEVICE_METADATA (IN)",
-   "source_url": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
-   "updated_at": "2026-12-28"
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "CPH2795",
-   "primary_name": "OnePlus Nord 6",
+   "primary_name": "OnePlus Turbo 6 / OnePlus Nord 6",
    "names": [
+    "OnePlus Turbo 6 / OnePlus Nord 6",
+    "OnePlus Nord 6 Global",
+    "一加 Nord 6 国际版",
     "OnePlus Nord 6"
    ],
    "aliases": [
-    "OnePlus Nord 6 (GLO)"
+    "OnePlus Nord 6 Global",
+    "volkswagen",
+    "一加 Turbo 6 / OnePlus Nord 6",
+    "一加Turbo6/OnePlusNord6",
+    "一加 Nord 6 国际版",
+    "OnePlus Nord 6 (GLO)",
+    "OnePlus Nord 6"
    ],
    "series": "Nord",
    "year": null,
    "regions": [
-    "global"
+    "global",
+    "cn"
    ],
-   "source": "ARB DEVICE_METADATA (GLO)",
-   "source_url": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
-   "updated_at": "2026-12-28"
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "CPH2805",
+   "primary_name": "OnePlus Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+   "names": [
+    "OnePlus Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+    "OnePlus Nord CE 6 India",
+    "一加 Nord CE 6 印度版"
+   ],
+   "aliases": [
+    "OnePlus Nord CE 6 India",
+    "prado",
+    "一加 Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+    "一加Turbo6V/OnePlusTurbo6Vs/OnePlusNordCE6",
+    "一加 Nord CE 6 印度版"
+   ],
+   "series": "Nord",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "CPH2807",
+   "primary_name": "OnePlus Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+   "names": [
+    "OnePlus Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+    "OnePlus Nord CE 6 Global",
+    "一加 Nord CE 6 国际版"
+   ],
+   "aliases": [
+    "OnePlus Nord CE 6 Global",
+    "prado",
+    "一加 Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+    "一加Turbo6V/OnePlusTurbo6Vs/OnePlusNordCE6",
+    "一加 Nord CE 6 国际版"
+   ],
+   "series": "Nord",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "CPH2943",
+   "primary_name": "OnePlus Nord CE 6 Lite",
+   "names": [
+    "OnePlus Nord CE 6 Lite",
+    "OnePlus Nord CE 6 Lite India",
+    "一加 Nord CE 6 Lite 印度版"
+   ],
+   "aliases": [
+    "OnePlus Nord CE 6 Lite India",
+    "suzuki-o",
+    "一加 Nord CE 6 Lite",
+    "一加NordCE6Lite",
+    "一加 Nord CE 6 Lite 印度版"
+   ],
+   "series": "Nord",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "CPH2955",
+   "primary_name": "OnePlus N6",
+   "names": [
+    "OnePlus N6",
+    "OnePlus N6 India",
+    "一加 N6 印度版"
+   ],
+   "aliases": [
+    "OnePlus N6 India",
+    "mumbai-o",
+    "一加 N6",
+    "一加N6",
+    "一加 N6 印度版"
+   ],
+   "series": "OnePlus",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "CPH2971",
+   "primary_name": "OnePlus N6x",
+   "names": [
+    "OnePlus N6x",
+    "OnePlus N6x India",
+    "一加 N6x 印度版"
+   ],
+   "aliases": [
+    "OnePlus N6x India",
+    "mumbai-c5",
+    "一加 N6x",
+    "一加N6x",
+    "一加 N6x 印度版"
+   ],
+   "series": "OnePlus",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "CPH2993",
+   "primary_name": "OnePlus N6 Lite",
+   "names": [
+    "OnePlus N6 Lite",
+    "OnePlus N6 Lite India",
+    "一加 N6 Lite",
+    "一加 N6 Lite 印度版"
+   ],
+   "aliases": [
+    "OnePlus N6 Lite India",
+    "一加 N6 Lite",
+    "一加N6Lite",
+    "一加 N6 Lite 印度版"
+   ],
+   "series": "OnePlus",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1767,6 +2087,8 @@
    "aliases": [
     "OnePlus Nord N200 North America",
     "dre9",
+    "一加 Nord N200",
+    "一加NordN200",
     "一加 Nord N200 北美版",
     "OnePlus Nord N200 5G (NA)",
     "OnePlus Nord N200 5G"
@@ -1780,7 +2102,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1794,6 +2116,8 @@
    "aliases": [
     "OnePlus Nord N200 T-Mobile",
     "dre8t",
+    "一加 Nord N200",
+    "一加NordN200",
     "一加 Nord N200 T-Mobile 版"
    ],
    "series": "Nord",
@@ -1804,7 +2128,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1818,6 +2142,8 @@
    "aliases": [
     "OnePlus Nord 2 India",
     "denniz",
+    "一加 Nord 2",
+    "一加Nord2",
     "一加 Nord 2 印度版"
    ],
    "series": "Nord",
@@ -1828,7 +2154,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1842,6 +2168,8 @@
    "aliases": [
     "OnePlus Nord 2 Europe",
     "denniz",
+    "一加 Nord 2",
+    "一加Nord2",
     "一加 Nord 2 欧洲版"
    ],
    "series": "Nord",
@@ -1852,7 +2180,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1866,6 +2194,8 @@
    "aliases": [
     "OnePlus Nord CE India",
     "ebba",
+    "一加 Nord CE",
+    "一加NordCE",
     "一加 Nord CE 印度版"
    ],
    "series": "Nord",
@@ -1876,7 +2206,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1890,6 +2220,8 @@
    "aliases": [
     "OnePlus Nord CE Europe / Global",
     "ebba",
+    "一加 Nord CE",
+    "一加NordCE",
     "一加 Nord CE 欧洲版 / 国际版"
    ],
    "series": "Nord",
@@ -1900,7 +2232,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1914,6 +2246,8 @@
    "aliases": [
     "OnePlus 7 China",
     "guacamoleb",
+    "一加 7",
+    "一加7",
     "一加 7 国行版"
    ],
    "series": "OnePlus",
@@ -1924,7 +2258,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1938,6 +2272,8 @@
    "aliases": [
     "OnePlus 7 India",
     "guacamoleb",
+    "一加 7",
+    "一加7",
     "一加 7 印度版",
     "OnePlus 7 (IN)"
    ],
@@ -1950,7 +2286,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1964,6 +2300,8 @@
    "aliases": [
     "OnePlus 7 Europe",
     "guacamoleb",
+    "一加 7",
+    "一加7",
     "一加 7 欧洲版",
     "OnePlus 7 (EU)"
    ],
@@ -1976,7 +2314,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -1990,6 +2328,8 @@
    "aliases": [
     "OnePlus 7 North America / Global",
     "guacamoleb",
+    "一加 7",
+    "一加7",
     "一加 7 北美版 / 国际版",
     "OnePlus 7 (GLO)"
    ],
@@ -2001,7 +2341,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2015,6 +2355,8 @@
    "aliases": [
     "OnePlus 7 Pro China",
     "guacamole",
+    "一加 7 Pro",
+    "一加7Pro",
     "一加 7 Pro 国行版"
    ],
    "series": "OnePlus",
@@ -2025,7 +2367,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2039,6 +2381,8 @@
    "aliases": [
     "OnePlus 7 Pro India",
     "guacamole",
+    "一加 7 Pro",
+    "一加7Pro",
     "一加 7 Pro 印度版",
     "OnePlus 7 Pro (IN)"
    ],
@@ -2051,7 +2395,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2065,6 +2409,8 @@
    "aliases": [
     "OnePlus 7 Pro Europe",
     "guacamole",
+    "一加 7 Pro",
+    "一加7Pro",
     "一加 7 Pro 欧洲版",
     "OnePlus 7 Pro (EU)"
    ],
@@ -2077,7 +2423,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2091,6 +2437,8 @@
    "aliases": [
     "OnePlus 7 Pro North America / Global",
     "guacamole",
+    "一加 7 Pro",
+    "一加7Pro",
     "一加 7 Pro 北美版 / 国际版"
    ],
    "series": "OnePlus",
@@ -2101,7 +2449,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2115,6 +2463,8 @@
    "aliases": [
     "OnePlus 7 Pro T-Mobile",
     "guacamolet",
+    "一加 7 Pro",
+    "一加7Pro",
     "一加 7 Pro T-Mobile 版",
     "OnePlus 7 Pro (GLO)"
    ],
@@ -2126,7 +2476,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2140,6 +2490,8 @@
    "aliases": [
     "OnePlus 7 Pro 5G Europe",
     "guacamoleg",
+    "一加 7 Pro 5G",
+    "一加7Pro5G",
     "一加 7 Pro 5G 欧洲版"
    ],
    "series": "OnePlus",
@@ -2150,7 +2502,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2164,6 +2516,8 @@
    "aliases": [
     "OnePlus 7 Pro 5G Sprint",
     "guacamoles",
+    "一加 7 Pro 5G",
+    "一加7Pro5G",
     "一加 7 Pro 5G Sprint 版"
    ],
    "series": "OnePlus",
@@ -2174,7 +2528,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2182,11 +2536,15 @@
    "primary_name": "OnePlus Nord N20",
    "names": [
     "OnePlus Nord N20",
-    "一加 Nord N20"
+    "OnePlus Nord N20 North America Carrier Version",
+    "一加 Nord N20 北美运营商版"
    ],
    "aliases": [
+    "OnePlus Nord N20 North America Carrier Version",
     "gunnar",
-    "一加 Nord N20"
+    "一加 Nord N20",
+    "一加NordN20",
+    "一加 Nord N20 北美运营商版"
    ],
    "series": "Nord",
    "year": null,
@@ -2196,7 +2554,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2210,6 +2568,8 @@
    "aliases": [
     "OnePlus 7T China",
     "hotdogb",
+    "一加 7T",
+    "一加7T",
     "一加 7T 国行版"
    ],
    "series": "OnePlus",
@@ -2220,7 +2580,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2234,6 +2594,8 @@
    "aliases": [
     "OnePlus 7T India",
     "hotdogb",
+    "一加 7T",
+    "一加7T",
     "一加 7T 印度版",
     "OnePlus 7T (IN)"
    ],
@@ -2246,7 +2608,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2260,6 +2622,8 @@
    "aliases": [
     "OnePlus 7T Europe",
     "hotdogb",
+    "一加 7T",
+    "一加7T",
     "一加 7T 欧洲版",
     "OnePlus 7T (EU)"
    ],
@@ -2272,7 +2636,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2286,6 +2650,8 @@
    "aliases": [
     "OnePlus 7T North America / Global",
     "hotdogb",
+    "一加 7T",
+    "一加7T",
     "一加 7T 北美版 / 国际版",
     "OnePlus 7T (GLO)"
    ],
@@ -2297,7 +2663,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2311,6 +2677,8 @@
    "aliases": [
     "OnePlus 7T T-Mobile",
     "hotdogt",
+    "一加 7T",
+    "一加7T",
     "一加 7T T-Mobile 版"
    ],
    "series": "OnePlus",
@@ -2321,7 +2689,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2335,6 +2703,8 @@
    "aliases": [
     "OnePlus 7T Pro China",
     "hotdog",
+    "一加 7T Pro",
+    "一加7TPro",
     "一加 7T Pro 国行版"
    ],
    "series": "OnePlus",
@@ -2345,7 +2715,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2359,6 +2729,8 @@
    "aliases": [
     "OnePlus 7T Pro India",
     "hotdog",
+    "一加 7T Pro",
+    "一加7TPro",
     "一加 7T Pro 印度版",
     "OnePlus 7T Pro (IN)"
    ],
@@ -2371,7 +2743,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2385,6 +2757,8 @@
    "aliases": [
     "OnePlus 7T Pro Europe / Global",
     "hotdog",
+    "一加 7T Pro",
+    "一加7TPro",
     "一加 7T Pro 欧洲版 / 国际版",
     "OnePlus 7T Pro (EU)"
    ],
@@ -2397,7 +2771,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2416,7 +2790,7 @@
    ],
    "source": "ARB DEVICE_METADATA (GLO)",
    "source_url": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2430,6 +2804,8 @@
    "aliases": [
     "OnePlus 7T Pro 5G T-Mobile / OnePlus Concept One",
     "hotdogg",
+    "一加 7T Pro 5G",
+    "一加7TPro5G",
     "一加 7T Pro 5G T-Mobile 版 / 一加 Concept One"
    ],
    "series": "OnePlus",
@@ -2440,7 +2816,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2454,6 +2830,8 @@
    "aliases": [
     "OnePlus 8 China",
     "instantnoodle",
+    "一加 8",
+    "一加8",
     "一加 8 国行版"
    ],
    "series": "OnePlus",
@@ -2464,7 +2842,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2478,6 +2856,8 @@
    "aliases": [
     "OnePlus 8 India",
     "instantnoodle",
+    "一加 8",
+    "一加8",
     "一加 8 印度版",
     "OnePlus 8 (IN)"
    ],
@@ -2490,7 +2870,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2504,6 +2884,8 @@
    "aliases": [
     "OnePlus 8 Europe",
     "instantnoodle",
+    "一加 8",
+    "一加8",
     "一加 8 欧洲版",
     "OnePlus 8 (EU)"
    ],
@@ -2516,7 +2898,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2530,6 +2912,8 @@
    "aliases": [
     "OnePlus 8 North America / Global",
     "instantnoodle",
+    "一加 8",
+    "一加8",
     "一加 8 北美版 / 国际版",
     "OnePlus 8 (NA)"
    ],
@@ -2542,7 +2926,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2556,6 +2940,8 @@
    "aliases": [
     "OnePlus 8 T-Mobile",
     "instantnoodlet",
+    "一加 8",
+    "一加8",
     "一加 8 T-Mobile 版"
    ],
    "series": "OnePlus",
@@ -2566,7 +2952,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2574,12 +2960,14 @@
    "primary_name": "OnePlus 8",
    "names": [
     "OnePlus 8",
-    "OnePlus 8 Visible / Verzion",
+    "OnePlus 8 Visible / Verizon",
     "一加 8 Visible 版 / Verizon 版"
    ],
    "aliases": [
-    "OnePlus 8 Visible / Verzion",
+    "OnePlus 8 Visible / Verizon",
     "instantnoodlevis",
+    "一加 8",
+    "一加8",
     "一加 8 Visible 版 / Verizon 版"
    ],
    "series": "OnePlus",
@@ -2590,7 +2978,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2604,6 +2992,8 @@
    "aliases": [
     "OnePlus 8 Pro China",
     "instantnoodlep",
+    "一加 8 Pro",
+    "一加8Pro",
     "一加 8 Pro 国行版"
    ],
    "series": "OnePlus",
@@ -2614,7 +3004,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2628,6 +3018,8 @@
    "aliases": [
     "OnePlus 8 Pro India",
     "instantnoodlep",
+    "一加 8 Pro",
+    "一加8Pro",
     "一加 8 Pro 印度版",
     "OnePlus 8 Pro (IN)"
    ],
@@ -2640,7 +3032,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2654,6 +3046,8 @@
    "aliases": [
     "OnePlus 8 Pro Europe",
     "instantnoodlep",
+    "一加 8 Pro",
+    "一加8Pro",
     "一加 8 Pro 欧洲版",
     "OnePlus 8 Pro (EU)"
    ],
@@ -2666,7 +3060,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2680,6 +3074,8 @@
    "aliases": [
     "OnePlus 8 Pro North America / Global",
     "instantnoodlep",
+    "一加 8 Pro",
+    "一加8Pro",
     "一加 8 Pro 北美版 / 国际版",
     "OnePlus 8 Pro (NA)"
    ],
@@ -2692,7 +3088,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2706,6 +3102,8 @@
    "aliases": [
     "OnePlus Nord CE 2 India",
     "ivan",
+    "一加 Nord CE 2",
+    "一加NordCE2",
     "一加 Nord CE 2 印度版"
    ],
    "series": "Nord",
@@ -2716,7 +3114,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2730,6 +3128,8 @@
    "aliases": [
     "OnePlus 8T China",
     "kebab",
+    "一加 8T",
+    "一加8T",
     "一加 8T 国行版"
    ],
    "series": "OnePlus",
@@ -2740,7 +3140,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2754,6 +3154,8 @@
    "aliases": [
     "OnePlus 8T India",
     "kebab",
+    "一加 8T",
+    "一加8T",
     "一加 8T 印度版",
     "OnePlus 8T (IN)"
    ],
@@ -2766,7 +3168,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2780,6 +3182,8 @@
    "aliases": [
     "OnePlus 8T Europe",
     "kebab",
+    "一加 8T",
+    "一加8T",
     "一加 8T 欧洲版",
     "OnePlus 8T (EU)"
    ],
@@ -2792,7 +3196,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2806,6 +3210,8 @@
    "aliases": [
     "OnePlus 8T North America / Global / OnePlus 8T Concept",
     "kebab",
+    "一加 8T",
+    "一加8T",
     "一加 8T 北美版 / 国际版 / 一加 8T Concept",
     "OnePlus 8T (NA)"
    ],
@@ -2818,7 +3224,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2832,6 +3238,8 @@
    "aliases": [
     "OnePlus 8T+ T-Mobile",
     "kebabt",
+    "一加 8T+",
+    "一加8T+",
     "一加 8T+ T-Mobile 版"
    ],
    "series": "OnePlus",
@@ -2842,7 +3250,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2856,6 +3264,8 @@
    "aliases": [
     "OnePlus 9R China",
     "lemonades",
+    "一加 9R",
+    "一加9R",
     "一加 9R 国行版"
    ],
    "series": "OnePlus",
@@ -2866,7 +3276,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2880,6 +3290,8 @@
    "aliases": [
     "OnePlus 9R India",
     "lemonades",
+    "一加 9R",
+    "一加9R",
     "一加 9R 印度版",
     "OnePlus 9R (IN)"
    ],
@@ -2892,7 +3304,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2906,6 +3318,8 @@
    "aliases": [
     "OnePlus 9 China",
     "lemonade",
+    "一加 9",
+    "一加9",
     "一加 9 国行版"
    ],
    "series": "OnePlus",
@@ -2916,7 +3330,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2930,6 +3344,8 @@
    "aliases": [
     "OnePlus 9 India",
     "lemonade",
+    "一加 9",
+    "一加9",
     "一加 9 印度版",
     "OnePlus 9 (IN)"
    ],
@@ -2942,7 +3358,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2956,6 +3372,8 @@
    "aliases": [
     "OnePlus 9 Europe",
     "lemonade",
+    "一加 9",
+    "一加9",
     "一加 9 欧洲版",
     "OnePlus 9 (EU)"
    ],
@@ -2968,7 +3386,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -2982,6 +3400,8 @@
    "aliases": [
     "OnePlus 9 North America / Global",
     "lemonade",
+    "一加 9",
+    "一加9",
     "一加 9 北美版 / 国际版",
     "OnePlus 9 (NA)"
    ],
@@ -2994,7 +3414,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3008,6 +3428,8 @@
    "aliases": [
     "OnePlus 9 T-Mobile",
     "lemonadet",
+    "一加 9",
+    "一加9",
     "一加 9 T-Mobile 版"
    ],
    "series": "OnePlus",
@@ -3018,7 +3440,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3026,13 +3448,15 @@
    "primary_name": "OnePlus 9",
    "names": [
     "OnePlus 9",
-    "OnePlus 9 Verzion",
-    "一加 9 Verzion 版"
+    "OnePlus 9 Verizon",
+    "一加 9 Verizon 版"
    ],
    "aliases": [
-    "OnePlus 9 Verzion",
+    "OnePlus 9 Verizon",
     "lemonadev",
-    "一加 9 Verzion 版"
+    "一加 9",
+    "一加9",
+    "一加 9 Verizon 版"
    ],
    "series": "OnePlus",
    "year": null,
@@ -3042,7 +3466,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3056,6 +3480,8 @@
    "aliases": [
     "OnePlus 9 Pro China",
     "lemonadep",
+    "一加 9 Pro",
+    "一加9Pro",
     "一加 9 Pro 国行版"
    ],
    "series": "OnePlus",
@@ -3066,7 +3492,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3080,6 +3506,8 @@
    "aliases": [
     "OnePlus 9 Pro India",
     "lemonadep",
+    "一加 9 Pro",
+    "一加9Pro",
     "一加 9 Pro 印度版",
     "OnePlus 9 Pro (IN)"
    ],
@@ -3092,7 +3520,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3106,6 +3534,8 @@
    "aliases": [
     "OnePlus 9 Pro Europe",
     "lemonadep",
+    "一加 9 Pro",
+    "一加9Pro",
     "一加 9 Pro 欧洲版",
     "OnePlus 9 Pro (EU)"
    ],
@@ -3118,7 +3548,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3132,6 +3562,8 @@
    "aliases": [
     "OnePlus 9 Pro North America / Global",
     "lemonadep",
+    "一加 9 Pro",
+    "一加9Pro",
     "一加 9 Pro 北美版 / 国际版",
     "OnePlus 9 Pro (NA)"
    ],
@@ -3144,7 +3576,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3158,6 +3590,8 @@
    "aliases": [
     "OnePlus 9 Pro T-Mobile",
     "lemonadept",
+    "一加 9 Pro",
+    "一加9Pro",
     "一加 9 Pro T-Mobile 版"
    ],
    "series": "OnePlus",
@@ -3168,7 +3602,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3182,6 +3616,8 @@
    "aliases": [
     "OnePlus 9RT China",
     "martini",
+    "一加 9RT",
+    "一加9RT",
     "一加 9RT 国行版"
    ],
    "series": "OnePlus",
@@ -3192,7 +3628,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3206,6 +3642,8 @@
    "aliases": [
     "OnePlus 9RT India",
     "martini",
+    "一加 9RT",
+    "一加9RT",
     "一加 9RT 印度版",
     "OnePlus 9RT (IN)"
    ],
@@ -3218,7 +3656,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3247,7 +3685,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3261,6 +3699,8 @@
    "aliases": [
     "OnePlus 10 Pro India",
     "negroni",
+    "一加 10 Pro",
+    "一加10Pro",
     "一加 10 Pro 印度版",
     "OnePlus 10 Pro (IN)"
    ],
@@ -3273,7 +3713,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:IN",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3287,6 +3727,8 @@
    "aliases": [
     "OnePlus 10 Pro Europe / Global",
     "negroni",
+    "一加 10 Pro",
+    "一加10Pro",
     "一加 10 Pro 欧洲版 / 国际版",
     "OnePlus 10 Pro (GLO)",
     "OnePlus 10 Pro (EU)"
@@ -3300,7 +3742,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3314,6 +3756,8 @@
    "aliases": [
     "OnePlus 10 Pro North America",
     "negroni",
+    "一加 10 Pro",
+    "一加10Pro",
     "一加 10 Pro 北美版",
     "OnePlus 10 Pro (NA)"
    ],
@@ -3326,7 +3770,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:NA",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3340,6 +3784,8 @@
    "aliases": [
     "OnePlus 10 Pro T-Mobile",
     "negroni",
+    "一加 10 Pro",
+    "一加10Pro",
     "一加 10 Pro T-Mobile 版"
    ],
    "series": "OnePlus",
@@ -3350,7 +3796,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3358,11 +3804,15 @@
    "primary_name": "OnePlus Nord Watch",
    "names": [
     "OnePlus Nord Watch",
-    "一加 Nord Watch"
+    "OnePlus Nord Watch India",
+    "一加 Nord Watch 印度版"
    ],
    "aliases": [
+    "OnePlus Nord Watch India",
     "newton",
-    "一加 Nord Watch"
+    "一加 Nord Watch",
+    "一加NordWatch",
+    "一加 Nord Watch 印度版"
    ],
    "series": "Nord",
    "year": null,
@@ -3372,7 +3822,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3380,12 +3830,18 @@
    "primary_name": "OnePlus Pad (2023)",
    "names": [
     "OnePlus Pad (2023)",
+    "OnePlus Pad (2023) Global",
     "一加平板 (2023) 国际版",
     "OnePlus OPD2203"
    ],
    "aliases": [
+    "OnePlus Pad (2023) Global",
     "aries-o",
-    "一加平板 (2023) 国际版"
+    "一加 Pad (2023)",
+    "一加Pad(2023)",
+    "一加平板 (2023) 国际版",
+    "一加 OPD2203",
+    "一加OPD2203"
    ],
    "series": "Pad",
    "year": null,
@@ -3395,7 +3851,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3403,14 +3859,18 @@
    "primary_name": "OnePlus Pad Go",
    "names": [
     "OnePlus Pad Go",
-    "OnePlus Pad Go LTE",
-    "一加平板 Go LTE",
+    "OnePlus Pad Go LTE Global",
+    "一加平板 Go LTE 国际版",
     "OnePlus OPD2304"
    ],
    "aliases": [
-    "OnePlus Pad Go LTE",
+    "OnePlus Pad Go LTE Global",
     "bluey-o",
-    "一加平板 Go LTE"
+    "一加 Pad Go",
+    "一加PadGo",
+    "一加平板 Go LTE 国际版",
+    "一加 OPD2304",
+    "一加OPD2304"
    ],
    "series": "Pad",
    "year": null,
@@ -3420,7 +3880,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3428,14 +3888,18 @@
    "primary_name": "OnePlus Pad Go",
    "names": [
     "OnePlus Pad Go",
-    "OnePlus Pad Go Wi-Fi",
-    "一加平板 Go Wi-Fi",
+    "OnePlus Pad Go Wi-Fi Global",
+    "一加平板 Go Wi-Fi 国际版",
     "OnePlus OPD2305"
    ],
    "aliases": [
-    "OnePlus Pad Go Wi-Fi",
+    "OnePlus Pad Go Wi-Fi Global",
     "bluey-o",
-    "一加平板 Go Wi-Fi"
+    "一加 Pad Go",
+    "一加PadGo",
+    "一加平板 Go Wi-Fi 国际版",
+    "一加 OPD2305",
+    "一加OPD2305"
    ],
    "series": "Pad",
    "year": null,
@@ -3445,21 +3909,24 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "OPD2403",
-   "primary_name": "OnePlus Pad 2 (2024) / OnePlus Pad Pro (`rainbow`) (~`caihong-o`~)",
+   "primary_name": "OnePlus Pad 2 (2024) / OnePlus Pad Pro (`rainbow`)",
    "names": [
-    "OnePlus Pad 2 (2024)",
+    "OnePlus Pad 2 (2024) Global",
     "一加平板 2 (2024) 国际版",
     "OnePlus OPD2403",
     "OnePlus Pad 2"
    ],
    "aliases": [
-    "OnePlus Pad 2 (2024)",
+    "OnePlus Pad 2 (2024) Global",
+    "caihong-o",
     "一加平板 2 (2024) 国际版",
+    "一加 OPD2403",
+    "一加OPD2403",
     "OnePlus Pad 2 (GLO)",
     "OnePlus Pad 2",
     "OnePlus Pad 2 (EU)",
@@ -3477,21 +3944,24 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "OPD2404",
-   "primary_name": "OnePlus Pad 2 (2024) / OnePlus Pad Pro (`rainbow`) (~`caihong-o`~)",
+   "primary_name": "OnePlus Pad 2 (2024) / OnePlus Pad Pro (`rainbow`)",
    "names": [
-    "OnePlus Pad Pro",
+    "OnePlus Pad Pro China",
     "一加平板 Pro 国行版",
     "OnePlus OPD2404",
     "Oneplus OPD2404"
    ],
    "aliases": [
-    "OnePlus Pad Pro",
+    "OnePlus Pad Pro China",
+    "caihong-o",
     "一加平板 Pro 国行版",
+    "一加 OPD2404",
+    "一加OPD2404",
     "OPD2404",
     "Oneplus OPD2404"
    ],
@@ -3503,7 +3973,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3511,13 +3981,19 @@
    "primary_name": "OnePlus Pad (2024)",
    "names": [
     "OnePlus Pad (2024)",
+    "OnePlus Pad (2024) China",
     "一加平板 (2024) 国行版",
     "OnePlus OPD2407",
     "Oneplus OPD2407"
    ],
    "aliases": [
+    "OnePlus Pad (2024) China",
     "dunhuang-o",
+    "一加 Pad (2024)",
+    "一加Pad(2024)",
     "一加平板 (2024) 国行版",
+    "一加 OPD2407",
+    "一加OPD2407",
     "OPD2407",
     "Oneplus OPD2407"
    ],
@@ -3529,7 +4005,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3537,16 +4013,22 @@
    "primary_name": "OnePlus Pad 3 / OnePlus Pad 2 Pro",
    "names": [
     "OnePlus Pad 3 / OnePlus Pad 2 Pro",
-    "OnePlus Pad 2 Pro",
+    "OnePlus Pad 2 Pro China",
     "一加平板 2 Pro 国行版",
     "OnePlus OPD2413",
+    "OnePlus Pad 2 Pro",
     "Oneplus OPD2413"
    ],
    "aliases": [
-    "OnePlus Pad 2 Pro",
+    "OnePlus Pad 2 Pro China",
     "erhai-o",
+    "一加 Pad 3 / OnePlus Pad 2 Pro",
+    "一加Pad3/OnePlusPad2Pro",
     "一加平板 2 Pro 国行版",
+    "一加 OPD2413",
+    "一加OPD2413",
     "OnePlus Pad 2 Pro (CN)",
+    "OnePlus Pad 2 Pro",
     "OPD2413",
     "Oneplus OPD2413"
    ],
@@ -3558,7 +4040,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3566,15 +4048,21 @@
    "primary_name": "OnePlus Pad 3 / OnePlus Pad 2 Pro",
    "names": [
     "OnePlus Pad 3 / OnePlus Pad 2 Pro",
-    "OnePlus Pad 3",
+    "OnePlus Pad 3 Global",
     "一加平板 3 国际版",
-    "OnePlus OPD2415"
+    "OnePlus OPD2415",
+    "OnePlus Pad 3"
    ],
    "aliases": [
-    "OnePlus Pad 3",
+    "OnePlus Pad 3 Global",
     "erhai-o",
+    "一加 Pad 3 / OnePlus Pad 2 Pro",
+    "一加Pad3/OnePlusPad2Pro",
     "一加平板 3 国际版",
+    "一加 OPD2415",
+    "一加OPD2415",
     "OnePlus Pad 3 (GLO)",
+    "OnePlus Pad 3",
     "OnePlus Pad 3 (EU)",
     "OnePlus Pad 3 (IN)",
     "OnePlus Pad 3 (NA)"
@@ -3590,7 +4078,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:GLO; ARB:EU",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3598,15 +4086,18 @@
    "primary_name": "OnePlus Pad Lite",
    "names": [
     "OnePlus Pad Lite",
-    "OnePlus Pad Lite Wi-Fi",
-    "一加平板 Lite",
-    "一加平板 Lite Wi-Fi",
+    "OnePlus Pad Lite Wi-Fi Global",
+    "一加平板 Lite Wi-Fi 国际版",
     "OnePlus OPD2480"
    ],
    "aliases": [
-    "OnePlus Pad Lite Wi-Fi",
-    "一加平板 Lite Wi-Fi",
-    "一加平板 Lite"
+    "OnePlus Pad Lite Wi-Fi Global",
+    "fiji-o",
+    "一加 Pad Lite",
+    "一加PadLite",
+    "一加平板 Lite Wi-Fi 国际版",
+    "一加 OPD2480",
+    "一加OPD2480"
    ],
    "series": "Pad",
    "year": null,
@@ -3616,7 +4107,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3624,15 +4115,18 @@
    "primary_name": "OnePlus Pad Lite",
    "names": [
     "OnePlus Pad Lite",
-    "OnePlus Pad Lite LTE",
-    "一加平板 Lite",
-    "一加平板 Lite LTE",
+    "OnePlus Pad Lite LTE Global",
+    "一加平板 Lite LTE 国际版",
     "OnePlus OPD2481"
    ],
    "aliases": [
-    "OnePlus Pad Lite LTE",
-    "一加平板 Lite LTE",
-    "一加平板 Lite",
+    "OnePlus Pad Lite LTE Global",
+    "fiji-o",
+    "一加 Pad Lite",
+    "一加PadLite",
+    "一加平板 Lite LTE 国际版",
+    "一加 OPD2481",
+    "一加OPD2481",
     "OPD2481"
    ],
    "series": "Pad",
@@ -3644,7 +4138,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3652,16 +4146,19 @@
    "primary_name": "OnePlus Pad Go 2",
    "names": [
     "OnePlus Pad Go 2",
-    "OnePlus Pad Go 2 Wi-Fi",
-    "一加平板 Go 2",
-    "一加平板 Go 2 Wi-Fi",
+    "OnePlus Pad Go 2 Wi-Fi Global",
+    "一加平板 Go 2 Wi-Fi 国际版",
     "OnePlus OPD2504",
     "OnePlus Pad Go 2 WiFi"
    ],
    "aliases": [
-    "OnePlus Pad Go 2 Wi-Fi",
-    "一加平板 Go 2 Wi-Fi",
-    "一加平板 Go 2",
+    "OnePlus Pad Go 2 Wi-Fi Global",
+    "greenland-o",
+    "一加 Pad Go 2",
+    "一加PadGo2",
+    "一加平板 Go 2 Wi-Fi 国际版",
+    "一加 OPD2504",
+    "一加OPD2504",
     "OPD2504",
     "OnePlus Pad Go 2 WiFi"
    ],
@@ -3674,7 +4171,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3682,18 +4179,23 @@
    "primary_name": "OnePlus Pad Go 2",
    "names": [
     "OnePlus Pad Go 2",
-    "OnePlus Pad Go 2 5G",
-    "一加平板 Go 2",
-    "一加平板 Go 2 5G",
+    "OnePlus Pad Go 2 5G Global",
+    "一加平板 Go 2 5G 国际版",
     "OnePlus OPD2505",
+    "OnePlus Pad Go 2 5G",
     "OnePlus Pad Go 2 5G (GLO)",
     "OnePlus Pad Go 2 5G (IN)"
    ],
    "aliases": [
-    "OnePlus Pad Go 2 5G",
-    "一加平板 Go 2 5G",
-    "一加平板 Go 2",
+    "OnePlus Pad Go 2 5G Global",
+    "greenland-o",
+    "一加 Pad Go 2",
+    "一加PadGo2",
+    "一加平板 Go 2 5G 国际版",
+    "一加 OPD2505",
+    "一加OPD2505",
     "OPD2505",
+    "OnePlus Pad Go 2 5G",
     "OnePlus Pad Go 2 5G (GLO)",
     "OnePlus Pad Go 2 5G (IN)"
    ],
@@ -3707,7 +4209,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3715,13 +4217,19 @@
    "primary_name": "OnePlus Pad 2 (2025)",
    "names": [
     "OnePlus Pad 2 (2025)",
+    "OnePlus Pad 2 (2025) China",
     "一加平板 2 (2025) 国行版",
     "OnePlus OPD2508",
     "Oneplus OPD2508"
    ],
    "aliases": [
-    "himalaya-o",
+    "OnePlus Pad 2 (2025) China",
+    "himalayan-o",
+    "一加 Pad 2 (2025)",
+    "一加Pad2(2025)",
     "一加平板 2 (2025) 国行版",
+    "一加 OPD2508",
+    "一加OPD2508",
     "OPD2508",
     "Oneplus OPD2508"
    ],
@@ -3733,7 +4241,155 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "OPD2513",
+   "primary_name": "OnePlus Pad 3 Pro / OnePlus Pad 4",
+   "names": [
+    "OnePlus Pad 3 Pro / OnePlus Pad 4",
+    "OnePlus Pad 3 Pro China",
+    "一加平板 3 Pro 国行版",
+    "OnePlus OPD2513"
+   ],
+   "aliases": [
+    "OnePlus Pad 3 Pro China",
+    "iceland-o",
+    "一加 Pad 3 Pro / OnePlus Pad 4",
+    "一加Pad3Pro/OnePlusPad4",
+    "一加平板 3 Pro 国行版",
+    "一加 OPD2513",
+    "一加OPD2513"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "OPD2514",
+   "primary_name": "OnePlus Pad 3 Pro / OnePlus Pad 4",
+   "names": [
+    "OnePlus Pad 3 Pro / OnePlus Pad 4",
+    "OnePlus Pad 4 Global",
+    "一加平板 4 国际版",
+    "OnePlus OPD2514"
+   ],
+   "aliases": [
+    "OnePlus Pad 4 Global",
+    "iceland-o",
+    "一加 Pad 3 Pro / OnePlus Pad 4",
+    "一加Pad3Pro/OnePlusPad4",
+    "一加平板 4 国际版",
+    "一加 OPD2514",
+    "一加OPD2514"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "OPD2607",
+   "primary_name": "OnePlus Pad Go 2r",
+   "names": [
+    "OnePlus Pad Go 2r",
+    "OnePlus Pad Go 2r Wi-Fi India",
+    "一加平板 Go 2r",
+    "一加平板 Go 2r Wi-Fi 印度版",
+    "OnePlus OPD2607"
+   ],
+   "aliases": [
+    "OnePlus Pad Go 2r Wi-Fi India",
+    "一加 Pad Go 2r",
+    "一加PadGo2r",
+    "一加平板 Go 2r Wi-Fi 印度版",
+    "一加 OPD2607",
+    "一加OPD2607",
+    "一加平板 Go 2r"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "OPD2608",
+   "primary_name": "OnePlus Pad Go 2r",
+   "names": [
+    "OnePlus Pad Go 2r",
+    "OnePlus Pad Go 2r LTE India",
+    "一加平板 Go 2r",
+    "一加平板 Go 2r LTE 印度版",
+    "OnePlus OPD2608"
+   ],
+   "aliases": [
+    "OnePlus Pad Go 2r LTE India",
+    "一加 Pad Go 2r",
+    "一加PadGo2r",
+    "一加平板 Go 2r LTE 印度版",
+    "一加 OPD2608",
+    "一加OPD2608",
+    "一加平板 Go 2r"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "OPD2621",
+   "primary_name": "OnePlus Pad Go 2r",
+   "names": [
+    "OnePlus Pad Go 2r",
+    "OnePlus Pad Go 2r Lite Edition India",
+    "一加平板 Go 2r",
+    "一加平板 Go 2r Lite Edition 印度版",
+    "OnePlus OPD2621"
+   ],
+   "aliases": [
+    "OnePlus Pad Go 2r Lite Edition India",
+    "一加 Pad Go 2r",
+    "一加PadGo2r",
+    "一加平板 Go 2r Lite Edition 印度版",
+    "一加 OPD2621",
+    "一加OPD2621",
+    "一加平板 Go 2r"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3747,7 +4403,9 @@
    "aliases": [
     "OnePlus Watch 3 43mm (Global)",
     "chilie",
-    "一加手表 3 43mm 国际版"
+    "一加手表 3 43mm 国际版",
+    "一加 OPWE242",
+    "一加OPWE242"
    ],
    "series": "OnePlus",
    "year": null,
@@ -3757,7 +4415,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3772,7 +4430,11 @@
    "aliases": [
     "OnePlus Watch 2 (China)",
     "bagel",
-    "一加手表 2 国行版"
+    "一加 Watch 2R / OnePlus Watch 2 China",
+    "一加Watch2R/OnePlusWatch2China",
+    "一加手表 2 国行版",
+    "一加 OPWW234",
+    "一加OPWW234"
    ],
    "series": "OnePlus",
    "year": null,
@@ -3782,7 +4444,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3796,7 +4458,9 @@
    "aliases": [
     "OnePlus Watch 3 (China)~",
     "chilie",
-    "一加手表 3 国行版~"
+    "一加手表 3 国行版~",
+    "一加 OPWW251",
+    "一加OPWW251"
    ],
    "series": "OnePlus",
    "year": null,
@@ -3806,7 +4470,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3821,7 +4485,11 @@
    "aliases": [
     "OnePlus Watch 2 (Global)",
     "almond",
-    "一加手表 2 国际版"
+    "一加 Watch 2",
+    "一加Watch2",
+    "一加手表 2 国际版",
+    "一加 OPWWE231",
+    "一加OPWWE231"
    ],
    "series": "OnePlus",
    "year": null,
@@ -3831,7 +4499,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3846,7 +4514,11 @@
    "aliases": [
     "OnePlus Watch 2R",
     "bagel",
-    "一加手表 2R 国际版"
+    "一加 Watch 2R / OnePlus Watch 2 China",
+    "一加Watch2R/OnePlusWatch2China",
+    "一加手表 2R 国际版",
+    "一加 OPWWE234",
+    "一加OPWWE234"
    ],
    "series": "OnePlus",
    "year": null,
@@ -3856,7 +4528,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3870,7 +4542,9 @@
    "aliases": [
     "OnePlus Watch 3 (Global)",
     "chilie",
-    "一加手表 3 国际版"
+    "一加手表 3 国际版",
+    "一加 OPWWE251",
+    "一加OPWWE251"
    ],
    "series": "OnePlus",
    "year": null,
@@ -3880,7 +4554,37 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "OPWWE261",
+   "primary_name": "OnePlus Watch 4",
+   "names": [
+    "OnePlus Watch 4",
+    "OnePlus Watch 4 (Global)",
+    "一加手表 4",
+    "一加手表 4 国际版",
+    "OnePlus OPWWE261"
+   ],
+   "aliases": [
+    "OnePlus Watch 4 (Global)",
+    "一加 Watch 4",
+    "一加Watch4",
+    "一加手表 4 国际版",
+    "一加 OPWWE261",
+    "一加OPWWE261",
+    "一加手表 4"
+   ],
+   "series": "OnePlus",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3895,6 +4599,8 @@
    "aliases": [
     "OnePlus Ace China",
     "pickle",
+    "一加 10R / OnePlus Ace",
+    "一加10R/OnePlusAce",
     "一加 Ace 国行版",
     "PGKM10",
     "Oneplus PGKM10"
@@ -3907,7 +4613,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3923,7 +4629,11 @@
    "aliases": [
     "OnePlus Ace Pro China / Genshin Impact Edition",
     "ovaltine",
+    "一加 10T / OnePlus Ace Pro",
+    "一加10T/OnePlusAcePro",
     "一加 Ace Pro 国行版 / 原神限定版",
+    "一加 Ace Pro / OnePlus 10T",
+    "一加AcePro/OnePlus10T",
     "PGP110",
     "OnePlus Ace Pro"
    ],
@@ -3935,7 +4645,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3951,7 +4661,11 @@
    "aliases": [
     "OnePlus Ace Race China",
     "qqcandy",
+    "一加 Ace Race",
+    "一加AceRace",
     "一加 Ace 竞速版 国行版",
+    "一加 Ace Racing",
+    "一加AceRacing",
     "PGZ110",
     "Oneplus PGZ110"
    ],
@@ -3963,7 +4677,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -3977,6 +4691,8 @@
    "aliases": [
     "OnePlus 11 China",
     "salami",
+    "一加 11",
+    "一加11",
     "一加 11 国行版",
     "PHB110"
    ],
@@ -3988,7 +4704,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4004,7 +4720,11 @@
    "aliases": [
     "OnePlus Ace 2 China / Genshin Impact Edition",
     "udon",
+    "一加 11R / OnePlus Ace 2",
+    "一加11R/OnePlusAce2",
     "一加 Ace 2 国行版 / 原神定制礼盒",
+    "一加 Ace 2 / OnePlus 11R",
+    "一加Ace2/OnePlus11R",
     "PHK110",
     "OnePlus Ace 2"
    ],
@@ -4016,7 +4736,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4031,6 +4751,8 @@
    "aliases": [
     "OnePlus Ace 2V China",
     "vitamin",
+    "一加 Ace 2V / OnePlus Nord 3",
+    "一加Ace2V/OnePlusNord3",
     "一加 Ace 2V 国行版",
     "PHP110",
     "OnePlus Ace 2V"
@@ -4043,7 +4765,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4072,7 +4794,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4101,7 +4823,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4131,7 +4853,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4161,7 +4883,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4191,7 +4913,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4204,15 +4926,15 @@
     "一加 13 国行版"
    ],
    "aliases": [
-    "一加13",
     "一加 13",
+    "一加13",
     "OnePlus 13 China",
     "dodge",
     "一加 13 国行版",
     "OnePlus 13 (CN)",
     "PJZ110"
    ],
-   "series": "Number",
+   "series": "数字旗舰",
    "year": 2024,
    "regions": [
     "cn",
@@ -4220,7 +4942,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4234,9 +4956,9 @@
     "一加 Ace 5 国行版"
    ],
    "aliases": [
-    "Ace 5",
-    "一加Ace5",
     "一加 Ace 5",
+    "一加Ace5",
+    "Ace 5",
     "OnePlus Ace 5 China",
     "giulia",
     "OnePlus Ace 5 / OnePlus 13R",
@@ -4252,7 +4974,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4265,9 +4987,9 @@
     "一加 Ace 5 Pro 国行版"
    ],
    "aliases": [
-    "Ace 5 Pro",
-    "一加Ace5Pro",
     "一加 Ace 5 Pro",
+    "一加Ace5Pro",
+    "Ace 5 Pro",
     "OnePlus Ace 5 Pro China",
     "hummer",
     "一加 Ace 5 Pro 国行版",
@@ -4282,7 +5004,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4297,6 +5019,8 @@
    "aliases": [
     "OnePlus 13T China",
     "pagani",
+    "一加 13T / OnePlus 13s",
+    "一加13T/OnePlus13s",
     "一加 13T 国行版",
     "OnePlus 13T (CN)",
     "OnePlus 13T",
@@ -4310,7 +5034,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4324,6 +5048,8 @@
    "aliases": [
     "OnePlus Ace 5 Ultra China",
     "emira",
+    "一加 Ace 5 Ultra",
+    "一加Ace5Ultra",
     "一加 Ace 5 至尊版 国行版",
     "PLC110"
    ],
@@ -4335,7 +5061,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4350,7 +5076,11 @@
    "aliases": [
     "OnePlus Ace 5 Race China",
     "subaru",
+    "一加 Ace 5 Race",
+    "一加Ace5Race",
     "一加 Ace 5 竞速版 国行版",
+    "一加 Ace 5 Racing",
+    "一加Ace5Racing",
     "PLF110",
     "OnePlus Ace 5 Racing"
    ],
@@ -4362,7 +5092,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4370,25 +5100,28 @@
    "primary_name": "OnePlus 15",
    "names": [
     "OnePlus 15",
+    "一加 15",
     "OnePlus 15 China",
     "一加 15 国行版"
    ],
    "aliases": [
-    "OnePlus 15 China",
+    "一加 15",
+    "一加15",
     "infiniti",
+    "OnePlus 15 China",
     "一加 15 国行版",
     "OnePlus 15 (CN)",
     "PLK110"
    ],
-   "series": "OnePlus",
-   "year": null,
+   "series": "数字旗舰",
+   "year": 2025,
    "regions": [
-    "global",
-    "cn"
+    "cn",
+    "global"
    ],
-   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN; oplusrom:links",
-   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
+   "source_url": "",
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4401,9 +5134,9 @@
     "一加 Ace 6 国行版"
    ],
    "aliases": [
-    "Ace 6",
-    "一加Ace6",
     "一加 Ace 6",
+    "一加Ace6",
+    "Ace 6",
     "OnePlus Ace 6 China",
     "ktm",
     "一加 Ace 6 国行版",
@@ -4418,7 +5151,7 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4432,9 +5165,9 @@
     "一加 Ace 6T 国行版"
    ],
    "aliases": [
-    "Ace 6T",
-    "一加Ace6T",
     "一加 Ace 6T",
+    "一加Ace6T",
+    "Ace 6T",
     "OnePlus Ace 6T China",
     "macan",
     "OnePlus Ace 6T / OnePlus 15R",
@@ -4450,24 +5183,28 @@
    ],
    "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
    "source_url": "",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "PLU110",
-   "primary_name": "OnePlus Turbo 6",
+   "primary_name": "OnePlus Turbo 6 / OnePlus Nord 6",
    "names": [
-    "OnePlus Turbo 6",
+    "OnePlus Turbo 6 / OnePlus Nord 6",
     "OnePlus Turbo 6 China",
-    "一加 Turbo 6 国行版"
+    "一加 Turbo 6 国行版",
+    "OnePlus Turbo 6"
    ],
    "aliases": [
     "OnePlus Turbo 6 China",
     "volkswagen",
+    "一加 Turbo 6 / OnePlus Nord 6",
+    "一加Turbo6/OnePlusNord6",
     "一加 Turbo 6 国行版",
-    "PLU110"
+    "PLU110",
+    "OnePlus Turbo 6"
    ],
-   "series": "Turbo",
+   "series": "Nord",
    "year": null,
    "regions": [
     "global",
@@ -4475,24 +5212,28 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "PLY110",
-   "primary_name": "OnePlus Turbo 6V",
+   "primary_name": "OnePlus Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
    "names": [
-    "OnePlus Turbo 6V",
-    "OnePlus Turbo 6V China",
-    "一加 Turbo 6V 国行版"
+    "OnePlus Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+    "OnePlus Turbo 6V China / OnePlus Turbo 6Vs China",
+    "一加 Turbo 6V 国行版 / 一加 Turbo 6Vs 国行版",
+    "OnePlus Turbo 6V"
    ],
    "aliases": [
-    "OnePlus Turbo 6V China",
+    "OnePlus Turbo 6V China / OnePlus Turbo 6Vs China",
     "prado",
-    "一加 Turbo 6V 国行版",
-    "PLY110"
+    "一加 Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6",
+    "一加Turbo6V/OnePlusTurbo6Vs/OnePlusNordCE6",
+    "一加 Turbo 6V 国行版 / 一加 Turbo 6Vs 国行版",
+    "PLY110",
+    "OnePlus Turbo 6V"
    ],
-   "series": "Turbo",
+   "series": "Nord",
    "year": null,
    "regions": [
     "global",
@@ -4500,45 +5241,254 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; oplusrom:links",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "PLZ110",
    "primary_name": "OnePlus 15T",
    "names": [
-    "OnePlus 15T"
+    "OnePlus 15T",
+    "OnePlus 15T China",
+    "一加 15T 国行版"
    ],
    "aliases": [
+    "OnePlus 15T China",
+    "fairlady",
+    "一加 15T",
+    "一加15T",
+    "一加 15T 国行版",
     "OnePlus 15T (CN)"
    ],
    "series": "OnePlus",
    "year": null,
    "regions": [
+    "global",
     "cn"
    ],
-   "source": "ARB DEVICE_METADATA (CN)",
-   "source_url": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
-   "updated_at": "2026-12-28"
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "PMB110",
+   "primary_name": "OnePlus Ace 6 Ultra",
+   "names": [
+    "OnePlus Ace 6 Ultra",
+    "OnePlus Ace 6 Ultra China",
+    "一加 Ace 6 至尊版 国行版"
+   ],
+   "aliases": [
+    "OnePlus Ace 6 Ultra China",
+    "roadster",
+    "一加 Ace 6 Ultra",
+    "一加Ace6Ultra",
+    "一加 Ace 6 至尊版 国行版"
+   ],
+   "series": "Ace",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "PMS110",
+   "primary_name": "OnePlus Ace 7 Pro",
+   "names": [
+    "OnePlus Ace 7 Pro",
+    "一加 Ace 7 Pro",
+    "OnePlus Ace 7 Pro China",
+    "一加 Ace 7 Pro 国行版"
+   ],
+   "aliases": [
+    "一加 Ace 7 Pro",
+    "一加Ace7Pro",
+    "一加 ace7pro",
+    "Ace 7 Pro",
+    "redalert",
+    "OnePlus Ace 7 Pro China",
+    "一加 Ace 7 Pro 国行版"
+   ],
+   "series": "Ace",
+   "year": 2026,
+   "regions": [
+    "cn",
+    "global"
+   ],
+   "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "",
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
    "codename": "PYB110",
    "primary_name": "OnePlus 16",
    "names": [
-    "OnePlus 16"
+    "OnePlus 16",
+    "一加 16",
+    "OnePlus 16 China",
+    "一加 16 国行版"
    ],
    "aliases": [
+    "一加 16",
+    "一加16",
+    "一加 16 5G",
+    "OnePlus 16 China",
+    "pokemon",
+    "一加 16 国行版",
     "OnePlus 16 (CN)"
    ],
-   "series": "OnePlus",
+   "series": "数字旗舰",
+   "year": 2026,
+   "regions": [
+    "cn",
+    "global"
+   ],
+   "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md; ARB:CN",
+   "source_url": "",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "PYF110",
+   "primary_name": "OnePlus Ace 7",
+   "names": [
+    "OnePlus Ace 7",
+    "一加 Ace 7",
+    "OnePlus Ace 7 China",
+    "一加 Ace 7 国行版"
+   ],
+   "aliases": [
+    "一加 Ace 7",
+    "一加Ace7",
+    "Ace 7",
+    "mario",
+    "OnePlus Ace 7 China",
+    "一加 Ace 7 国行版"
+   ],
+   "series": "Ace",
+   "year": 2026,
+   "regions": [
+    "cn",
+    "global"
+   ],
+   "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "PYN110",
+   "primary_name": "OnePlus Turbo 7",
+   "names": [
+    "OnePlus Turbo 7",
+    "一加 Turbo 7",
+    "OnePlus Turbo 7 China",
+    "一加 Turbo 7 国行版"
+   ],
+   "aliases": [
+    "一加 Turbo 7",
+    "一加Turbo7",
+    "Turbo 7",
+    "warcraft",
+    "OnePlus Turbo 7 China",
+    "一加 Turbo 7 国行版"
+   ],
+   "series": "Turbo",
+   "year": 2026,
+   "regions": [
+    "cn",
+    "global"
+   ],
+   "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "PYP110",
+   "primary_name": "OnePlus Turbo 7 Pro",
+   "names": [
+    "OnePlus Turbo 7 Pro",
+    "一加 Turbo 7 Pro",
+    "OnePlus Turbo 7 Pro China",
+    "一加 Turbo 7 Pro 国行版"
+   ],
+   "aliases": [
+    "一加 Turbo 7 Pro",
+    "一加Turbo7Pro",
+    "Turbo 7 Pro",
+    "starcraft",
+    "OnePlus Turbo 7 Pro China",
+    "一加 Turbo 7 Pro 国行版"
+   ],
+   "series": "Turbo",
+   "year": 2026,
+   "regions": [
+    "cn",
+    "global"
+   ],
+   "source": "curated seed; MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "PYR110",
+   "primary_name": "OnePlus Turbo 6X Pro",
+   "names": [
+    "OnePlus Turbo 6X Pro",
+    "OnePlus Turbo 6X Pro China",
+    "一加 Turbo 6X Pro 国行版"
+   ],
+   "aliases": [
+    "OnePlus Turbo 6X Pro China",
+    "lol",
+    "一加 Turbo 6X Pro",
+    "一加Turbo6XPro",
+    "一加 Turbo 6X Pro 国行版"
+   ],
+   "series": "Turbo",
    "year": null,
    "regions": [
+    "global",
     "cn"
    ],
-   "source": "ARB DEVICE_METADATA (CN)",
-   "source_url": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
-   "updated_at": "2026-12-28"
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
+  },
+  {
+   "brand": "oneplus",
+   "codename": "PYS110",
+   "primary_name": "OnePlus Turbo 6X / OnePlus Turbo 6Xs",
+   "names": [
+    "OnePlus Turbo 6X / OnePlus Turbo 6Xs",
+    "OnePlus Turbo 6X China / OnePlus Turbo 6Xs China",
+    "一加 Turbo 6X 国行版 / 一加 Turbo 6Xs 国行版"
+   ],
+   "aliases": [
+    "OnePlus Turbo 6X China / OnePlus Turbo 6Xs China",
+    "kof",
+    "一加 Turbo 6X / OnePlus Turbo 6Xs",
+    "一加Turbo6X/OnePlusTurbo6Xs",
+    "一加 Turbo 6X 国行版 / 一加 Turbo 6Xs 国行版"
+   ],
+   "series": "Turbo",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4552,6 +5502,8 @@
    "aliases": [
     "OnePlus Band India",
     "audio",
+    "一加 Band",
+    "一加Band",
     "一加 Band 印度版"
    ],
    "series": "OnePlus",
@@ -4562,7 +5514,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4577,7 +5529,11 @@
    ],
    "aliases": [
     "OnePlus Watch China / Cyberpunk 2077 Limited Edition",
+    "一加 Watch",
+    "一加Watch",
     "一加手表 国行版 / Cyberpunk 2077 限定版",
+    "一加 W301CN",
+    "一加W301CN",
     "一加手表"
    ],
    "series": "OnePlus",
@@ -4588,7 +5544,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4601,7 +5557,11 @@
     "OnePlus W301GB"
    ],
    "aliases": [
+    "一加 Watch",
+    "一加Watch",
     "一加手表 国际版 / 钴合金限定版 (国际) / 哈利波特限定版",
+    "一加 W301GB",
+    "一加W301GB",
     "一加手表"
    ],
    "series": "OnePlus",
@@ -4612,7 +5572,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "oneplus",
@@ -4627,7 +5587,11 @@
    ],
    "aliases": [
     "OnePlus Watch Cobalt Limited Edition (China)",
+    "一加 Watch",
+    "一加Watch",
     "一加手表 钴合金限定版 (国行)",
+    "一加 W501CN",
+    "一加W501CN",
     "一加手表"
    ],
    "series": "OnePlus",
@@ -4638,7 +5602,7 @@
    ],
    "source": "MobileModels:mm_oneplus_en.md; MobileModels:mm_oneplus.md",
    "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   }
  ]
 }

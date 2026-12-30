@@ -61,13 +61,31 @@
 
 `CPH2659`: OPPO Find X8 Pro
 
-**OPPO Find X9:**
+**OPPO Find X9 (`zhujiang`):**
 
 `CPH2797`: OPPO Find X9
 
-**OPPO Find X9 Pro:**
+`OPG07`: OPPO Find X9 (KDDI)
+
+**OPPO Find X9 Pro (`changjiang`):**
 
 `CPH2791`: OPPO Find X9 Pro
+
+**OPPO Find X9s (`aurora`):**
+
+`CPH2873`: OPPO Find X9s
+
+**OPPO Find X9 Ultra (`lighthouse`):**
+
+`CPH2841`: OPPO Find X9 Ultra
+
+**OPPO Find X10 (`uranus`):**
+
+`CPH2911`: OPPO Find X10
+
+**OPPO Find X10 Pro Max (`mars`):**
+
+`CPH2913`: OPPO Find X10 Pro Max
 
 ## Find N series
 
@@ -90,6 +108,10 @@
 **OPPO Find N5 (`petrel`):**
 
 `CPH2671`: OPPO Find N5
+
+**OPPO Find N6 (`swangoose`):**
+
+`CPH2765`: OPPO Find N6
 
 ## Reno series
 
@@ -335,9 +357,21 @@
 
 `CPH2811`: OPPO Reno15 Pro 5G / OPPO Reno15 Pro Max 5G
 
-**OPPO Reno15 F / OPPO Reno15 FS:**
+**OPPO Reno15 F / OPPO Reno15 FS / OPPO Reno15c / OPPO Reno15 A:**
 
-`CPH2801`: OPPO Reno15 F 5G / OPPO Reno15 FS 5G
+`CPH2801`: OPPO Reno15 F 5G / OPPO Reno15 FS 5G / OPPO Reno15c 5G / OPPO Reno15 A
+
+**OPPO Reno16:**
+
+`CPH2865`: OPPO Reno16 5G
+
+**OPPO Reno16 Pro:**
+
+`CPH2863`: OPPO Reno16 Pro 5G
+
+**OPPO Reno16 F / OPPO Reno16 FS / OPPO Reno16c:**
+
+`CPH2859`: OPPO Reno16 F 5G / OPPO Reno16 FS 5G / OPPO Reno16c 5G
 
 ## F series
 
@@ -438,6 +472,22 @@
 **OPPO F31 Pro+:**
 
 `CPH2757`: OPPO F31 Pro+ 5G
+
+**OPPO F33:**
+
+`CPH2777`: OPPO F33 5G
+
+**OPPO F33 Pro:**
+
+`CPH2835`: OPPO F33 Pro 5G
+
+**OPPO F35:**
+
+`CPH2931`: OPPO F35 5G
+
+**OPPO F35 Pro:**
+
+`CPH2829`: OPPO F35 Pro 5G
 
 ## R series
 
@@ -547,19 +597,25 @@
 
 `CPH2817`: OPPO A6
 
-`CPH2831`: OPPO A6 5G
+`CPH2831`: OPPO A6 5G Global
+
+`CPH2785`: OPPO A6 5G India
 
 **OPPO A6 Pro:**
 
 `CPH2799`: OPPO A6 Pro
 
-`CPH2781`: OPPO A6 Pro 5G
+`CPH2781`: OPPO A6 Pro 5G Global
+
+`CPH2827`: OPPO A6 Pro 5G India
 
 **OPPO A6s:**
 
 `CPH2815`: OPPO A6s
 
-`CPH2789`: OPPO A6s 5G
+`CPH2789`: OPPO A6s 5G Global
+
+`CPH2889`: OPPO A6s 5G India
 
 **OPPO A6x:**
 
@@ -573,9 +629,17 @@
 
 `CPH2847`: OPPO A6t
 
+`CPH2853`: OPPO A6t 5G
+
 **OPPO A6t Pro:**
 
 `CPH2849`: OPPO A6t Pro
+
+`CPH2851`: OPPO A6t Pro 5G
+
+**OPPO A6c:**
+
+`CPH2895`: OPPO A6c
 
 **OPPO A7:**
 
@@ -588,6 +652,14 @@
 **OPPO AX7 Pro:**
 
 `CPH1893` `CPH1893RU`: OPPO AX7 Pro
+
+**OPPO A7 Pro:**
+
+`CPH2931`: OPPO A7 Pro 5G
+
+**OPPO A7 Pro Max:**
+
+`CPH2909`: OPPO A7 Pro Max 5G
 
 **OPPO A9:**
 
@@ -829,9 +901,25 @@
 
 `CPH2761`: OPPO K13 Turbo 5G
 
-**OPPO K13 Turbo Pro:**
+**OPPO K13 Turbo Pro (`knight-h`):**
 
 `CPH2731`: OPPO K13 Turbo Pro 5G
+
+**OPPO K14:**
+
+`CPH2869`: OPPO K14 5G
+
+**OPPO K14x:**
+
+`CPH2871`: OPPO K14x 5G
+
+**OPPO K14 Lite:**
+
+`CPH3007`: OPPO K14 Lite
+
+**OPPO K14 Plus:**
+
+`CPH3009`: OPPO K14 Plus
 
 ## Pad series
 
@@ -839,11 +927,11 @@
 
 `OPD2102A`: OPPO Pad Air
 
-**OPPO Pad 2:**
+**OPPO Pad 2 (`aries`):**
 
 `OPD2202`: OPPO Pad 2
 
-**OPPO Pad Neo:**
+**OPPO Pad Neo (`bluey`):**
 
 `OPD2302`: OPPO Pad Neo Wi-Fi
 
@@ -857,11 +945,29 @@
 
 `OPD2402`: OPPO Pad 3 Pro
 
-**OPPO Pad SE:**
+**OPPO Pad 5 (`greenland`):**
+
+`OPD2502`: OPPO Pad 5 Wi-Fi
+
+`OPD2503`: OPPO Pad 5 5G
+
+**OPPO Pad 5 Pro (`iceland`):**
+
+`OPD2512`: OPPO Pad 5 Pro
+
+**OPPO Pad SE (`fiji`):**
 
 `OPD2419`: OPPO Pad SE Wi-Fi
 
 `OPD2420`: OPPO Pad SE LTE
+
+**OPPO Pad Mini (`ivy`):**
+
+`OPD2516`: OPPO Pad Mini
+
+**OPPO Pad 6 F:**
+
+`OPD2605`: OPPO Pad 6 F
 
 ## Watch/Band series
 
@@ -896,3 +1002,15 @@
 **OPPO Watch X2 (`starriver`) (`starrivere`) (`xinghe`):**
 
 `OWWE251`: OPPO Watch X2
+
+**OPPO Watch X2 Mini (`xingchen`):**
+
+`OWWE242`: OPPO Watch X2 Mini
+
+**OPPO Watch X3 (`taycan`):**
+
+`OWWE261`: OPPO Watch X3
+
+**OPPO Watch S:**
+
+`OWWE262`: OPPO Watch S

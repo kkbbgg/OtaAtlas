@@ -1,8 +1,8 @@
 {
  "brand": "xiaomi",
  "version": 1,
- "updated_at": "2026-12-28",
- "source": "Updater-KMP device-list",
+ "updated_at": "2026-12-30",
+ "source": "Updater-KMP device-list + curated Chinese aliases",
  "entries": [
   {
    "brand": "redmi",
@@ -10,17 +10,21 @@
    "primary_name": "Redmi K30 4G",
    "names": [
     "Redmi K30 4G",
-    "POCO X2 4G"
+    "POCO X2 4G",
+    "红米 K30 4G",
+    "红米K304G"
    ],
    "aliases": [
+    "红米 K30 4G",
+    "红米K304G",
     "POCO X2 4G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -28,17 +32,21 @@
    "primary_name": "Redmi A4 5G",
    "names": [
     "Redmi A4 5G",
-    "POCO C75 5G"
+    "POCO C75 5G",
+    "红米 A4 5G",
+    "红米A45G"
    ],
    "aliases": [
+    "红米 A4 5G",
+    "红米A45G",
     "POCO C75 5G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -48,9 +56,13 @@
     "Redmi A5",
     "REDMI A7",
     "POCO C71",
-    "POCO C81x"
+    "POCO C81x",
+    "红米 A5",
+    "红米A5"
    ],
    "aliases": [
+    "红米 A5",
+    "红米A5",
     "REDMI A7",
     "POCO C71",
     "POCO C81x"
@@ -58,9 +70,9 @@
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -68,92 +80,121 @@
    "primary_name": "Redmi K30",
    "names": [
     "Redmi K30",
-    "K30i"
+    "K30i",
+    "红米 K30",
+    "红米K30"
    ],
    "aliases": [
+    "红米 K30",
+    "红米K30",
     "K30i"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "spark",
    "primary_name": "Redmi Pad SE 8.7 4G",
    "names": [
-    "Redmi Pad SE 8.7 4G"
+    "Redmi Pad SE 8.7 4G",
+    "红米 Pad SE 8.7 4G",
+    "红米PadSE8.74G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Pad SE 8.7 4G",
+    "红米PadSE8.74G"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "flare",
    "primary_name": "Redmi Pad SE 8.7 WiFi",
    "names": [
-    "Redmi Pad SE 8.7 WiFi"
+    "Redmi Pad SE 8.7 WiFi",
+    "红米 Pad SE 8.7 WiFi",
+    "红米PadSE8.7WiFi"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Pad SE 8.7 WiFi",
+    "红米PadSE8.7WiFi"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "umi",
    "primary_name": "Xiaomi 10",
    "names": [
-    "Xiaomi 10"
+    "Xiaomi 10",
+    "小米 10",
+    "小米10"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 10",
+    "小米10"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "cmi",
    "primary_name": "Xiaomi 10 Pro",
    "names": [
-    "Xiaomi 10 Pro"
+    "Xiaomi 10 Pro",
+    "小米 10 Pro",
+    "小米10Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 10 Pro",
+    "小米10Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "joyeuse",
    "primary_name": "Redmi Note 9 Pro",
    "names": [
-    "Redmi Note 9 Pro"
+    "Redmi Note 9 Pro",
+    "红米 Note 9 Pro",
+    "红米Note9Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 9 Pro",
+    "红米Note9Pro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -162,78 +203,102 @@
    "names": [
     "Redmi Note 9 Pro (India)",
     "Note 9S",
-    "Note 10 Lite"
+    "Note 10 Lite",
+    "红米 Note 9 Pro (India)",
+    "红米Note9Pro(India)"
    ],
    "aliases": [
+    "红米 Note 9 Pro (India)",
+    "红米Note9Pro(India)",
     "Note 9S",
     "Note 10 Lite"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "excalibur",
    "primary_name": "Redmi Note 9 Pro Max",
    "names": [
-    "Redmi Note 9 Pro Max"
+    "Redmi Note 9 Pro Max",
+    "红米 Note 9 Pro Max",
+    "红米Note9ProMax"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 9 Pro Max",
+    "红米Note9ProMax"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "lmi",
    "primary_name": "Redmi K30 Pro",
    "names": [
-    "Redmi K30 Pro"
+    "Redmi K30 Pro",
+    "红米 K30 Pro",
+    "红米K30Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K30 Pro",
+    "红米K30Pro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "monet",
    "primary_name": "Xiaomi 10 Lite",
    "names": [
-    "Xiaomi 10 Lite"
+    "Xiaomi 10 Lite",
+    "小米 10 Lite",
+    "小米10Lite"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 10 Lite",
+    "小米10Lite"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "vangogh",
    "primary_name": "Xiaomi 10 Lite (China)",
    "names": [
-    "Xiaomi 10 Lite (China)"
+    "Xiaomi 10 Lite (China)",
+    "小米 10 Lite (China)",
+    "小米10Lite(China)"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 10 Lite (China)",
+    "小米10Lite(China)"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -241,62 +306,81 @@
    "primary_name": "Redmi Note 9",
    "names": [
     "Redmi Note 9",
-    "10X 4G"
+    "10X 4G",
+    "红米 Note 9",
+    "红米Note9"
    ],
    "aliases": [
+    "红米 Note 9",
+    "红米Note9",
     "10X 4G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "atom",
    "primary_name": "Redmi 10X",
    "names": [
-    "Redmi 10X"
+    "Redmi 10X",
+    "红米 10X",
+    "红米10X"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 10X",
+    "红米10X"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "bomb",
    "primary_name": "Redmi 10X Pro",
    "names": [
-    "Redmi 10X Pro"
+    "Redmi 10X Pro",
+    "红米 10X Pro",
+    "红米10XPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 10X Pro",
+    "红米10XPro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "toco",
    "primary_name": "Xiaomi Note 10 Lite",
    "names": [
-    "Xiaomi Note 10 Lite"
+    "Xiaomi Note 10 Lite",
+    "小米 Note 10 Lite",
+    "小米Note10Lite"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Note 10 Lite",
+    "小米Note10Lite"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -304,17 +388,21 @@
    "primary_name": "Redmi 9",
    "names": [
     "Redmi 9",
-    "9 Prime"
+    "9 Prime",
+    "红米 9",
+    "红米9"
    ],
    "aliases": [
+    "红米 9",
+    "红米9",
     "9 Prime"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -327,39 +415,49 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "cezanne",
    "primary_name": "Redmi K30 Ultra",
    "names": [
-    "Redmi K30 Ultra"
+    "Redmi K30 Ultra",
+    "红米 K30 Ultra",
+    "红米K30Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K30 Ultra",
+    "红米K30Ultra"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "cas",
    "primary_name": "Xiaomi 10 Ultra",
    "names": [
-    "Xiaomi 10 Ultra"
+    "Xiaomi 10 Ultra",
+    "小米 10 Ultra",
+    "小米10Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 10 Ultra",
+    "小米10Ultra"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -372,9 +470,9 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -383,18 +481,22 @@
    "names": [
     "Xiaomi 10T",
     "10T Pro",
-    "Redmi K30S Ultra"
+    "Redmi K30S Ultra",
+    "小米 10T",
+    "小米10T"
    ],
    "aliases": [
+    "小米 10T",
+    "小米10T",
     "10T Pro",
     "Redmi K30S Ultra"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -407,9 +509,9 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -418,33 +520,42 @@
    "names": [
     "Redmi 9T",
     "9 Power",
-    "Note 9 4G"
+    "Note 9 4G",
+    "红米 9T",
+    "红米9T"
    ],
    "aliases": [
+    "红米 9T",
+    "红米9T",
     "9 Power",
     "Note 9 4G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "cannon",
    "primary_name": "Redmi Note 9",
    "names": [
-    "Redmi Note 9"
+    "Redmi Note 9",
+    "红米 Note 9",
+    "红米Note9"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 9",
+    "红米Note9"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -453,48 +564,62 @@
    "names": [
     "Xiaomi 10T Lite",
     "10i",
-    "Redmi Note 9 Pro"
+    "Redmi Note 9 Pro",
+    "小米 10T Lite",
+    "小米10TLite"
    ],
    "aliases": [
+    "小米 10T Lite",
+    "小米10TLite",
     "10i",
     "Redmi Note 9 Pro"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "cannong",
    "primary_name": "Redmi Note 9T",
    "names": [
-    "Redmi Note 9T"
+    "Redmi Note 9T",
+    "红米 Note 9T",
+    "红米Note9T"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 9T",
+    "红米Note9T"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "venus",
    "primary_name": "Xiaomi 11",
    "names": [
-    "Xiaomi 11"
+    "Xiaomi 11",
+    "小米 11",
+    "小米11"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 11",
+    "小米11"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -502,17 +627,21 @@
    "primary_name": "Redmi K40",
    "names": [
     "Redmi K40",
-    "POCO F3"
+    "POCO F3",
+    "红米 K40",
+    "红米K40"
    ],
    "aliases": [
+    "红米 K40",
+    "红米K40",
     "POCO F3"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -520,32 +649,41 @@
    "primary_name": "Xiaomi 11i",
    "names": [
     "Xiaomi 11i",
-    "Redmi K40 Pro/Pro+"
+    "Redmi K40 Pro/Pro+",
+    "小米 11i",
+    "小米11i"
    ],
    "aliases": [
+    "小米 11i",
+    "小米11i",
     "Redmi K40 Pro/Pro+"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "mojito",
    "primary_name": "Redmi Note 10",
    "names": [
-    "Redmi Note 10"
+    "Redmi Note 10",
+    "红米 Note 10",
+    "红米Note10"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 10",
+    "红米Note10"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -553,17 +691,21 @@
    "primary_name": "Redmi Note 10S",
    "names": [
     "Redmi Note 10S",
-    "POCO M5s"
+    "POCO M5s",
+    "红米 Note 10S",
+    "红米Note10S"
    ],
    "aliases": [
+    "红米 Note 10S",
+    "红米Note10S",
     "POCO M5s"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -572,48 +714,62 @@
    "names": [
     "Redmi Note 10 (Global)",
     "Note 10T",
-    "POCO M3 Pro"
+    "POCO M3 Pro",
+    "红米 Note 10 (Global)",
+    "红米Note10(Global)"
    ],
    "aliases": [
+    "红米 Note 10 (Global)",
+    "红米Note10(Global)",
     "Note 10T",
     "POCO M3 Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "sweet",
    "primary_name": "Redmi Note 10 Pro",
    "names": [
-    "Redmi Note 10 Pro"
+    "Redmi Note 10 Pro",
+    "红米 Note 10 Pro",
+    "红米Note10Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 10 Pro",
+    "红米Note10Pro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "sweet_k6a",
    "primary_name": "Redmi Note 12 Pro 4G",
    "names": [
-    "Redmi Note 12 Pro 4G"
+    "Redmi Note 12 Pro 4G",
+    "红米 Note 12 Pro 4G",
+    "红米Note12Pro4G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 12 Pro 4G",
+    "红米Note12Pro4G"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -621,32 +777,41 @@
    "primary_name": "Redmi Note 10 Pro (India)",
    "names": [
     "Redmi Note 10 Pro (India)",
-    "Pro Max"
+    "Pro Max",
+    "红米 Note 10 Pro (India)",
+    "红米Note10Pro(India)"
    ],
    "aliases": [
+    "红米 Note 10 Pro (India)",
+    "红米Note10Pro(India)",
     "Pro Max"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "thyme",
    "primary_name": "Xiaomi 10S",
    "names": [
-    "Xiaomi 10S"
+    "Xiaomi 10S",
+    "小米 10S",
+    "小米10S"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 10S",
+    "小米10S"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -659,24 +824,29 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "courbet",
    "primary_name": "Xiaomi 11 Lite 4G",
    "names": [
-    "Xiaomi 11 Lite 4G"
+    "Xiaomi 11 Lite 4G",
+    "小米 11 Lite 4G",
+    "小米11Lite4G"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 11 Lite 4G",
+    "小米11Lite4G"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -684,47 +854,61 @@
    "primary_name": "Xiaomi 11 Ultra",
    "names": [
     "Xiaomi 11 Ultra",
-    "Pro"
+    "Pro",
+    "小米 11 Ultra",
+    "小米11Ultra"
    ],
    "aliases": [
+    "小米 11 Ultra",
+    "小米11Ultra",
     "Pro"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "renoir",
    "primary_name": "Xiaomi 11 Lite",
    "names": [
-    "Xiaomi 11 Lite"
+    "Xiaomi 11 Lite",
+    "小米 11 Lite",
+    "小米11Lite"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 11 Lite",
+    "小米11Lite"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "cetus",
    "primary_name": "Xiaomi MIX Fold",
    "names": [
-    "Xiaomi MIX Fold"
+    "Xiaomi MIX Fold",
+    "小米 MIX Fold",
+    "小米MIXFold"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 MIX Fold",
+    "小米MIXFold"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -732,32 +916,41 @@
    "primary_name": "Redmi K40 Gaming",
    "names": [
     "Redmi K40 Gaming",
-    "POCO F3 GT"
+    "POCO F3 GT",
+    "红米 K40 Gaming",
+    "红米K40Gaming"
    ],
    "aliases": [
+    "红米 K40 Gaming",
+    "红米K40Gaming",
     "POCO F3 GT"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "biloba",
    "primary_name": "Redmi Note 8 (2021)",
    "names": [
-    "Redmi Note 8 (2021)"
+    "Redmi Note 8 (2021)",
+    "红米 Note 8 (2021)",
+    "红米Note8(2021)"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 8 (2021)",
+    "红米Note8(2021)"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -767,9 +960,13 @@
     "Redmi Note 10",
     "Note 11SE",
     "Note 10T",
-    "POCO M3 Pro"
+    "POCO M3 Pro",
+    "红米 Note 10",
+    "红米Note10"
    ],
    "aliases": [
+    "红米 Note 10",
+    "红米Note10",
     "Note 11SE",
     "Note 10T",
     "POCO M3 Pro"
@@ -777,9 +974,9 @@
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -787,92 +984,121 @@
    "primary_name": "Redmi Note 10 Pro (China)",
    "names": [
     "Redmi Note 10 Pro (China)",
-    "POCO X3 GT"
+    "POCO X3 GT",
+    "红米 Note 10 Pro (China)",
+    "红米Note10Pro(China)"
    ],
    "aliases": [
+    "红米 Note 10 Pro (China)",
+    "红米Note10Pro(China)",
     "POCO X3 GT"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "nabu",
    "primary_name": "Xiaomi Pad 5",
    "names": [
-    "Xiaomi Pad 5"
+    "Xiaomi Pad 5",
+    "小米 Pad 5",
+    "小米Pad5"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 5",
+    "小米Pad5"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "elish",
    "primary_name": "Xiaomi Pad 5 Pro WiFi",
    "names": [
-    "Xiaomi Pad 5 Pro WiFi"
+    "Xiaomi Pad 5 Pro WiFi",
+    "小米 Pad 5 Pro WiFi",
+    "小米Pad5ProWiFi"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 5 Pro WiFi",
+    "小米Pad5ProWiFi"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "enuma",
    "primary_name": "Xiaomi Pad 5 Pro 5G",
    "names": [
-    "Xiaomi Pad 5 Pro 5G"
+    "Xiaomi Pad 5 Pro 5G",
+    "小米 Pad 5 Pro 5G",
+    "小米Pad5Pro5G"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 5 Pro 5G",
+    "小米Pad5Pro5G"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "dagu",
    "primary_name": "Xiaomi Pad 5 Pro 12.4",
    "names": [
-    "Xiaomi Pad 5 Pro 12.4"
+    "Xiaomi Pad 5 Pro 12.4",
+    "小米 Pad 5 Pro 12.4",
+    "小米Pad5Pro12.4"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 5 Pro 12.4",
+    "小米Pad5Pro12.4"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "odin",
    "primary_name": "Xiaomi MIX 4",
    "names": [
-    "Xiaomi MIX 4"
+    "Xiaomi MIX 4",
+    "小米 MIX 4",
+    "小米MIX4"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 MIX 4",
+    "小米MIX4"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -881,48 +1107,62 @@
    "names": [
     "Redmi 10",
     "10 Prime",
-    "Note 11 4G"
+    "Note 11 4G",
+    "红米 10",
+    "红米10"
    ],
    "aliases": [
+    "红米 10",
+    "红米10",
     "10 Prime",
     "Note 11 4G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "vili",
    "primary_name": "Xiaomi 11T Pro",
    "names": [
-    "Xiaomi 11T Pro"
+    "Xiaomi 11T Pro",
+    "小米 11T Pro",
+    "小米11TPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 11T Pro",
+    "小米11TPro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "agate",
    "primary_name": "Xiaomi 11T",
    "names": [
-    "Xiaomi 11T"
+    "Xiaomi 11T",
+    "小米 11T",
+    "小米11T"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 11T",
+    "小米11T"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -930,32 +1170,41 @@
    "primary_name": "Xiaomi 11 LE",
    "names": [
     "Xiaomi 11 LE",
-    "11 Lite NE"
+    "11 Lite NE",
+    "小米 11 LE",
+    "小米11LE"
    ],
    "aliases": [
+    "小米 11 LE",
+    "小米11LE",
     "11 Lite NE"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "mona",
    "primary_name": "Xiaomi Civi",
    "names": [
-    "Xiaomi Civi"
+    "Xiaomi Civi",
+    "小米 Civi",
+    "小米Civi"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Civi",
+    "小米Civi"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -963,17 +1212,21 @@
    "primary_name": "Redmi Note 11",
    "names": [
     "Redmi Note 11",
-    "Note 11T"
+    "Note 11T",
+    "红米 Note 11",
+    "红米Note11"
    ],
    "aliases": [
+    "红米 Note 11",
+    "红米Note11",
     "Note 11T"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -981,17 +1234,21 @@
    "primary_name": "Xiaomi 11i",
    "names": [
     "Xiaomi 11i",
-    "Redmi Note 11 Pro/Pro+"
+    "Redmi Note 11 Pro/Pro+",
+    "小米 11i",
+    "小米11i"
    ],
    "aliases": [
+    "小米 11i",
+    "小米11i",
     "Redmi Note 11 Pro/Pro+"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1004,54 +1261,69 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "cupid",
    "primary_name": "Xiaomi 12",
    "names": [
-    "Xiaomi 12"
+    "Xiaomi 12",
+    "小米 12",
+    "小米12"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12",
+    "小米12"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "psyche",
    "primary_name": "Xiaomi 12X",
    "names": [
-    "Xiaomi 12X"
+    "Xiaomi 12X",
+    "小米 12X",
+    "小米12X"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12X",
+    "小米12X"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "zeus",
    "primary_name": "Xiaomi 12 Pro",
    "names": [
-    "Xiaomi 12 Pro"
+    "Xiaomi 12 Pro",
+    "小米 12 Pro",
+    "小米12Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12 Pro",
+    "小米12Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1059,32 +1331,41 @@
    "primary_name": "Redmi Note 11S 4G",
    "names": [
     "Redmi Note 11S 4G",
-    "POCO M4 Pro 4G"
+    "POCO M4 Pro 4G",
+    "红米 Note 11S 4G",
+    "红米Note11S4G"
    ],
    "aliases": [
+    "红米 Note 11S 4G",
+    "红米Note11S4G",
     "POCO M4 Pro 4G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "opal",
    "primary_name": "Redmi Note 11S",
    "names": [
-    "Redmi Note 11S"
+    "Redmi Note 11S",
+    "红米 Note 11S",
+    "红米Note11S"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 11S",
+    "红米Note11S"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1093,48 +1374,62 @@
    "names": [
     "Redmi Note 11E Pro",
     "Note 11 Pro",
-    "POCO X4 Pro"
+    "POCO X4 Pro",
+    "红米 Note 11E Pro",
+    "红米Note11EPro"
    ],
    "aliases": [
+    "红米 Note 11E Pro",
+    "红米Note11EPro",
     "Note 11 Pro",
     "POCO X4 Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "spes",
    "primary_name": "Redmi Note 11",
    "names": [
-    "Redmi Note 11"
+    "Redmi Note 11",
+    "红米 Note 11",
+    "红米Note11"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 11",
+    "红米Note11"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "spesn",
    "primary_name": "Redmi Note 11 NFC",
    "names": [
-    "Redmi Note 11 NFC"
+    "Redmi Note 11 NFC",
+    "红米 Note 11 NFC",
+    "红米Note11NFC"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 11 NFC",
+    "红米Note11NFC"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1142,17 +1437,21 @@
    "primary_name": "Redmi K50G",
    "names": [
     "Redmi K50G",
-    "POCO F4 GT"
+    "POCO F4 GT",
+    "红米 K50G",
+    "红米K50G"
    ],
    "aliases": [
+    "红米 K50G",
+    "红米K50G",
     "POCO F4 GT"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1162,9 +1461,13 @@
     "Redmi 10",
     "11 Prime",
     "Note 11E",
-    "POCO M4"
+    "POCO M4",
+    "红米 10",
+    "红米10"
    ],
    "aliases": [
+    "红米 10",
+    "红米10",
     "11 Prime",
     "Note 11E",
     "POCO M4"
@@ -1172,54 +1475,69 @@
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "lightcm",
    "primary_name": "Redmi Note 11R",
    "names": [
-    "Redmi Note 11R"
+    "Redmi Note 11R",
+    "红米 Note 11R",
+    "红米Note11R"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 11R",
+    "红米Note11R"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "viva",
    "primary_name": "Redmi Note 11 Pro 4G",
    "names": [
-    "Redmi Note 11 Pro 4G"
+    "Redmi Note 11 Pro 4G",
+    "红米 Note 11 Pro 4G",
+    "红米Note11Pro4G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 11 Pro 4G",
+    "红米Note11Pro4G"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "vida",
    "primary_name": "Redmi Note 11 Pro 4G (India)",
    "names": [
-    "Redmi Note 11 Pro 4G (India)"
+    "Redmi Note 11 Pro 4G (India)",
+    "红米 Note 11 Pro 4G (India)",
+    "红米Note11Pro4G(India)"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 11 Pro 4G (India)",
+    "红米Note11Pro4G(India)"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1227,62 +1545,81 @@
    "primary_name": "Redmi K40S",
    "names": [
     "Redmi K40S",
-    "POCO F4"
+    "POCO F4",
+    "红米 K40S",
+    "红米K40S"
    ],
    "aliases": [
+    "红米 K40S",
+    "红米K40S",
     "POCO F4"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "matisse",
    "primary_name": "Redmi K50 Pro",
    "names": [
-    "Redmi K50 Pro"
+    "Redmi K50 Pro",
+    "红米 K50 Pro",
+    "红米K50Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K50 Pro",
+    "红米K50Pro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "rubens",
    "primary_name": "Redmi K50",
    "names": [
-    "Redmi K50"
+    "Redmi K50",
+    "红米 K50",
+    "红米K50"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K50",
+    "红米K50"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "fog",
    "primary_name": "Redmi 10C",
    "names": [
-    "Redmi 10C"
+    "Redmi 10C",
+    "红米 10C",
+    "红米10C"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 10C",
+    "红米10C"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1292,9 +1629,13 @@
     "Redmi 9A",
     "9i",
     "9AT",
-    "10A"
+    "10A",
+    "红米 9A",
+    "红米9A"
    ],
    "aliases": [
+    "红米 9A",
+    "红米9A",
     "9i",
     "9AT",
     "10A"
@@ -1302,39 +1643,49 @@
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "lilac",
    "primary_name": "Redmi Note 10T",
    "names": [
-    "Redmi Note 10T"
+    "Redmi Note 10T",
+    "红米 Note 10T",
+    "红米Note10T"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 10T",
+    "红米Note10T"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "zijin",
    "primary_name": "Xiaomi Civi 1S",
    "names": [
-    "Xiaomi Civi 1S"
+    "Xiaomi Civi 1S",
+    "小米 Civi 1S",
+    "小米Civi1S"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Civi 1S",
+    "小米Civi1S"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1343,18 +1694,22 @@
    "names": [
     "Redmi Note 11T Pro/Pro+",
     "POCO X4 GT",
-    "Redmi K50i"
+    "Redmi K50i",
+    "红米 Note 11T Pro/Pro+",
+    "红米Note11TPro/Pro+"
    ],
    "aliases": [
+    "红米 Note 11T Pro/Pro+",
+    "红米Note11TPro/Pro+",
     "POCO X4 GT",
     "Redmi K50i"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1367,99 +1722,129 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "taoyao",
    "primary_name": "Xiaomi 12 Lite",
    "names": [
-    "Xiaomi 12 Lite"
+    "Xiaomi 12 Lite",
+    "小米 12 Lite",
+    "小米12Lite"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12 Lite",
+    "小米12Lite"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "daumier",
    "primary_name": "Xiaomi 12 Pro Dimensity",
    "names": [
-    "Xiaomi 12 Pro Dimensity"
+    "Xiaomi 12 Pro Dimensity",
+    "小米 12 Pro Dimensity",
+    "小米12ProDimensity"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12 Pro Dimensity",
+    "小米12ProDimensity"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "unicorn",
    "primary_name": "Xiaomi 12S Pro",
    "names": [
-    "Xiaomi 12S Pro"
+    "Xiaomi 12S Pro",
+    "小米 12S Pro",
+    "小米12SPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12S Pro",
+    "小米12SPro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "mayfly",
    "primary_name": "Xiaomi 12S",
    "names": [
-    "Xiaomi 12S"
+    "Xiaomi 12S",
+    "小米 12S",
+    "小米12S"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12S",
+    "小米12S"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "thor",
    "primary_name": "Xiaomi 12S Ultra",
    "names": [
-    "Xiaomi 12S Ultra"
+    "Xiaomi 12S Ultra",
+    "小米 12S Ultra",
+    "小米12SUltra"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12S Ultra",
+    "小米12SUltra"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "zizhan",
    "primary_name": "Xiaomi MIX Fold 2",
    "names": [
-    "Xiaomi MIX Fold 2"
+    "Xiaomi MIX Fold 2",
+    "小米 MIX Fold 2",
+    "小米MIXFold2"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 MIX Fold 2",
+    "小米MIXFold2"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -1467,17 +1852,21 @@
    "primary_name": "Xiaomi 12T Pro",
    "names": [
     "Xiaomi 12T Pro",
-    "Redmi K50 Ultra"
+    "Redmi K50 Ultra",
+    "小米 12T Pro",
+    "小米12TPro"
    ],
    "aliases": [
+    "小米 12T Pro",
+    "小米12TPro",
     "Redmi K50 Ultra"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1485,17 +1874,21 @@
    "primary_name": "Redmi 11 Prime 4G",
    "names": [
     "Redmi 11 Prime 4G",
-    "POCO M5"
+    "POCO M5",
+    "红米 11 Prime 4G",
+    "红米11Prime4G"
    ],
    "aliases": [
+    "红米 11 Prime 4G",
+    "红米11Prime4G",
     "POCO M5"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1503,17 +1896,21 @@
    "primary_name": "Redmi A1",
    "names": [
     "Redmi A1",
-    "POCO C50"
+    "POCO C50",
+    "红米 A1",
+    "红米A1"
    ],
    "aliases": [
+    "红米 A1",
+    "红米A1",
     "POCO C50"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -1521,62 +1918,81 @@
    "primary_name": "Xiaomi 13 Lite",
    "names": [
     "Xiaomi 13 Lite",
-    "Civi 2"
+    "Civi 2",
+    "小米 13 Lite",
+    "小米13Lite"
    ],
    "aliases": [
+    "小米 13 Lite",
+    "小米13Lite",
     "Civi 2"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "yunluo",
    "primary_name": "Redmi Pad",
    "names": [
-    "Redmi Pad"
+    "Redmi Pad",
+    "红米 Pad",
+    "红米Pad"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Pad",
+    "红米Pad"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "plato",
    "primary_name": "Xiaomi 12T",
    "names": [
-    "Xiaomi 12T"
+    "Xiaomi 12T",
+    "小米 12T",
+    "小米12T"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 12T",
+    "小米12T"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "ruby",
    "primary_name": "Redmi Note 12 Pro",
    "names": [
-    "Redmi Note 12 Pro"
+    "Redmi Note 12 Pro",
+    "红米 Note 12 Pro",
+    "红米Note12Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 12 Pro",
+    "红米Note12Pro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1584,17 +2000,21 @@
    "primary_name": "Redmi Note 12",
    "names": [
     "Redmi Note 12",
-    "Note 12R Pro"
+    "Note 12R Pro",
+    "红米 Note 12",
+    "红米Note12"
    ],
    "aliases": [
+    "红米 Note 12",
+    "红米Note12",
     "Note 12R Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1607,39 +2027,49 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "fuxi",
    "primary_name": "Xiaomi 13",
    "names": [
-    "Xiaomi 13"
+    "Xiaomi 13",
+    "小米 13",
+    "小米13"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 13",
+    "小米13"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "nuwa",
    "primary_name": "Xiaomi 13 Pro",
    "names": [
-    "Xiaomi 13 Pro"
+    "Xiaomi 13 Pro",
+    "小米 13 Pro",
+    "小米13Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 13 Pro",
+    "小米13Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1647,47 +2077,61 @@
    "primary_name": "Redmi K60",
    "names": [
     "Redmi K60",
-    "POCO F5 Pro"
+    "POCO F5 Pro",
+    "红米 K60",
+    "红米K60"
    ],
    "aliases": [
+    "红米 K60",
+    "红米K60",
     "POCO F5 Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "socrates",
    "primary_name": "Redmi K60 Pro",
    "names": [
-    "Redmi K60 Pro"
+    "Redmi K60 Pro",
+    "红米 K60 Pro",
+    "红米K60Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K60 Pro",
+    "红米K60Pro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "rembrandt",
    "primary_name": "Redmi K60E",
    "names": [
-    "Redmi K60E"
+    "Redmi K60E",
+    "红米 K60E",
+    "红米K60E"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K60E",
+    "红米K60E"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1695,17 +2139,21 @@
    "primary_name": "Redmi Note 12 Pro Speed",
    "names": [
     "Redmi Note 12 Pro Speed",
-    "POCO X5 Pro"
+    "POCO X5 Pro",
+    "红米 Note 12 Pro Speed",
+    "红米Note12ProSpeed"
    ],
    "aliases": [
+    "红米 Note 12 Pro Speed",
+    "红米Note12ProSpeed",
     "POCO X5 Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1713,17 +2161,21 @@
    "primary_name": "Redmi 12C",
    "names": [
     "Redmi 12C",
-    "POCO C55"
+    "POCO C55",
+    "红米 12C",
+    "红米12C"
    ],
    "aliases": [
+    "红米 12C",
+    "红米12C",
     "POCO C55"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1731,17 +2183,21 @@
    "primary_name": "Redmi A2/A2+",
    "names": [
     "Redmi A2/A2+",
-    "POCO C51"
+    "POCO C51",
+    "红米 A2/A2+",
+    "红米A2/A2+"
    ],
    "aliases": [
+    "红米 A2/A2+",
+    "红米A2/A2+",
     "POCO C51"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1749,32 +2205,41 @@
    "primary_name": "Redmi A3",
    "names": [
     "Redmi A3",
-    "POCO C61"
+    "POCO C61",
+    "红米 A3",
+    "红米A3"
    ],
    "aliases": [
+    "红米 A3",
+    "红米A3",
     "POCO C61"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "klein",
    "primary_name": "Redmi A3x",
    "names": [
-    "Redmi A3x"
+    "Redmi A3x",
+    "红米 A3x",
+    "红米A3x"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 A3x",
+    "红米A3x"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1782,152 +2247,201 @@
    "primary_name": "Redmi Note 12 Turbo",
    "names": [
     "Redmi Note 12 Turbo",
-    "POCO F5"
+    "POCO F5",
+    "红米 Note 12 Turbo",
+    "红米Note12Turbo"
    ],
    "aliases": [
+    "红米 Note 12 Turbo",
+    "红米Note12Turbo",
     "POCO F5"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "tapas",
    "primary_name": "Redmi Note 12 4G",
    "names": [
-    "Redmi Note 12 4G"
+    "Redmi Note 12 4G",
+    "红米 Note 12 4G",
+    "红米Note124G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 12 4G",
+    "红米Note124G"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "topaz",
    "primary_name": "Redmi Note 12 4G NFC",
    "names": [
-    "Redmi Note 12 4G NFC"
+    "Redmi Note 12 4G NFC",
+    "红米 Note 12 4G NFC",
+    "红米Note124GNFC"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 12 4G NFC",
+    "红米Note124GNFC"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "pipa",
    "primary_name": "Xiaomi Pad 6",
    "names": [
-    "Xiaomi Pad 6"
+    "Xiaomi Pad 6",
+    "小米 Pad 6",
+    "小米Pad6"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 6",
+    "小米Pad6"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "liuqin",
    "primary_name": "Xiaomi Pad 6 Pro",
    "names": [
-    "Xiaomi Pad 6 Pro"
+    "Xiaomi Pad 6 Pro",
+    "小米 Pad 6 Pro",
+    "小米Pad6Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 6 Pro",
+    "小米Pad6Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "ishtar",
    "primary_name": "Xiaomi 13 Ultra",
    "names": [
-    "Xiaomi 13 Ultra"
+    "Xiaomi 13 Ultra",
+    "小米 13 Ultra",
+    "小米13Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 13 Ultra",
+    "小米13Ultra"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "sea",
    "primary_name": "Redmi Note 12S",
    "names": [
-    "Redmi Note 12S"
+    "Redmi Note 12S",
+    "红米 Note 12S",
+    "红米Note12S"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 12S",
+    "红米Note12S"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "yuechu",
    "primary_name": "Xiaomi Civi 3",
    "names": [
-    "Xiaomi Civi 3"
+    "Xiaomi Civi 3",
+    "小米 Civi 3",
+    "小米Civi3"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Civi 3",
+    "小米Civi3"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "pearl",
    "primary_name": "Redmi Note 12T Pro",
    "names": [
-    "Redmi Note 12T Pro"
+    "Redmi Note 12T Pro",
+    "红米 Note 12T Pro",
+    "红米Note12TPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 12T Pro",
+    "红米Note12TPro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "fire",
    "primary_name": "Redmi 12",
    "names": [
-    "Redmi 12"
+    "Redmi 12",
+    "红米 12",
+    "红米12"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 12",
+    "红米12"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -1936,33 +2450,42 @@
    "names": [
     "Redmi Note 12",
     "Note 12R",
-    "POCO M6 Pro"
+    "POCO M6 Pro",
+    "红米 Note 12",
+    "红米Note12"
    ],
    "aliases": [
+    "红米 Note 12",
+    "红米Note12",
     "Note 12R",
     "POCO M6 Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "yudi",
    "primary_name": "Xiaomi Pad 6 Max 14",
    "names": [
-    "Xiaomi Pad 6 Max 14"
+    "Xiaomi Pad 6 Max 14",
+    "小米 Pad 6 Max 14",
+    "小米Pad6Max14"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 6 Max 14",
+    "小米Pad6Max14"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -1970,92 +2493,121 @@
    "primary_name": "Xiaomi 13T Pro",
    "names": [
     "Xiaomi 13T Pro",
-    "Redmi K60 Ultra"
+    "Redmi K60 Ultra",
+    "小米 13T Pro",
+    "小米13TPro"
    ],
    "aliases": [
+    "小米 13T Pro",
+    "小米13TPro",
     "Redmi K60 Ultra"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "babylon",
    "primary_name": "Xiaomi MIX Fold 3",
    "names": [
-    "Xiaomi MIX Fold 3"
+    "Xiaomi MIX Fold 3",
+    "小米 MIX Fold 3",
+    "小米MIXFold3"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 MIX Fold 3",
+    "小米MIXFold3"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "xun",
    "primary_name": "Redmi Pad SE",
    "names": [
-    "Redmi Pad SE"
+    "Redmi Pad SE",
+    "红米 Pad SE",
+    "红米PadSE"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Pad SE",
+    "红米PadSE"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "sapphire",
    "primary_name": "Redmi Note 13 4G",
    "names": [
-    "Redmi Note 13 4G"
+    "Redmi Note 13 4G",
+    "红米 Note 13 4G",
+    "红米Note134G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 13 4G",
+    "红米Note134G"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "sapphiren",
    "primary_name": "Redmi Note 13 NFC",
    "names": [
-    "Redmi Note 13 NFC"
+    "Redmi Note 13 NFC",
+    "红米 Note 13 NFC",
+    "红米Note13NFC"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 13 NFC",
+    "红米Note13NFC"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "zircon",
    "primary_name": "Redmi Note 13 Pro+",
    "names": [
-    "Redmi Note 13 Pro+"
+    "Redmi Note 13 Pro+",
+    "红米 Note 13 Pro+",
+    "红米Note13Pro+"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 13 Pro+",
+    "红米Note13Pro+"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2064,18 +2616,22 @@
    "names": [
     "Redmi Note 13",
     "13R Pro",
-    "POCO X6 Neo"
+    "POCO X6 Neo",
+    "红米 Note 13",
+    "红米Note13"
    ],
    "aliases": [
+    "红米 Note 13",
+    "红米Note13",
     "13R Pro",
     "POCO X6 Neo"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2083,17 +2639,21 @@
    "primary_name": "Redmi Note 13 Pro",
    "names": [
     "Redmi Note 13 Pro",
-    "POCO X6"
+    "POCO X6",
+    "红米 Note 13 Pro",
+    "红米Note13Pro"
    ],
    "aliases": [
+    "红米 Note 13 Pro",
+    "红米Note13Pro",
     "POCO X6"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2101,32 +2661,41 @@
    "primary_name": "Redmi Note 13 Pro 4G",
    "names": [
     "Redmi Note 13 Pro 4G",
-    "POCO M6 Pro 4G"
+    "POCO M6 Pro 4G",
+    "红米 Note 13 Pro 4G",
+    "红米Note13Pro4G"
    ],
    "aliases": [
+    "红米 Note 13 Pro 4G",
+    "红米Note13Pro4G",
     "POCO M6 Pro 4G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "tanzanite",
    "primary_name": "Redmi Note 14 4G",
    "names": [
-    "Redmi Note 14 4G"
+    "Redmi Note 14 4G",
+    "红米 Note 14 4G",
+    "红米Note144G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 14 4G",
+    "红米Note144G"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2136,9 +2705,13 @@
     "Redmi Note 14",
     "Note 15R Pro",
     "Note 14 SE",
-    "POCO M7 Pro"
+    "POCO M7 Pro",
+    "红米 Note 14",
+    "红米Note14"
    ],
    "aliases": [
+    "红米 Note 14",
+    "红米Note14",
     "Note 15R Pro",
     "Note 14 SE",
     "POCO M7 Pro"
@@ -2146,39 +2719,49 @@
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "emerald_r",
    "primary_name": "Redmi Note 14S",
    "names": [
-    "Redmi Note 14S"
+    "Redmi Note 14S",
+    "红米 Note 14S",
+    "红米Note14S"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 14S",
+    "红米Note14S"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "obsidian",
    "primary_name": "Redmi Note 14 Pro 4G",
    "names": [
-    "Redmi Note 14 Pro 4G"
+    "Redmi Note 14 Pro 4G",
+    "红米 Note 14 Pro 4G",
+    "红米Note14Pro4G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 14 Pro 4G",
+    "红米Note14Pro4G"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2187,18 +2770,22 @@
    "names": [
     "Redmi Note 14 Pro",
     "REDMI M100 Pro",
-    "POCO X7"
+    "POCO X7",
+    "红米 Note 14 Pro",
+    "红米Note14Pro"
    ],
    "aliases": [
+    "红米 Note 14 Pro",
+    "红米Note14Pro",
     "REDMI M100 Pro",
     "POCO X7"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2206,17 +2793,21 @@
    "primary_name": "Redmi Note 14 Pro+",
    "names": [
     "Redmi Note 14 Pro+",
-    "REDMI M100 Pro Max"
+    "REDMI M100 Pro Max",
+    "红米 Note 14 Pro+",
+    "红米Note14Pro+"
    ],
    "aliases": [
+    "红米 Note 14 Pro+",
+    "红米Note14Pro+",
     "REDMI M100 Pro Max"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2224,17 +2815,21 @@
    "primary_name": "Redmi Turbo 3",
    "names": [
     "Redmi Turbo 3",
-    "POCO F6"
+    "POCO F6",
+    "红米 Turbo 3",
+    "红米Turbo3"
    ],
    "aliases": [
+    "红米 Turbo 3",
+    "红米Turbo3",
     "POCO F6"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2242,17 +2837,21 @@
    "primary_name": "REDMI Turbo 4",
    "names": [
     "REDMI Turbo 4",
-    "POCO X7 Pro"
+    "POCO X7 Pro",
+    "红米 Turbo 4",
+    "红米Turbo4"
    ],
    "aliases": [
+    "红米 Turbo 4",
+    "红米Turbo4",
     "POCO X7 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2260,47 +2859,61 @@
    "primary_name": "REDMI Turbo 4 Pro",
    "names": [
     "REDMI Turbo 4 Pro",
-    "POCO F7"
+    "POCO F7",
+    "红米 Turbo 4 Pro",
+    "红米Turbo4Pro"
    ],
    "aliases": [
+    "红米 Turbo 4 Pro",
+    "红米Turbo4Pro",
     "POCO F7"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "aristotle",
    "primary_name": "Xiaomi 13T",
    "names": [
-    "Xiaomi 13T"
+    "Xiaomi 13T",
+    "小米 13T",
+    "小米13T"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 13T",
+    "小米13T"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "houji",
    "primary_name": "Xiaomi 14",
    "names": [
-    "Xiaomi 14"
+    "Xiaomi 14",
+    "小米 14",
+    "小米14"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 14",
+    "小米14"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2308,32 +2921,41 @@
    "primary_name": "Xiaomi 14 Pro",
    "names": [
     "Xiaomi 14 Pro",
-    "14 Pro Ti Satellite"
+    "14 Pro Ti Satellite",
+    "小米 14 Pro",
+    "小米14Pro"
    ],
    "aliases": [
+    "小米 14 Pro",
+    "小米14Pro",
     "14 Pro Ti Satellite"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "shennong_t",
    "primary_name": "Xiaomi 14 Pro Ti Satellite (1.0.2.0-1.0.7.0)",
    "names": [
-    "Xiaomi 14 Pro Ti Satellite (1.0.2.0-1.0.7.0)"
+    "Xiaomi 14 Pro Ti Satellite (1.0.2.0-1.0.7.0)",
+    "小米 14 Pro Ti Satellite (1.0.2.0-1.0.7.0)",
+    "小米14ProTiSatellite(1.0.2.0-1.0.7.0)"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 14 Pro Ti Satellite (1.0.2.0-1.0.7.0)",
+    "小米14ProTiSatellite(1.0.2.0-1.0.7.0)"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2341,32 +2963,41 @@
    "primary_name": "Xiaomi 14 Civi",
    "names": [
     "Xiaomi 14 Civi",
-    "Xiaomi Civi 4 Pro"
+    "Xiaomi Civi 4 Pro",
+    "小米 14 Civi",
+    "小米14Civi"
    ],
    "aliases": [
+    "小米 14 Civi",
+    "小米14Civi",
     "Xiaomi Civi 4 Pro"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "degas",
    "primary_name": "Xiaomi 14T",
    "names": [
-    "Xiaomi 14T"
+    "Xiaomi 14T",
+    "小米 14T",
+    "小米14T"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 14T",
+    "小米14T"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2375,18 +3006,22 @@
    "names": [
     "Redmi 13",
     "13x",
-    "POCO M6"
+    "POCO M6",
+    "红米 13",
+    "红米13"
    ],
    "aliases": [
+    "红米 13",
+    "红米13",
     "13x",
     "POCO M6"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2394,17 +3029,21 @@
    "primary_name": "Redmi 13C",
    "names": [
     "Redmi 13C",
-    "POCO C65"
+    "POCO C65",
+    "红米 13C",
+    "红米13C"
    ],
    "aliases": [
+    "红米 13C",
+    "红米13C",
     "POCO C65"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2413,18 +3052,22 @@
    "names": [
     "Redmi 13C 5G",
     "13R 5G",
-    "POCO M6 5G"
+    "POCO M6 5G",
+    "红米 13C 5G",
+    "红米13C5G"
    ],
    "aliases": [
+    "红米 13C 5G",
+    "红米13C5G",
     "13R 5G",
     "POCO M6 5G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2433,18 +3076,22 @@
    "names": [
     "Redmi 14C",
     "A3 Pro",
-    "POCO C75"
+    "POCO C75",
+    "红米 14C",
+    "红米14C"
    ],
    "aliases": [
+    "红米 14C",
+    "红米14C",
     "A3 Pro",
     "POCO C75"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2453,18 +3100,22 @@
    "names": [
     "Redmi 14R 5G",
     "14C 5G",
-    "POCO M7 5G"
+    "POCO M7 5G",
+    "红米 14R 5G",
+    "红米14R5G"
    ],
    "aliases": [
+    "红米 14R 5G",
+    "红米14R5G",
     "14C 5G",
     "POCO M7 5G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2472,32 +3123,41 @@
    "primary_name": "Redmi K70",
    "names": [
     "Redmi K70",
-    "POCO F6 Pro"
+    "POCO F6 Pro",
+    "红米 K70",
+    "红米K70"
    ],
    "aliases": [
+    "红米 K70",
+    "红米K70",
     "POCO F6 Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
    "codename": "manet",
    "primary_name": "Redmi K70 Pro",
    "names": [
-    "Redmi K70 Pro"
+    "Redmi K70 Pro",
+    "红米 K70 Pro",
+    "红米K70Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K70 Pro",
+    "红米K70Pro"
+   ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2505,17 +3165,21 @@
    "primary_name": "Redmi K70E",
    "names": [
     "Redmi K70E",
-    "POCO X6 Pro"
+    "POCO X6 Pro",
+    "红米 K70E",
+    "红米K70E"
    ],
    "aliases": [
+    "红米 K70E",
+    "红米K70E",
     "POCO X6 Pro"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2523,17 +3187,21 @@
    "primary_name": "REDMI K80",
    "names": [
     "REDMI K80",
-    "POCO F7 Pro"
+    "POCO F7 Pro",
+    "红米 K80",
+    "红米K80"
    ],
    "aliases": [
+    "红米 K80",
+    "红米K80",
     "POCO F7 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2541,62 +3209,81 @@
    "primary_name": "REDMI K80 Pro",
    "names": [
     "REDMI K80 Pro",
-    "POCO F7 Ultra"
+    "POCO F7 Ultra",
+    "红米 K80 Pro",
+    "红米K80Pro"
    ],
    "aliases": [
+    "红米 K80 Pro",
+    "红米K80Pro",
     "POCO F7 Ultra"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "dali",
    "primary_name": "REDMI K80 Ultra",
    "names": [
-    "REDMI K80 Ultra"
+    "REDMI K80 Ultra",
+    "红米 K80 Ultra",
+    "红米K80Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K80 Ultra",
+    "红米K80Ultra"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "aurora",
    "primary_name": "Xiaomi 14 Ultra",
    "names": [
-    "Xiaomi 14 Ultra"
+    "Xiaomi 14 Ultra",
+    "小米 14 Ultra",
+    "小米14Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 14 Ultra",
+    "小米14Ultra"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "sheng",
    "primary_name": "Xiaomi Pad 6S Pro",
    "names": [
-    "Xiaomi Pad 6S Pro"
+    "Xiaomi Pad 6S Pro",
+    "小米 Pad 6S Pro",
+    "小米Pad6SPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 6S Pro",
+    "小米Pad6SPro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2604,17 +3291,21 @@
    "primary_name": "Redmi Pad Pro WiFi",
    "names": [
     "Redmi Pad Pro WiFi",
-    "POCO Pad"
+    "POCO Pad",
+    "红米 Pad Pro WiFi",
+    "红米PadProWiFi"
    ],
    "aliases": [
+    "红米 Pad Pro WiFi",
+    "红米PadProWiFi",
     "POCO Pad"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2622,17 +3313,21 @@
    "primary_name": "Redmi Pad Pro 5G",
    "names": [
     "Redmi Pad Pro 5G",
-    "POCO Pad 5G"
+    "POCO Pad 5G",
+    "红米 Pad Pro 5G",
+    "红米PadPro5G"
    ],
    "aliases": [
+    "红米 Pad Pro 5G",
+    "红米PadPro5G",
     "POCO Pad 5G"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2640,17 +3335,21 @@
    "primary_name": "REDMI Pad 2 4G",
    "names": [
     "REDMI Pad 2 4G",
-    "REDMI Pad 3 4G"
+    "REDMI Pad 3 4G",
+    "红米 Pad 2 4G",
+    "红米Pad24G"
    ],
    "aliases": [
+    "红米 Pad 2 4G",
+    "红米Pad24G",
     "REDMI Pad 3 4G"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2658,17 +3357,21 @@
    "primary_name": "REDMI Pad 2",
    "names": [
     "REDMI Pad 2",
-    "REDMI Pad 3"
+    "REDMI Pad 3",
+    "红米 Pad 2",
+    "红米Pad2"
    ],
    "aliases": [
+    "红米 Pad 2",
+    "红米Pad2",
     "REDMI Pad 3"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2676,32 +3379,41 @@
    "primary_name": "REDMI Pad 2 Pro",
    "names": [
     "REDMI Pad 2 Pro",
-    "POCO Pad M1"
+    "POCO Pad M1",
+    "红米 Pad 2 Pro",
+    "红米Pad2Pro"
    ],
    "aliases": [
+    "红米 Pad 2 Pro",
+    "红米Pad2Pro",
     "POCO Pad M1"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "organ",
    "primary_name": "REDMI Pad 2 Pro 5G",
    "names": [
-    "REDMI Pad 2 Pro 5G"
+    "REDMI Pad 2 Pro 5G",
+    "红米 Pad 2 Pro 5G",
+    "红米Pad2Pro5G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Pad 2 Pro 5G",
+    "红米Pad2Pro5G"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2709,17 +3421,21 @@
    "primary_name": "REDMI K Pad",
    "names": [
     "REDMI K Pad",
-    "Xiaomi Pad Mini"
+    "Xiaomi Pad Mini",
+    "红米 K Pad",
+    "红米KPad"
    ],
    "aliases": [
+    "红米 K Pad",
+    "红米KPad",
     "Xiaomi Pad Mini"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -2728,18 +3444,22 @@
    "names": [
     "Redmi 13",
     "Redmi Note 13R",
-    "POCO M6 Plus"
+    "POCO M6 Plus",
+    "红米 13",
+    "红米13"
    ],
    "aliases": [
+    "红米 13",
+    "红米13",
     "Redmi Note 13R",
     "POCO M6 Plus"
    ],
    "series": "Redmi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2747,137 +3467,181 @@
    "primary_name": "Xiaomi 14T Pro",
    "names": [
     "Xiaomi 14T Pro",
-    "Redmi K70 Ultra"
+    "Redmi K70 Ultra",
+    "小米 14T Pro",
+    "小米14TPro"
    ],
    "aliases": [
+    "小米 14T Pro",
+    "小米14TPro",
     "Redmi K70 Ultra"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "goku",
    "primary_name": "Xiaomi MIX Fold 4",
    "names": [
-    "Xiaomi MIX Fold 4"
+    "Xiaomi MIX Fold 4",
+    "小米 MIX Fold 4",
+    "小米MIXFold4"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 MIX Fold 4",
+    "小米MIXFold4"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "ruyi",
    "primary_name": "Xiaomi MIX Flip",
    "names": [
-    "Xiaomi MIX Flip"
+    "Xiaomi MIX Flip",
+    "小米 MIX Flip",
+    "小米MIXFlip"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 MIX Flip",
+    "小米MIXFlip"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "dada",
    "primary_name": "Xiaomi 15",
    "names": [
-    "Xiaomi 15"
+    "Xiaomi 15",
+    "小米 15",
+    "小米15"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 15",
+    "小米15"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "haotian",
    "primary_name": "Xiaomi 15 Pro",
    "names": [
-    "Xiaomi 15 Pro"
+    "Xiaomi 15 Pro",
+    "小米 15 Pro",
+    "小米15Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 15 Pro",
+    "小米15Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "dijun",
    "primary_name": "Xiaomi 15S Pro",
    "names": [
-    "Xiaomi 15S Pro"
+    "Xiaomi 15S Pro",
+    "小米 15S Pro",
+    "小米15SPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 15S Pro",
+    "小米15SPro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "xuanyuan",
    "primary_name": "Xiaomi 15 Ultra",
    "names": [
-    "Xiaomi 15 Ultra"
+    "Xiaomi 15 Ultra",
+    "小米 15 Ultra",
+    "小米15Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 15 Ultra",
+    "小米15Ultra"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "goya",
    "primary_name": "Xiaomi 15T",
    "names": [
-    "Xiaomi 15T"
+    "Xiaomi 15T",
+    "小米 15T",
+    "小米15T"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 15T",
+    "小米15T"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "klimt",
    "primary_name": "Xiaomi 15T Pro",
    "names": [
-    "Xiaomi 15T Pro"
+    "Xiaomi 15T Pro",
+    "小米 15T Pro",
+    "小米15TPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 15T Pro",
+    "小米15TPro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2885,92 +3649,121 @@
    "primary_name": "Xiaomi Pad 7",
    "names": [
     "Xiaomi Pad 7",
-    "POCO Pad X1"
+    "POCO Pad X1",
+    "小米 Pad 7",
+    "小米Pad7"
    ],
    "aliases": [
+    "小米 Pad 7",
+    "小米Pad7",
     "POCO Pad X1"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "muyu",
    "primary_name": "Xiaomi Pad 7 Pro",
    "names": [
-    "Xiaomi Pad 7 Pro"
+    "Xiaomi Pad 7 Pro",
+    "小米 Pad 7 Pro",
+    "小米Pad7Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 7 Pro",
+    "小米Pad7Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "violin",
    "primary_name": "Xiaomi Pad 7S Pro",
    "names": [
-    "Xiaomi Pad 7S Pro"
+    "Xiaomi Pad 7S Pro",
+    "小米 Pad 7S Pro",
+    "小米Pad7SPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 7S Pro",
+    "小米Pad7SPro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "jinghu",
    "primary_name": "Xiaomi Pad 7 Ultra",
    "names": [
-    "Xiaomi Pad 7 Ultra"
+    "Xiaomi Pad 7 Ultra",
+    "小米 Pad 7 Ultra",
+    "小米Pad7Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 7 Ultra",
+    "小米Pad7Ultra"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "luming",
    "primary_name": "Xiaomi Civi 5 Pro",
    "names": [
-    "Xiaomi Civi 5 Pro"
+    "Xiaomi Civi 5 Pro",
+    "小米 Civi 5 Pro",
+    "小米Civi5Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Civi 5 Pro",
+    "小米Civi5Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "bixi",
    "primary_name": "Xiaomi MIX Flip 2",
    "names": [
-    "Xiaomi MIX Flip 2"
+    "Xiaomi MIX Flip 2",
+    "小米 MIX Flip 2",
+    "小米MIXFlip2"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 MIX Flip 2",
+    "小米MIXFlip2"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2978,17 +3771,21 @@
    "primary_name": "REDMI 15C",
    "names": [
     "REDMI 15C",
-    "POCO C85"
+    "POCO C85",
+    "红米 15C",
+    "红米15C"
    ],
    "aliases": [
+    "红米 15C",
+    "红米15C",
     "POCO C85"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -2998,9 +3795,13 @@
     "REDMI 15C 5G",
     "15R 5G",
     "17C 5G",
-    "R80"
+    "R80",
+    "红米 15C 5G",
+    "红米15C5G"
    ],
    "aliases": [
+    "红米 15C 5G",
+    "红米15C5G",
     "15R 5G",
     "17C 5G",
     "R80"
@@ -3008,9 +3809,9 @@
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3018,32 +3819,41 @@
    "primary_name": "REDMI 15 4G",
    "names": [
     "REDMI 15 4G",
-    "POCO M7 4G"
+    "POCO M7 4G",
+    "红米 15 4G",
+    "红米154G"
    ],
    "aliases": [
+    "红米 15 4G",
+    "红米154G",
     "POCO M7 4G"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "konghou",
    "primary_name": "Xiaomi konghou",
    "names": [
-    "Xiaomi Yu7 后排移动控制屏"
+    "Xiaomi Yu7 后排移动控制屏",
+    "小米 konghou",
+    "小米konghou"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 konghou",
+    "小米konghou"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3053,9 +3863,13 @@
     "REDMI 15",
     "Note 15R",
     "POCO M7 Plus",
-    "POCO M8s"
+    "POCO M8s",
+    "红米 15",
+    "红米15"
    ],
    "aliases": [
+    "红米 15",
+    "红米15",
     "Note 15R",
     "POCO M7 Plus",
     "POCO M8s"
@@ -3063,69 +3877,89 @@
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "pudding",
    "primary_name": "Xiaomi 17",
    "names": [
-    "Xiaomi 17"
+    "Xiaomi 17",
+    "小米 17",
+    "小米17"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 17",
+    "小米17"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "pandora",
    "primary_name": "Xiaomi 17 Pro",
    "names": [
-    "Xiaomi 17 Pro"
+    "Xiaomi 17 Pro",
+    "小米 17 Pro",
+    "小米17Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 17 Pro",
+    "小米17Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "popsicle",
    "primary_name": "Xiaomi 17 Pro Max",
    "names": [
-    "Xiaomi 17 Pro Max"
+    "Xiaomi 17 Pro Max",
+    "小米 17 Pro Max",
+    "小米17ProMax"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 17 Pro Max",
+    "小米17ProMax"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "nezha",
    "primary_name": "Xiaomi 17 Ultra",
    "names": [
-    "Xiaomi 17 Ultra"
+    "Xiaomi 17 Ultra",
+    "小米 17 Ultra",
+    "小米17Ultra"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 17 Ultra",
+    "小米17Ultra"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3133,17 +3967,21 @@
    "primary_name": "REDMI K90",
    "names": [
     "REDMI K90",
-    "POCO F8 Pro"
+    "POCO F8 Pro",
+    "红米 K90",
+    "红米K90"
    ],
    "aliases": [
+    "红米 K90",
+    "红米K90",
     "POCO F8 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3151,47 +3989,61 @@
    "primary_name": "REDMI K90 Pro Max",
    "names": [
     "REDMI K90 Pro Max",
-    "POCO F8 Ultra"
+    "POCO F8 Ultra",
+    "红米 K90 Pro Max",
+    "红米K90ProMax"
    ],
    "aliases": [
+    "红米 K90 Pro Max",
+    "红米K90ProMax",
     "POCO F8 Ultra"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "spinel",
    "primary_name": "REDMI Note 15 4G",
    "names": [
-    "REDMI Note 15 4G"
+    "REDMI Note 15 4G",
+    "红米 Note 15 4G",
+    "红米Note154G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 15 4G",
+    "红米Note154G"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "charoite",
    "primary_name": "REDMI Note 15 Pro 4G",
    "names": [
-    "REDMI Note 15 Pro 4G"
+    "REDMI Note 15 Pro 4G",
+    "红米 Note 15 Pro 4G",
+    "红米Note15Pro4G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 15 Pro 4G",
+    "红米Note15Pro4G"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3199,32 +4051,41 @@
    "primary_name": "REDMI Note 15",
    "names": [
     "REDMI Note 15",
-    "POCO M8"
+    "POCO M8",
+    "红米 Note 15",
+    "红米Note15"
    ],
    "aliases": [
+    "红米 Note 15",
+    "红米Note15",
     "POCO M8"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "lapis",
    "primary_name": "REDMI Note 15 Pro",
    "names": [
-    "REDMI Note 15 Pro"
+    "REDMI Note 15 Pro",
+    "红米 Note 15 Pro",
+    "红米Note15Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 15 Pro",
+    "红米Note15Pro"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3232,17 +4093,21 @@
    "primary_name": "REDMI Note 15 Pro+",
    "names": [
     "REDMI Note 15 Pro+",
-    "POCO M8 Pro"
+    "POCO M8 Pro",
+    "红米 Note 15 Pro+",
+    "红米Note15Pro+"
    ],
    "aliases": [
+    "红米 Note 15 Pro+",
+    "红米Note15Pro+",
     "POCO M8 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3250,17 +4115,21 @@
    "primary_name": "REDMI Turbo 5",
    "names": [
     "REDMI Turbo 5",
-    "POCO X8 Pro"
+    "POCO X8 Pro",
+    "红米 Turbo 5",
+    "红米Turbo5"
    ],
    "aliases": [
+    "红米 Turbo 5",
+    "红米Turbo5",
     "POCO X8 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3268,17 +4137,21 @@
    "primary_name": "REDMI Turbo 5 Max",
    "names": [
     "REDMI Turbo 5 Max",
-    "POCO X8 Pro Max"
+    "POCO X8 Pro Max",
+    "红米 Turbo 5 Max",
+    "红米Turbo5Max"
    ],
    "aliases": [
+    "红米 Turbo 5 Max",
+    "红米Turbo5Max",
     "POCO X8 Pro Max"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3287,18 +4160,22 @@
    "names": [
     "REDMI A7 Pro",
     "POCO C81",
-    "C81 Pro"
+    "C81 Pro",
+    "红米 A7 Pro",
+    "红米A7Pro"
    ],
    "aliases": [
+    "红米 A7 Pro",
+    "红米A7Pro",
     "POCO C81",
     "C81 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3308,9 +4185,13 @@
     "REDMI 17 5G",
     "15A 5G",
     "A7 Pro 5G",
-    "POCO C85x"
+    "POCO C85x",
+    "红米 17 5G",
+    "红米175G"
    ],
    "aliases": [
+    "红米 17 5G",
+    "红米175G",
     "15A 5G",
     "A7 Pro 5G",
     "POCO C85x"
@@ -3318,24 +4199,29 @@
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "prague",
    "primary_name": "REDMI K90 Max",
    "names": [
-    "REDMI K90 Max"
+    "REDMI K90 Max",
+    "红米 K90 Max",
+    "红米K90Max"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K90 Max",
+    "红米K90Max"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3343,17 +4229,21 @@
    "primary_name": "REDMI K90 Ultra",
    "names": [
     "REDMI K90 Ultra",
-    "REDMI K100"
+    "REDMI K100",
+    "红米 K90 Ultra",
+    "红米K90Ultra"
    ],
    "aliases": [
+    "红米 K90 Ultra",
+    "红米K90Ultra",
     "REDMI K100"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3361,17 +4251,21 @@
    "primary_name": "REDMI 17",
    "names": [
     "REDMI 17",
-    "POCO C95 Pro"
+    "POCO C95 Pro",
+    "红米 17",
+    "红米17"
    ],
    "aliases": [
+    "红米 17",
+    "红米17",
     "POCO C95 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3380,33 +4274,42 @@
    "names": [
     "REDMI M100",
     "REDMI 17 5G (Global)",
-    "POCO M8x"
+    "POCO M8x",
+    "红米 M100",
+    "红米M100"
    ],
    "aliases": [
+    "红米 M100",
+    "红米M100",
     "REDMI 17 5G (Global)",
     "POCO M8x"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "zephyr",
    "primary_name": "REDMI Note 17 4G",
    "names": [
-    "REDMI Note 17 4G"
+    "REDMI Note 17 4G",
+    "红米 Note 17 4G",
+    "红米Note174G"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 17 4G",
+    "红米Note174G"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3415,18 +4318,22 @@
    "names": [
     "REDMI Note 17",
     "REDMI Note 18",
-    "POCO M8 Power"
+    "POCO M8 Power",
+    "红米 Note 17",
+    "红米Note17"
    ],
    "aliases": [
+    "红米 Note 17",
+    "红米Note17",
     "REDMI Note 18",
     "POCO M8 Power"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3434,17 +4341,21 @@
    "primary_name": "REDMI Note 17 Pro",
    "names": [
     "REDMI Note 17 Pro",
-    "POCO X8"
+    "POCO X8",
+    "红米 Note 17 Pro",
+    "红米Note17Pro"
    ],
    "aliases": [
+    "红米 Note 17 Pro",
+    "红米Note17Pro",
     "POCO X8"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3452,17 +4363,21 @@
    "primary_name": "REDMI Note 17 Pro Max",
    "names": [
     "REDMI Note 17 Pro Max",
-    "POCO X8 Power"
+    "POCO X8 Power",
+    "红米 Note 17 Pro Max",
+    "红米Note17ProMax"
    ],
    "aliases": [
+    "红米 Note 17 Pro Max",
+    "红米Note17ProMax",
     "POCO X8 Power"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3470,32 +4385,41 @@
    "primary_name": "REDMI Note 18 Pro",
    "names": [
     "REDMI Note 18 Pro",
-    "REDMI Note 17S Pro"
+    "REDMI Note 17S Pro",
+    "红米 Note 18 Pro",
+    "红米Note18Pro"
    ],
    "aliases": [
+    "红米 Note 18 Pro",
+    "红米Note18Pro",
     "REDMI Note 17S Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "canberra",
    "primary_name": "REDMI Note 18 Pro Max",
    "names": [
-    "REDMI Note 18 Pro Max"
+    "REDMI Note 18 Pro Max",
+    "红米 Note 18 Pro Max",
+    "红米Note18ProMax"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 Note 18 Pro Max",
+    "红米Note18ProMax"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3503,17 +4427,21 @@
    "primary_name": "REDMI K100 Pro",
    "names": [
     "REDMI K100 Pro",
-    "POCO F9 Pro"
+    "POCO F9 Pro",
+    "红米 K100 Pro",
+    "红米K100Pro"
    ],
    "aliases": [
+    "红米 K100 Pro",
+    "红米K100Pro",
     "POCO F9 Pro"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3521,32 +4449,41 @@
    "primary_name": "REDMI K100 Pro Max",
    "names": [
     "REDMI K100 Pro Max",
-    "POCO F9 Ultra"
+    "POCO F9 Ultra",
+    "红米 K100 Pro Max",
+    "红米K100ProMax"
    ],
    "aliases": [
+    "红米 K100 Pro Max",
+    "红米K100ProMax",
     "POCO F9 Ultra"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "yili",
    "primary_name": "REDMI K Pad 2",
    "names": [
-    "REDMI K Pad 2"
+    "REDMI K Pad 2",
+    "红米 K Pad 2",
+    "红米KPad2"
    ],
-   "aliases": [],
+   "aliases": [
+    "红米 K Pad 2",
+    "红米KPad2"
+   ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3555,18 +4492,22 @@
    "names": [
     "REDMI Pad 2 SE",
     "REDMI Pad 2 9.7",
-    "POCO Pad C1"
+    "POCO Pad C1",
+    "红米 Pad 2 SE",
+    "红米Pad2SE"
    ],
    "aliases": [
+    "红米 Pad 2 SE",
+    "红米Pad2SE",
     "REDMI Pad 2 9.7",
     "POCO Pad C1"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3574,77 +4515,101 @@
    "primary_name": "REDMI Pad 2 SE 4G",
    "names": [
     "REDMI Pad 2 SE 4G",
-    "REDMI Pad 2 9.7 4G"
+    "REDMI Pad 2 9.7 4G",
+    "红米 Pad 2 SE 4G",
+    "红米Pad2SE4G"
    ],
    "aliases": [
+    "红米 Pad 2 SE 4G",
+    "红米Pad2SE4G",
     "REDMI Pad 2 9.7 4G"
    ],
    "series": "REDMI",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "byron",
    "primary_name": "Xiaomi 17 Max",
    "names": [
-    "Xiaomi 17 Max"
+    "Xiaomi 17 Max",
+    "小米 17 Max",
+    "小米17Max"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 17 Max",
+    "小米17Max"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "chagall",
    "primary_name": "Xiaomi 17T",
    "names": [
-    "Xiaomi 17T"
+    "Xiaomi 17T",
+    "小米 17T",
+    "小米17T"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 17T",
+    "小米17T"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "warhol",
    "primary_name": "Xiaomi 17T Pro",
    "names": [
-    "Xiaomi 17T Pro"
+    "Xiaomi 17T Pro",
+    "小米 17T Pro",
+    "小米17TPro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 17T Pro",
+    "小米17TPro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "lhasa",
    "primary_name": "Xiaomi 18 Fold",
    "names": [
-    "Xiaomi 18 Fold"
+    "Xiaomi 18 Fold",
+    "小米 18 Fold",
+    "小米18Fold"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 18 Fold",
+    "小米18Fold"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
@@ -3652,107 +4617,141 @@
    "primary_name": "Xiaomi Pad 8",
    "names": [
     "Xiaomi Pad 8",
-    "Xiaomi Pad 9"
+    "Xiaomi Pad 9",
+    "小米 Pad 8",
+    "小米Pad8"
    ],
    "aliases": [
+    "小米 Pad 8",
+    "小米Pad8",
     "Xiaomi Pad 9"
    ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "piano",
    "primary_name": "Xiaomi Pad 8 Pro",
    "names": [
-    "Xiaomi Pad 8 Pro"
+    "Xiaomi Pad 8 Pro",
+    "小米 Pad 8 Pro",
+    "小米Pad8Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 8 Pro",
+    "小米Pad8Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "shuntian",
    "primary_name": "Xiaomi Pad 9 Pro",
    "names": [
-    "Xiaomi Pad 9 Pro"
+    "Xiaomi Pad 9 Pro",
+    "小米 Pad 9 Pro",
+    "小米Pad9Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 9 Pro",
+    "小米Pad9Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "yingtian",
    "primary_name": "Xiaomi Pad 9 Pro Max",
    "names": [
-    "Xiaomi Pad 9 Pro Max"
+    "Xiaomi Pad 9 Pro Max",
+    "小米 Pad 9 Pro Max",
+    "小米Pad9ProMax"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 Pad 9 Pro Max",
+    "小米Pad9ProMax"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "venice",
    "primary_name": "Xiaomi 18",
    "names": [
-    "Xiaomi 18"
+    "Xiaomi 18",
+    "小米 18",
+    "小米18"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 18",
+    "小米18"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "hongkong",
    "primary_name": "Xiaomi 18 Pro",
    "names": [
-    "Xiaomi 18 Pro"
+    "Xiaomi 18 Pro",
+    "小米 18 Pro",
+    "小米18Pro"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 18 Pro",
+    "小米18Pro"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "xiaomi",
    "codename": "madrid",
    "primary_name": "Xiaomi 18 Pro Max",
    "names": [
-    "Xiaomi 18 Pro Max"
+    "Xiaomi 18 Pro Max",
+    "小米 18 Pro Max",
+    "小米18ProMax"
    ],
-   "aliases": [],
+   "aliases": [
+    "小米 18 Pro Max",
+    "小米18ProMax"
+   ],
    "series": "Xiaomi",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   },
   {
    "brand": "redmi",
@@ -3765,9 +4764,9 @@
    "series": "POCO",
    "year": null,
    "regions": [],
-   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
    "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
-   "updated_at": "2026-12-28"
+   "updated_at": "2026-12-30"
   }
  ]
 }

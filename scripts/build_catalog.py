@@ -20,13 +20,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "data" / "sources"
 CATALOG_DIR = ROOT / "data" / "catalog"
-TODAY = "2026-12-28"
+TODAY = "2026-12-30"
 
 # For OPlus, query --model takes the model code (PJX110 / CPH2649IN / RMX3706), not the board codename.
 MODEL_RE = re.compile(r"^[A-Z][A-Z0-9]{2,18}$")
 
 SOURCE_URLS = {
-    "mobilemodels": "https://github.com/gatieme/MobileModels/tree/master/brands",
+    "mobilemodels": "https://github.com/KHwang9883/MobileModels/tree/master/brands",
     "arb": "https://github.com/Bartixxx32/OnePlus-antirollchecker/blob/main/config.py",
     "oplusrom": "https://github.com/chlink2025/oplusrom/tree/main/links",
     "xiaomi": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
@@ -206,8 +206,27 @@ class Merger:
             existing["aliases"].remove(existing["primary_name"])
 
 
-def build_xiaomi() -> list[dict]:
+def _zh_aliases_for(brand: str, primary: str) -> list[str]:
+    """Derive compact / spaced Chinese aliases from an ASCII market name."""
+    out: list[str] = []
+    for prefix, zh in (("OnePlus", "一加"), ("Xiaomi", "小米"), ("Redmi", "红米"), ("REDMI", "红米"), ("realme", "真我")):
+        if primary.lower().startswith(prefix.lower()):
+            rest = primary[len(prefix):].strip()
+            spaced = f"{zh} {rest}".strip()
+            compact = f"{zh}{rest.replace(' ', '')}".strip()
+            out.extend([spaced, compact])
+            break
+    # Preserve given order while dropping duplicates and empties.
+    return list(dict.fromkeys(x for x in out if x))
+
+
+def build_xiaomi(seed_data: dict) -> list[dict]:
     src = json.loads((ROOT / "data" / "xiaomi_devices.json").read_text(encoding="utf-8"))
+    seeds_by_code: dict[str, list[dict]] = {}
+    for key in ("xiaomi", "redmi"):
+        for entry in seed_data.get("seeds", {}).get(key, []):
+            seeds_by_code.setdefault(entry["codename"].lower(), []).append(entry)
+
     entries = []
     seen = set()
     for item in src.get("devices", []):
@@ -221,16 +240,29 @@ def build_xiaomi() -> list[dict]:
         brand = "redmi" if parts[0].startswith(("Redmi", "POCO")) else "xiaomi"
         brand_label = "Redmi" if brand == "redmi" else "Xiaomi"
         primary = ascii_parts[0] if ascii_parts else f"{brand_label} {code}"
+        zh_auto = _zh_aliases_for("redmi" if primary.lower().startswith("redmi") else "xiaomi", primary)
+        extra_names: list[str] = []
+        extra_aliases: list[str] = []
+        for s in seeds_by_code.get(code, []):
+            for n in s.get("names", []):
+                if n not in extra_names:
+                    extra_names.append(n)
+            for a in s.get("aliases", []):
+                if a not in extra_aliases:
+                    extra_aliases.append(a)
+        all_names = list(dict.fromkeys(parts + extra_names + zh_auto))
+        all_aliases = list(dict.fromkeys(extra_aliases + zh_auto + parts[1:]))
+        all_aliases = [a for a in all_aliases if a != primary][:14]
         entries.append({
             "brand": brand,
             "codename": code,
             "primary_name": primary,
-            "names": parts,
-            "aliases": parts[1:],
+            "names": all_names[:14],
+            "aliases": all_aliases,
             "series": primary.split(" ")[0],
             "year": None,
             "regions": [],
-            "source": "Updater-KMP device-list (Apache-2.0)",
+            "source": "Updater-KMP device-list (Apache-2.0) + curated Chinese aliases",
             "source_url": SOURCE_URLS["xiaomi"],
             "updated_at": TODAY,
         })
@@ -243,6 +275,7 @@ def main() -> None:
     # 0) Curated seeds from data/catalog_curated_seeds.json (idempotent, not read from generated output)
     seed_primary: dict[str, str] = {}
     curated_path = ROOT / "data" / "catalog_curated_seeds.json"
+    seed_data: dict = {"seeds": {}}
     if curated_path.exists():
         seed_data = json.loads(curated_path.read_text(encoding="utf-8"))
         for brand, entries in seed_data.get("seeds", {}).items():
@@ -287,9 +320,13 @@ def main() -> None:
             else:
                 primary_use = primary
                 prio_use = prio
-            aliases = [rec["desc"]] if rec["desc"] else []
+            raw_aliases: list[str] = []
+            if rec["desc"]:
+                raw_aliases.append(rec["desc"])
             if rec["board_codename"]:
-                aliases.append(rec["board_codename"])
+                raw_aliases.append(rec["board_codename"])
+            raw_aliases.extend(_zh_aliases_for(brand, primary_use))
+            aliases = list(dict.fromkeys(raw_aliases))
             clean_h = clean_english_name(rec["heading"]) if is_en else rec["heading"].rstrip(":：").strip()
             merger.add(
                 brand=brand,
@@ -390,9 +427,9 @@ def main() -> None:
         by_brand.setdefault(brand, []).append(entry)
 
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
-    xiaomi_entries = build_xiaomi()
+    xiaomi_entries = build_xiaomi(seed_data)
     (CATALOG_DIR / "xiaomi.json").write_text(
-        json.dumps({"brand": "xiaomi", "version": 1, "updated_at": TODAY, "source": "Updater-KMP device-list", "entries": xiaomi_entries}, ensure_ascii=False, indent=1),
+        json.dumps({"brand": "xiaomi", "version": 1, "updated_at": TODAY, "source": "Updater-KMP device-list + curated Chinese aliases", "entries": xiaomi_entries}, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
     for brand in ("oppo", "oneplus", "realme"):
@@ -401,7 +438,7 @@ def main() -> None:
             "brand": brand,
             "version": 1,
             "updated_at": TODAY,
-            "source": "Merged public sources (MobileModels, ARB metadata, oplusrom links, curated seeds)",
+            "source": "Merged public sources (KHwang9883 MobileModels, ARB metadata, oplusrom links, curated seeds)",
             "entries": items,
         }
         (CATALOG_DIR / f"{brand}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -184,7 +184,7 @@
 
 **一加 9 (`lemonadev`):**
 
-`LE2119`: 一加 9 Verzion 版
+`LE2119`: 一加 9 Verizon 版
 
 **一加 9 Pro (`lemonadep`):**
 
@@ -360,13 +360,57 @@
 
 `CPH2771`: 一加 15R 北美版
 
-**一加 Turbo 6 (`volkswagen`):**
+**一加 15T (`fairlady`):**
+
+`PLZ110`: 一加 15T 国行版
+
+**一加 Ace 6 至尊版 (`roadster`):**
+
+`PMB110`: 一加 Ace 6 至尊版 国行版
+
+**一加 Turbo 6 / 一加 Nord 6 (`volkswagen`):**
 
 `PLU110`: 一加 Turbo 6 国行版
 
-**一加 Turbo 6V (`prado`):**
+`CPH2793`: 一加 Nord 6 印度版
 
-`PLY110`: 一加 Turbo 6V 国行版
+`CPH2795`: 一加 Nord 6 国际版
+
+**一加 Turbo 6V / 一加 Turbo 6Vs / 一加 Nord CE 6 (`prado`):**
+
+`PLY110`: 一加 Turbo 6V 国行版 / 一加 Turbo 6Vs 国行版
+
+`CPH2805`: 一加 Nord CE 6 印度版
+
+`CPH2807`: 一加 Nord CE 6 国际版
+
+**一加 Turbo 6X / 一加 Turbo 6Xs (`kof`):**
+
+`PYS110`: 一加 Turbo 6X 国行版 / 一加 Turbo 6Xs 国行版
+
+**一加 Turbo 6X Pro (`lol`):**
+
+`PYR110`: 一加 Turbo 6X Pro 国行版
+
+**一加 16 (`pokemon`):**
+
+`PYB110`: 一加 16 国行版
+
+**一加 Ace 7 (`mario`):**
+
+`PYF110`: 一加 Ace 7 国行版
+
+**一加 Ace 7 Pro (`redalert`):**
+
+`PMS110`: 一加 Ace 7 Pro 国行版
+
+**一加 Turbo 7 (`warcraft`):**
+
+`PYN110`: 一加 Turbo 7 国行版
+
+**一加 Turbo 7 Pro (`starcraft`):**
+
+`PYP110`: 一加 Turbo 7 Pro 国行版
 
 **一加 Nord (`avicii`):**
 
@@ -444,6 +488,22 @@
 
 `CPH2719`: 一加 Nord CE 5 国际版
 
+**一加 Nord CE 6 Lite (`suzuki-o`):**
+
+`CPH2943`: 一加 Nord CE 6 Lite 印度版
+
+**一加 N6 (`mumbai-o`):**
+
+`CPH2955`: 一加 N6 印度版
+
+**一加 N6x (`mumbai-c5`):**
+
+`CPH2971`: 一加 N6x 印度版
+
+**一加 N6 Lite:**
+
+`CPH2993`: 一加 N6 Lite 印度版
+
 **一加 Nord N10 (`billie8`):**
 
 `BE2025`: 一加 Nord N10 Metro 版
@@ -468,13 +528,13 @@
 
 **一加 Nord N20 (`gunnar`):**
 
-`GN2200`: 一加 Nord N20
+`GN2200`: 一加 Nord N20 北美运营商版
 
-`CPH2459`: 一加 Nord N20
+`CPH2459`: 一加 Nord N20 北美无锁版
 
 **一加 Nord N20 SE (`zhaoyun-o`):**
 
-`CPH2469`: 一加 Nord N20 SE
+`CPH2469`: 一加 Nord N20 SE 国际版
 
 **一加 Nord N30 SE (`fanli-o`):**
 
@@ -490,13 +550,13 @@
 
 **一加 Nord N300 (`hilda`):**
 
-`CPH2389`: 一加 Nord N300
+`CPH2389`: 一加 Nord N300 北美版
 
-## 一加平板/折叠屏手机
+**一加 Open (`hedwig`) (`xueying-9`):**
 
-**一加 Open (`hedwig`) (~`xueying-9`~):**
+`CPH2551`: 一加 Open 国际版
 
-`CPH2551`: 一加 Open
+## 一加平板
 
 **一加平板 (2023) (`aries-o`):**
 
@@ -504,15 +564,15 @@
 
 **一加平板 Go (`bluey-o`):**
 
-`OPD2304`: 一加平板 Go LTE
+`OPD2304`: 一加平板 Go LTE 国际版
 
-`OPD2305`: 一加平板 Go Wi-Fi
+`OPD2305`: 一加平板 Go Wi-Fi 国际版
 
 **一加平板 (2024) (`dunhuang-o`):**
 
 `OPD2407`: 一加平板 (2024) 国行版
 
-**一加平板 2 (2024) / 一加平板 Pro (`rainbow`) (~`caihong-o`~):**
+**一加平板 2 (2024) / 一加平板 Pro (`rainbow`) (`caihong-o`):**
 
 `OPD2404`: 一加平板 Pro 国行版
 
@@ -524,21 +584,35 @@
 
 `OPD2415`: 一加平板 3 国际版
 
-**一加平板 Lite:**
+**一加平板 Lite (`fiji-o`):**
 
-`OPD2480`: 一加平板 Lite Wi-Fi
+`OPD2480`: 一加平板 Lite Wi-Fi 国际版
 
-`OPD2481`: 一加平板 Lite LTE
+`OPD2481`: 一加平板 Lite LTE 国际版
 
-**一加平板 Go 2:**
+**一加平板 Go 2 (`greenland-o`):**
 
-`OPD2504`: 一加平板 Go 2 Wi-Fi
+`OPD2504`: 一加平板 Go 2 Wi-Fi 国际版
 
-`OPD2505`: 一加平板 Go 2 5G
+`OPD2505`: 一加平板 Go 2 5G 国际版
 
-**一加平板 2 (2025) (`himalaya-o`):**
+**一加平板 2 (2025) (`himalayan-o`):**
 
 `OPD2508`: 一加平板 2 (2025) 国行版
+
+**一加平板 3 Pro / 一加平板 4 (`iceland-o`):**
+
+`OPD2513`: 一加平板 3 Pro 国行版
+
+`OPD2514`: 一加平板 4 国际版
+
+**一加平板 Go 2r:**
+
+`OPD2607`: 一加平板 Go 2r Wi-Fi 印度版
+
+`OPD2608`: 一加平板 Go 2r LTE 印度版
+
+`OPD2621`: 一加平板 Go 2r Lite Edition 印度版
 
 ## 一加手表/手环
 
@@ -548,7 +622,7 @@
 
 **一加 Nord Watch (`newton`):**
 
-`OPBBE221`: 一加 Nord Watch
+`OPBBE221`: 一加 Nord Watch 印度版
 
 **一加手表:**
 
@@ -575,3 +649,7 @@
 `OPWWE251`: 一加手表 3 国际版
 
 `OPWE242`: 一加手表 3 43mm 国际版
+
+**一加手表 4:**
+
+`OPWWE261`: 一加手表 4 国际版

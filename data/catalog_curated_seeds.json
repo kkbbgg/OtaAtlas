@@ -1,316 +1,863 @@
 {
- "description": "Manually curated, verified priority seeds",
- "seeds": {
-  "oneplus": [
-   {
-    "brand": "oneplus",
-    "codename": "PJX110",
-    "primary_name": "OnePlus Ace 3 Pro",
-    "names": [
-     "OnePlus Ace 3 Pro",
-     "一加 Ace 3 Pro"
+  "description": "Manually curated, verified priority seeds",
+  "seeds": {
+    "oneplus": [
+      {
+        "brand": "oneplus",
+        "codename": "PJX110",
+        "primary_name": "OnePlus Ace 3 Pro",
+        "names": [
+          "OnePlus Ace 3 Pro",
+          "一加 Ace 3 Pro"
+        ],
+        "aliases": [
+          "Ace 3 Pro",
+          "一加Ace3Pro"
+        ],
+        "series": "Ace",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PJZ110",
+        "primary_name": "OnePlus 13",
+        "names": [
+          "OnePlus 13",
+          "一加 13"
+        ],
+        "aliases": [
+          "一加 13",
+          "一加13"
+        ],
+        "series": "数字旗舰",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PJD110",
+        "primary_name": "OnePlus 12",
+        "names": [
+          "OnePlus 12",
+          "一加 12"
+        ],
+        "aliases": [
+          "一加12"
+        ],
+        "series": "Number",
+        "year": 2023,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PJE110",
+        "primary_name": "OnePlus Ace 3",
+        "names": [
+          "OnePlus Ace 3",
+          "一加 Ace 3"
+        ],
+        "aliases": [
+          "Ace 3",
+          "一加Ace3"
+        ],
+        "series": "Ace",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PJF110",
+        "primary_name": "OnePlus Ace 3V",
+        "names": [
+          "OnePlus Ace 3V",
+          "一加 Ace 3V"
+        ],
+        "aliases": [
+          "Ace 3V",
+          "一加Ace3V"
+        ],
+        "series": "Ace",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PKG110",
+        "primary_name": "OnePlus Ace 5",
+        "names": [
+          "OnePlus Ace 5",
+          "一加 Ace 5"
+        ],
+        "aliases": [
+          "一加 Ace 5",
+          "一加Ace5",
+          "Ace 5"
+        ],
+        "series": "Ace",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PKR110",
+        "primary_name": "OnePlus Ace 5 Pro",
+        "names": [
+          "OnePlus Ace 5 Pro",
+          "一加 Ace 5 Pro"
+        ],
+        "aliases": [
+          "一加 Ace 5 Pro",
+          "一加Ace5Pro",
+          "Ace 5 Pro"
+        ],
+        "series": "Ace",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PLQ110",
+        "primary_name": "OnePlus Ace 6",
+        "names": [
+          "OnePlus Ace 6",
+          "一加 Ace 6"
+        ],
+        "aliases": [
+          "一加 Ace 6",
+          "一加Ace6",
+          "Ace 6"
+        ],
+        "series": "Ace",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PLR110",
+        "primary_name": "OnePlus Ace 6T",
+        "names": [
+          "OnePlus Ace 6T",
+          "一加 Ace 6T"
+        ],
+        "aliases": [
+          "一加 Ace 6T",
+          "一加Ace6T",
+          "Ace 6T"
+        ],
+        "series": "Ace",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PJA110",
+        "primary_name": "OnePlus Ace 2 Pro",
+        "names": [
+          "OnePlus Ace 2 Pro",
+          "一加 Ace 2 Pro"
+        ],
+        "aliases": [
+          "Ace 2 Pro",
+          "一加Ace2Pro"
+        ],
+        "series": "Ace",
+        "year": 2023,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "NE2210",
+        "primary_name": "OnePlus 10 Pro",
+        "names": [
+          "OnePlus 10 Pro",
+          "一加 10 Pro"
+        ],
+        "aliases": [
+          "一加10Pro"
+        ],
+        "series": "Number",
+        "year": 2022,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PMS110",
+        "primary_name": "OnePlus Ace 7 Pro",
+        "names": [
+          "OnePlus Ace 7 Pro",
+          "一加 Ace 7 Pro"
+        ],
+        "aliases": [
+          "一加 Ace 7 Pro",
+          "一加Ace7Pro",
+          "一加 ace7pro",
+          "Ace 7 Pro",
+          "redalert"
+        ],
+        "series": "Ace",
+        "year": 2026,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PYF110",
+        "primary_name": "OnePlus Ace 7",
+        "names": [
+          "OnePlus Ace 7",
+          "一加 Ace 7"
+        ],
+        "aliases": [
+          "一加 Ace 7",
+          "一加Ace7",
+          "Ace 7",
+          "mario"
+        ],
+        "series": "Ace",
+        "year": 2026,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PYB110",
+        "primary_name": "OnePlus 16",
+        "names": [
+          "OnePlus 16",
+          "一加 16"
+        ],
+        "aliases": [
+          "一加 16",
+          "一加16",
+          "一加 16 5G"
+        ],
+        "series": "数字旗舰",
+        "year": 2026,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PYN110",
+        "primary_name": "OnePlus Turbo 7",
+        "names": [
+          "OnePlus Turbo 7",
+          "一加 Turbo 7"
+        ],
+        "aliases": [
+          "一加 Turbo 7",
+          "一加Turbo7",
+          "Turbo 7",
+          "warcraft"
+        ],
+        "series": "Turbo",
+        "year": 2026,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PYP110",
+        "primary_name": "OnePlus Turbo 7 Pro",
+        "names": [
+          "OnePlus Turbo 7 Pro",
+          "一加 Turbo 7 Pro"
+        ],
+        "aliases": [
+          "一加 Turbo 7 Pro",
+          "一加Turbo7Pro",
+          "Turbo 7 Pro",
+          "starcraft"
+        ],
+        "series": "Turbo",
+        "year": 2026,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oneplus",
+        "codename": "PLK110",
+        "primary_name": "OnePlus 15",
+        "names": [
+          "OnePlus 15",
+          "一加 15"
+        ],
+        "aliases": [
+          "一加 15",
+          "一加15",
+          "infiniti"
+        ],
+        "series": "数字旗舰",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      }
     ],
-    "aliases": [
-     "Ace 3 Pro",
-     "一加Ace3Pro"
+    "oppo": [
+      {
+        "brand": "oppo",
+        "codename": "PKB110",
+        "primary_name": "OPPO Find X8",
+        "names": [
+          "OPPO Find X8"
+        ],
+        "aliases": [],
+        "series": "Find X",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PKC110",
+        "primary_name": "OPPO Find X8 Pro",
+        "names": [
+          "OPPO Find X8 Pro"
+        ],
+        "aliases": [],
+        "series": "Find X",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PKJ110",
+        "primary_name": "OPPO Find X8 Ultra",
+        "names": [
+          "OPPO Find X8 Ultra"
+        ],
+        "aliases": [],
+        "series": "Find X",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PKU110",
+        "primary_name": "OPPO Find X8 Ultra Satellite",
+        "names": [
+          "OPPO Find X8 Ultra 卫星通信版",
+          "OPPO Find X8 Ultra Satellite"
+        ],
+        "aliases": [],
+        "series": "Find X",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PHY110",
+        "primary_name": "OPPO Find X7 Ultra",
+        "names": [
+          "OPPO Find X7 Ultra"
+        ],
+        "aliases": [],
+        "series": "Find X",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PLJ110",
+        "primary_name": "OPPO Find X9",
+        "names": [
+          "OPPO Find X9"
+        ],
+        "aliases": [
+          "Find X9",
+          "OPPO Find X9"
+        ],
+        "series": "Find",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PLG110",
+        "primary_name": "OPPO Find X9 Pro",
+        "names": [
+          "OPPO Find X9 Pro"
+        ],
+        "aliases": [
+          "Find X9 Pro",
+          "OPPO Find X9 Pro"
+        ],
+        "series": "Find",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PMA110",
+        "primary_name": "OPPO Find X9 Ultra",
+        "names": [
+          "OPPO Find X9 Ultra"
+        ],
+        "aliases": [
+          "Find X9 Ultra",
+          "OPPO Find X9 Ultra",
+          "lighthouse"
+        ],
+        "series": "Find",
+        "year": 2026,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "oppo",
+        "codename": "PME110",
+        "primary_name": "OPPO Find X9s Pro",
+        "names": [
+          "OPPO Find X9s Pro"
+        ],
+        "aliases": [
+          "Find X9s Pro",
+          "OPPO Find X9s Pro",
+          "venus"
+        ],
+        "series": "Find",
+        "year": 2026,
+        "regions": [
+          "cn"
+        ]
+      }
     ],
-    "series": "Ace",
-    "year": 2024,
-    "regions": [
-     "cn"
+    "realme": [
+      {
+        "brand": "realme",
+        "codename": "RMX3706",
+        "primary_name": "realme GT Neo5 150W",
+        "names": [
+          "realme GT Neo5 150W",
+          "真我 GT Neo5 150W",
+          "realme GT Neo5",
+          "真我 GT Neo5"
+        ],
+        "aliases": [
+          "GT Neo5",
+          "真我GTNeo5",
+          "GTNeo5"
+        ],
+        "series": "GT",
+        "year": 2023,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "realme",
+        "codename": "RMX5200",
+        "primary_name": "realme GT8 Pro",
+        "names": [
+          "realme GT8 Pro",
+          "真我 GT8 Pro"
+        ],
+        "aliases": [
+          "真我 GT8 Pro",
+          "真我GT8Pro",
+          "GT8 Pro",
+          "GT8Pro",
+          "lafa"
+        ],
+        "series": "GT",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "realme",
+        "codename": "RMX6699",
+        "primary_name": "realme GT8",
+        "names": [
+          "realme GT8",
+          "真我 GT8"
+        ],
+        "aliases": [
+          "真我 GT8",
+          "真我GT8",
+          "GT8",
+          "amg"
+        ],
+        "series": "GT",
+        "year": 2025,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "realme",
+        "codename": "RMX5010",
+        "primary_name": "realme GT7 Pro",
+        "names": [
+          "realme GT7 Pro",
+          "真我 GT7 Pro"
+        ],
+        "aliases": [
+          "真我 GT7 Pro",
+          "真我GT7Pro",
+          "GT7 Pro",
+          "GT7Pro"
+        ],
+        "series": "GT",
+        "year": 2024,
+        "regions": [
+          "cn"
+        ]
+      }
+    ],
+    "xiaomi": [
+      {
+        "brand": "xiaomi",
+        "codename": "venice",
+        "primary_name": "Xiaomi 18",
+        "names": [
+          "Xiaomi 18",
+          "小米 18"
+        ],
+        "aliases": [
+          "小米 18",
+          "小米18"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "hongkong",
+        "primary_name": "Xiaomi 18 Pro",
+        "names": [
+          "Xiaomi 18 Pro",
+          "小米 18 Pro"
+        ],
+        "aliases": [
+          "小米 18 Pro",
+          "小米18Pro"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "madrid",
+        "primary_name": "Xiaomi 18 Pro Max",
+        "names": [
+          "Xiaomi 18 Pro Max",
+          "小米 18 Pro Max"
+        ],
+        "aliases": [
+          "小米 18 Pro Max",
+          "小米18ProMax"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "pudding",
+        "primary_name": "Xiaomi 17",
+        "names": [
+          "Xiaomi 17",
+          "小米 17"
+        ],
+        "aliases": [
+          "小米 17",
+          "小米17"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "pandora",
+        "primary_name": "Xiaomi 17 Pro",
+        "names": [
+          "Xiaomi 17 Pro",
+          "小米 17 Pro"
+        ],
+        "aliases": [
+          "小米 17 Pro",
+          "小米17Pro"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "popsicle",
+        "primary_name": "Xiaomi 17 Pro Max",
+        "names": [
+          "Xiaomi 17 Pro Max",
+          "小米 17 Pro Max"
+        ],
+        "aliases": [
+          "小米 17 Pro Max",
+          "小米17ProMax"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "nezha",
+        "primary_name": "Xiaomi 17 Ultra",
+        "names": [
+          "Xiaomi 17 Ultra",
+          "小米 17 Ultra"
+        ],
+        "aliases": [
+          "小米 17 Ultra",
+          "小米17Ultra"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "houji",
+        "primary_name": "Xiaomi 14",
+        "names": [
+          "Xiaomi 14",
+          "小米 14"
+        ],
+        "aliases": [
+          "小米 14",
+          "小米14"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "shennong",
+        "primary_name": "Xiaomi 14 Pro",
+        "names": [
+          "Xiaomi 14 Pro",
+          "小米 14 Pro"
+        ],
+        "aliases": [
+          "小米 14 Pro",
+          "小米14Pro"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "annibale",
+        "primary_name": "REDMI K90",
+        "names": [
+          "REDMI K90",
+          "红米 K90"
+        ],
+        "aliases": [
+          "红米 K90",
+          "红米K90"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "myron",
+        "primary_name": "REDMI K90 Pro Max",
+        "names": [
+          "REDMI K90 Pro Max",
+          "红米 K90 Pro Max"
+        ],
+        "aliases": [
+          "红米 K90 Pro Max",
+          "红米K90ProMax"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "prague",
+        "primary_name": "REDMI K90 Max",
+        "names": [
+          "REDMI K90 Max",
+          "红米 K90 Max"
+        ],
+        "aliases": [
+          "红米 K90 Max",
+          "红米K90Max"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "warsaw",
+        "primary_name": "REDMI K90 Ultra",
+        "names": [
+          "REDMI K90 Ultra",
+          "红米 K90 Ultra"
+        ],
+        "aliases": [
+          "红米 K90 Ultra",
+          "红米K90Ultra"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "athens",
+        "primary_name": "REDMI K100 Pro",
+        "names": [
+          "REDMI K100 Pro",
+          "红米 K100 Pro"
+        ],
+        "aliases": [
+          "红米 K100 Pro",
+          "红米K100Pro"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "xiaomi",
+        "codename": "songyuan",
+        "primary_name": "REDMI K100 Pro Max",
+        "names": [
+          "REDMI K100 Pro Max",
+          "红米 K100 Pro Max"
+        ],
+        "aliases": [
+          "红米 K100 Pro Max",
+          "红米K100ProMax"
+        ],
+        "series": "Xiaomi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      }
+    ],
+    "redmi": [
+      {
+        "brand": "redmi",
+        "codename": "vermeer",
+        "primary_name": "Redmi K70",
+        "names": [
+          "Redmi K70",
+          "红米 K70"
+        ],
+        "aliases": [
+          "红米 K70",
+          "红米K70"
+        ],
+        "series": "Redmi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      },
+      {
+        "brand": "redmi",
+        "codename": "manet",
+        "primary_name": "Redmi K70 Pro",
+        "names": [
+          "Redmi K70 Pro",
+          "红米 K70 Pro"
+        ],
+        "aliases": [
+          "红米 K70 Pro",
+          "红米K70Pro"
+        ],
+        "series": "Redmi",
+        "year": null,
+        "regions": [
+          "cn"
+        ]
+      }
     ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PJZ110",
-    "primary_name": "OnePlus 13",
-    "names": [
-     "OnePlus 13",
-     "一加 13"
-    ],
-    "aliases": [
-     "一加13"
-    ],
-    "series": "Number",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PJD110",
-    "primary_name": "OnePlus 12",
-    "names": [
-     "OnePlus 12",
-     "一加 12"
-    ],
-    "aliases": [
-     "一加12"
-    ],
-    "series": "Number",
-    "year": 2023,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PJE110",
-    "primary_name": "OnePlus Ace 3",
-    "names": [
-     "OnePlus Ace 3",
-     "一加 Ace 3"
-    ],
-    "aliases": [
-     "Ace 3",
-     "一加Ace3"
-    ],
-    "series": "Ace",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PJF110",
-    "primary_name": "OnePlus Ace 3V",
-    "names": [
-     "OnePlus Ace 3V",
-     "一加 Ace 3V"
-    ],
-    "aliases": [
-     "Ace 3V",
-     "一加Ace3V"
-    ],
-    "series": "Ace",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PKG110",
-    "primary_name": "OnePlus Ace 5",
-    "names": [
-     "OnePlus Ace 5",
-     "一加 Ace 5"
-    ],
-    "aliases": [
-     "Ace 5",
-     "一加Ace5"
-    ],
-    "series": "Ace",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PKR110",
-    "primary_name": "OnePlus Ace 5 Pro",
-    "names": [
-     "OnePlus Ace 5 Pro",
-     "一加 Ace 5 Pro"
-    ],
-    "aliases": [
-     "Ace 5 Pro",
-     "一加Ace5Pro"
-    ],
-    "series": "Ace",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PLQ110",
-    "primary_name": "OnePlus Ace 6",
-    "names": [
-     "OnePlus Ace 6",
-     "一加 Ace 6"
-    ],
-    "aliases": [
-     "Ace 6",
-     "一加Ace6"
-    ],
-    "series": "Ace",
-    "year": 2025,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PLR110",
-    "primary_name": "OnePlus Ace 6T",
-    "names": [
-     "OnePlus Ace 6T",
-     "一加 Ace 6T"
-    ],
-    "aliases": [
-     "Ace 6T",
-     "一加Ace6T"
-    ],
-    "series": "Ace",
-    "year": 2025,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "PJA110",
-    "primary_name": "OnePlus Ace 2 Pro",
-    "names": [
-     "OnePlus Ace 2 Pro",
-     "一加 Ace 2 Pro"
-    ],
-    "aliases": [
-     "Ace 2 Pro",
-     "一加Ace2Pro"
-    ],
-    "series": "Ace",
-    "year": 2023,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oneplus",
-    "codename": "NE2210",
-    "primary_name": "OnePlus 10 Pro",
-    "names": [
-     "OnePlus 10 Pro",
-     "一加 10 Pro"
-    ],
-    "aliases": [
-     "一加10Pro"
-    ],
-    "series": "Number",
-    "year": 2022,
-    "regions": [
-     "cn"
-    ]
-   }
-  ],
-  "oppo": [
-   {
-    "brand": "oppo",
-    "codename": "PKB110",
-    "primary_name": "OPPO Find X8",
-    "names": [
-     "OPPO Find X8"
-    ],
-    "aliases": [],
-    "series": "Find X",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oppo",
-    "codename": "PKC110",
-    "primary_name": "OPPO Find X8 Pro",
-    "names": [
-     "OPPO Find X8 Pro"
-    ],
-    "aliases": [],
-    "series": "Find X",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oppo",
-    "codename": "PKJ110",
-    "primary_name": "OPPO Find X8 Ultra",
-    "names": [
-     "OPPO Find X8 Ultra"
-    ],
-    "aliases": [],
-    "series": "Find X",
-    "year": 2025,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oppo",
-    "codename": "PKU110",
-    "primary_name": "OPPO Find X8 Ultra Satellite",
-    "names": [
-     "OPPO Find X8 Ultra 卫星通信版",
-     "OPPO Find X8 Ultra Satellite"
-    ],
-    "aliases": [],
-    "series": "Find X",
-    "year": 2025,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "oppo",
-    "codename": "PHY110",
-    "primary_name": "OPPO Find X7 Ultra",
-    "names": [
-     "OPPO Find X7 Ultra"
-    ],
-    "aliases": [],
-    "series": "Find X",
-    "year": 2024,
-    "regions": [
-     "cn"
-    ]
-   }
-  ],
-  "realme": [
-   {
-    "brand": "realme",
-    "codename": "RMX3706",
-    "primary_name": "realme GT Neo5 150W",
-    "names": [
-     "realme GT Neo5 150W",
-     "真我 GT Neo5 150W",
-     "realme GT Neo5",
-     "真我 GT Neo5"
-    ],
-    "aliases": [
-     "GT Neo5",
-     "真我GTNeo5",
-     "GTNeo5"
-    ],
-    "series": "GT",
-    "year": 2023,
-    "regions": [
-     "cn"
-    ]
-   },
-   {
-    "brand": "realme",
-    "codename": "RMX5200",
-    "primary_name": "realme GT8 Pro",
-    "names": [
-     "realme GT8 Pro",
-     "真我 GT8 Pro"
-    ],
-    "aliases": [
-     "GT8 Pro",
-     "真我GT8Pro"
-    ],
-    "series": "GT",
-    "year": 2025,
-    "regions": [
-     "cn"
-    ]
-   }
-  ]
- }
+  }
 }

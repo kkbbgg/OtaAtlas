@@ -135,7 +135,7 @@
 
 **OnePlus 8 (`instantnoodlevis`):**
 
-`IN2019`: OnePlus 8 Visible / Verzion
+`IN2019`: OnePlus 8 Visible / Verizon
 
 **OnePlus 8 Pro (`instantnoodlep`):**
 
@@ -183,7 +183,7 @@
 
 **OnePlus 9 (`lemonadev`):**
 
-`LE2119`: OnePlus 9 Verzion
+`LE2119`: OnePlus 9 Verizon
 
 **OnePlus 9 Pro (`lemonadep`):**
 
@@ -359,13 +359,57 @@
 
 `CPH2771`: OnePlus 15R North America
 
-**OnePlus Turbo 6 (`volkswagen`):**
+**OnePlus 15T (`fairlady`):**
+
+`PLZ110`: OnePlus 15T China
+
+**OnePlus Ace 6 Ultra (`roadster`):**
+
+`PMB110`: OnePlus Ace 6 Ultra China
+
+**OnePlus Turbo 6 / OnePlus Nord 6 (`volkswagen`):**
 
 `PLU110`: OnePlus Turbo 6 China
 
-**OnePlus Turbo 6V (`prado`):**
+`CPH2793`: OnePlus Nord 6 India
 
-`PLY110`: OnePlus Turbo 6V China
+`CPH2795`: OnePlus Nord 6 Global
+
+**OnePlus Turbo 6V / OnePlus Turbo 6Vs / OnePlus Nord CE 6 (`prado`):**
+
+`PLY110`: OnePlus Turbo 6V China / OnePlus Turbo 6Vs China
+
+`CPH2805`: OnePlus Nord CE 6 India
+
+`CPH2807`: OnePlus Nord CE 6 Global
+
+**OnePlus Turbo 6X / OnePlus Turbo 6Xs (`kof`):**
+
+`PYS110`: OnePlus Turbo 6X China / OnePlus Turbo 6Xs China
+
+**OnePlus Turbo 6X Pro (`lol`):**
+
+`PYR110`: OnePlus Turbo 6X Pro China
+
+**OnePlus 16 (`pokemon`):**
+
+`PYB110`: OnePlus 16 China
+
+**OnePlus Ace 7 (`mario`):**
+
+`PYF110`: OnePlus Ace 7 China
+
+**OnePlus Ace 7 Pro (`redalert`):**
+
+`PMS110`: OnePlus Ace 7 Pro China
+
+**OnePlus Turbo 7 (`warcraft`):**
+
+`PYN110`: OnePlus Turbo 7 China
+
+**OnePlus Turbo 7 Pro (`starcraft`):**
+
+`PYP110`: OnePlus Turbo 7 Pro China
 
 **OnePlus Nord (`avicii`):**
 
@@ -443,6 +487,22 @@
 
 `CPH2719`: OnePlus Nord CE 5 Global
 
+**OnePlus Nord CE 6 Lite (`suzuki-o`):**
+
+`CPH2943`: OnePlus Nord CE 6 Lite India
+
+**OnePlus N6 (`mumbai-o`):**
+
+`CPH2955`: OnePlus N6 India
+
+**OnePlus N6x (`mumbai-c5`):**
+
+`CPH2971`: OnePlus N6x India
+
+**OnePlus N6 Lite:**
+
+`CPH2993`: OnePlus N6 Lite India
+
 **OnePlus Nord N10 (`billie8`):**
 
 `BE2025`: OnePlus Nord N10 Metro
@@ -467,13 +527,13 @@
 
 **OnePlus Nord N20 (`gunnar`):**
 
-`GN2200`: OnePlus Nord N20
+`GN2200`: OnePlus Nord N20 North America Carrier Version
 
-`CPH2459`: OnePlus Nord N20
+`CPH2459`: OnePlus Nord N20 North America Unlocked Version
 
 **OnePlus Nord N20 SE (`zhaoyun-o`):**
 
-`CPH2469`: OnePlus Nord 20 SE
+`CPH2469`: OnePlus Nord N20 SE Global
 
 **OnePlus Nord N30 SE (`fanli-o`):**
 
@@ -489,55 +549,69 @@
 
 **OnePlus Nord N300 (`hilda`):**
 
-`CPH2389`: OnePlus Nord N300
+`CPH2389`: OnePlus Nord N300 North America
 
-## OnePlus Tablets/Foldable Phones
+**OnePlus Open (`hedwig`) (`xueying-9`):**
 
-**OnePlus Open (`hedwig`) (~`xueying-9`~):**
+`CPH2551`: OnePlus Open Global
 
-`CPH2551`: OnePlus Open
+## OnePlus Tablets
 
 **OnePlus Pad (2023) (`aries-o`):**
 
-`OPD2203`: OnePlus Pad (2023)
+`OPD2203`: OnePlus Pad (2023) Global
 
 **OnePlus Pad Go (`bluey-o`):**
 
-`OPD2304`: OnePlus Pad Go LTE
+`OPD2304`: OnePlus Pad Go LTE Global
 
-`OPD2305`: OnePlus Pad Go Wi-Fi
+`OPD2305`: OnePlus Pad Go Wi-Fi Global
 
 **OnePlus Pad (2024) (`dunhuang-o`):**
 
-`OPD2407`: OnePlus Pad (2024)
+`OPD2407`: OnePlus Pad (2024) China
 
-**OnePlus Pad 2 (2024) / OnePlus Pad Pro (`rainbow`) (~`caihong-o`~):**
+**OnePlus Pad 2 (2024) / OnePlus Pad Pro (`rainbow`) (`caihong-o`):**
 
-`OPD2404`: OnePlus Pad Pro
+`OPD2404`: OnePlus Pad Pro China
 
-`OPD2403`: OnePlus Pad 2 (2024)
+`OPD2403`: OnePlus Pad 2 (2024) Global
 
 **OnePlus Pad 3 / OnePlus Pad 2 Pro (`erhai-o`):**
 
-`OPD2413`: OnePlus Pad 2 Pro
+`OPD2413`: OnePlus Pad 2 Pro China
 
-`OPD2415`: OnePlus Pad 3
+`OPD2415`: OnePlus Pad 3 Global
 
-**OnePlus Pad Lite:**
+**OnePlus Pad Lite (`fiji-o`):**
 
-`OPD2480`: OnePlus Pad Lite Wi-Fi
+`OPD2480`: OnePlus Pad Lite Wi-Fi Global
 
-`OPD2481`: OnePlus Pad Lite LTE
+`OPD2481`: OnePlus Pad Lite LTE Global
 
-**OnePlus Pad Go 2:**
+**OnePlus Pad Go 2 (`greenland-o`):**
 
-`OPD2504`: OnePlus Pad Go 2 Wi-Fi
+`OPD2504`: OnePlus Pad Go 2 Wi-Fi Global
 
-`OPD2505`: OnePlus Pad Go 2 5G
+`OPD2505`: OnePlus Pad Go 2 5G Global
 
-**OnePlus Pad 2 (2025) (`himalaya-o`):**
+**OnePlus Pad 2 (2025) (`himalayan-o`):**
 
-`OPD2508`: OnePlus Pad 2 (2025)
+`OPD2508`: OnePlus Pad 2 (2025) China
+
+**OnePlus Pad 3 Pro / OnePlus Pad 4 (`iceland-o`):**
+
+`OPD2513`: OnePlus Pad 3 Pro China
+
+`OPD2514`: OnePlus Pad 4 Global
+
+**OnePlus Pad Go 2r:**
+
+`OPD2607`: OnePlus Pad Go 2r Wi-Fi India
+
+`OPD2608`: OnePlus Pad Go 2r LTE India
+
+`OPD2621`: OnePlus Pad Go 2r Lite Edition India
 
 ## OnePlus Wearables
 
@@ -547,7 +621,7 @@
 
 **OnePlus Nord Watch (`newton`):**
 
-`OPBBE221`: OnePlus Nord Watch
+`OPBBE221`: OnePlus Nord Watch India
 
 **OnePlus Watch:**
 
@@ -574,3 +648,7 @@
 `OPWWE251`: OnePlus Watch 3 (Global)
 
 `OPWE242`: OnePlus Watch 3 43mm (Global)
+
+**OnePlus Watch 4:**
+
+`OPWWE261`: OnePlus Watch 4 (Global)

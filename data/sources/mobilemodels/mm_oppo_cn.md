@@ -92,15 +92,37 @@
 
 `PKU110`: OPPO Find X8 Ultra 卫星通信版
 
-**OPPO Find X9:**
+**OPPO Find X9 (`zhujiang`):**
 
 `PLJ110`: OPPO Find X9
 
-**OPPO Find X9 Pro:**
+**OPPO Find X9 Pro (`changjiang`):**
 
 `PLG110`: OPPO Find X9 Pro
 
 `PLG120`: OPPO Find X9 Pro 卫星通信版
+
+**OPPO Find X9s Pro (`venus`):**
+
+`PME110`: OPPO Find X9s Pro
+
+**OPPO Find X9 Ultra (`lighthouse`):**
+
+`PMA110`: OPPO Find X9 Ultra
+
+`PMA120`: OPPO Find X9 Ultra 卫星通信版
+
+**OPPO Find X10 (`uranus`):**
+
+`PMW110`: OPPO Find X10
+
+**OPPO Find X10 E (`neptune`):**
+
+`PNA110`: OPPO Find X10 E
+
+**OPPO Find X10 Pro Max (`mars`):**
+
+`PMX110`: OPPO Find X10 Pro Max
 
 ## Find N 系列
 
@@ -129,6 +151,12 @@
 `PKH110`: OPPO Find N5
 
 `PKH120`: OPPO Find N5 卫星通信版
+
+**OPPO Find N6 (`swangoose`):**
+
+`PLP110`: OPPO Find N6
+
+`PLP120`: OPPO Find N6 卫星通信版
 
 ## Reno 系列
 
@@ -240,7 +268,7 @@
 
 `PFDM00`: OPPO Reno7 Pro
 
-**OPPO Reno7 SE:**
+**OPPO Reno7 SE (`dufu`):**
 
 `PFCM00`: OPPO Reno7 SE
 
@@ -288,7 +316,7 @@
 
 `PJJ110`: OPPO Reno11 Pro
 
-**OPPO Reno12 (`omega`) (`omega-c1`):**
+**OPPO Reno12 (`omega`) (`omega-c2`):**
 
 `PJV110`: OPPO Reno12
 
@@ -312,17 +340,33 @@
 
 `PKZ110`: OPPO Reno14 Pro
 
-**OPPO Reno15:**
+**OPPO Reno15 (`whoopass-c2`):**
 
 `PLW110`: OPPO Reno15
 
-**OPPO Reno15 Pro:**
+**OPPO Reno15 Pro (`whoopass-c1`):**
 
 `PLV110`: OPPO Reno15 Pro
 
-**OPPO Reno15c:**
+**OPPO Reno15c (`whoopass-c3`):**
 
 `PMD110`: OPPO Reno15c
+
+**OPPO Reno16 / OPPO Reno16t (`lychee-c2`):**
+
+`PMM110`: OPPO Reno16 / OPPO Reno16t
+
+**OPPO Reno16 Pro (`lychee-c1`):**
+
+`PMK110`: OPPO Reno16 Pro
+
+**OPPO Reno17 (`digibaby-c3`):**
+
+`PYK110`: OPPO Reno17
+
+**OPPO Reno17 Pro (`digibaby-c2`):**
+
+`PND110`: OPPO Reno17 Pro
 
 ## Ace 系列
 
@@ -330,7 +374,7 @@
 
 `PCLM10`: OPPO Reno Ace
 
-**OPPO Ace2:**
+**OPPO Ace2 (`galileo`):**
 
 `PDHM00`: OPPO Ace2
 
@@ -524,19 +568,23 @@
 
 `PFGM00`: OPPO A93s
 
-**OPPO A95:**
+**OPPO A95 (`elsa`):**
 
 `PELM00`: OPPO A95
 
-**OPPO A96:**
+**OPPO A96 (`mulan`):**
 
-`PFUM10` `PHA120`: OPPO A96
+`PFUM10`: OPPO A96
 
-**OPPO A97:**
+**OPPO A96 (`mulan-a`):**
+
+`PHA120`: OPPO A96
+
+**OPPO A97 (`alice`):**
 
 `PFTM10`: OPPO A97
 
-**OPPO A1:**
+**OPPO A1 (`colombo`):**
 
 `PHS110`: OPPO A1 5G (2023)
 
@@ -544,7 +592,7 @@
 
 `PHQ110`: OPPO A1 Pro
 
-**OPPO A1x / OPPO A1 活力版:**
+**OPPO A1x / OPPO A1 活力版 (`lijing`):**
 
 `PHJ110`: OPPO A1x / OPPO A1 活力版
 
@@ -552,11 +600,11 @@
 
 `PJB110`: OPPO A1s / OPPO A2
 
-**OPPO A1i / OPPO A2m:**
+**OPPO A1i / OPPO A2m (`lijing-a`):**
 
 `PJU110`: OPPO A1i / OPPO A2m
 
-**OPPO A2x:**
+**OPPO A2x (`lijing-a`):**
 
 `PJS110`: OPPO A2x
 
@@ -564,11 +612,11 @@
 
 `PJG110`: OPPO A2 Pro
 
-**OPPO A3 / OPPO A3i Plus:**
+**OPPO A3 / OPPO A3i Plus (`avatar-m`):**
 
 `PKA110`: OPPO A3 5G (2024) / OPPO A3i Plus
 
-**OPPO A3 活力版:**
+**OPPO A3 活力版 (`avatar-l5`):**
 
 `PKD110`: OPPO A3 活力版
 
@@ -576,27 +624,27 @@
 
 `PKD120`: OPPO A3m
 
-**OPPO A3x:**
+**OPPO A3x (`avatar-l5`):**
 
 `PKD130`: OPPO A3x
 
-**OPPO A3i:**
+**OPPO A3i (`avatar-b5`):**
 
 `PKL110`: OPPO A3i
 
-**OPPO A3 Pro / OPPO A5 Plus:**
+**OPPO A3 Pro / OPPO A5 Plus (`avatar-h`):**
 
 `PJY110`: OPPO A3 Pro / OPPO A5 Plus
 
-**OPPO A5 / OPPO A6 Plus:**
+**OPPO A5 / OPPO A6 Plus (`alpha-m`):**
 
 `PKQ110`: OPPO A5 5G (2025) / OPPO A6 Plus
 
-**OPPO A5 活力版:**
+**OPPO A5 活力版 (`alpha-l5`):**
 
 `PKV110`: OPPO A5 活力版
 
-**OPPO A5x / OPPO A5m:**
+**OPPO A5x / OPPO A5m (`alpha-b5`):**
 
 `PKW110`: OPPO A5x / OPPO A5m
 
@@ -604,29 +652,57 @@
 
 `PKP110`: OPPO A5 Pro
 
-**OPPO A6:**
+**OPPO A6 (`baikal-l5`):**
 
 `PLS120`: OPPO A6
 
-**OPPO A6 GT / OPPO A6 Max / OPPO A6l:**
+**OPPO A6 GT / OPPO A6 Max / OPPO A6l (`baikal-h`):**
 
 `PLL110`: OPPO A6 GT / OPPO A6 Max / OPPO A6l
 
-**OPPO A6 Pro:**
+**OPPO A6 Pro (`baikal-m`):**
 
 `PLN110`: OPPO A6 Pro
 
-**OPPO A6i:**
+**OPPO A6i (`alpha-b5`):**
 
 `PKW120`: OPPO A6i
 
-**OPPO A6s:**
+**OPPO A6s / OPPO A6i+ / OPPO A6k (`baikal-b5`):**
 
-`PLT120`: OPPO A6s
+`PLT120`: OPPO A6s / OPPO A6i+ / OPPO A6k
 
-**OPPO A6c:**
+**OPPO A6s Pro (`cruiser-l5`):**
+
+`PMT110`: OPPO A6s Pro
+
+**OPPO A6v (`baikal-b5`):**
+
+`PLT130`: OPPO A6v
+
+**OPPO A6x / OPPO A6m (`baikal-b5`):**
+
+`PLT140`: OPPO A6x / OPPO A6m
+
+**OPPO A6c (`baikal-b4`):**
 
 `PMC110`: OPPO A6c
+
+**OPPO A7i (`baikal-b5`):**
+
+`PLT150`: OPPO A7i
+
+**OPPO A7 Pro (`doraemon-b5`):**
+
+`PYE110`: OPPO A7 Pro
+
+**OPPO A7 Pro Max (`doraemon-m`):**
+
+`PYC110`: OPPO A7 Pro Max
+
+**OPPO A7 Ultra (`eva-h5`):**
+
+`PNC110`: OPPO A7 Ultra
 
 ## K 系列
 
@@ -654,7 +730,7 @@
 
 `PERM00`: OPPO K7x
 
-**OPPO K9:**
+**OPPO K9 (`ciri`):**
 
 `PEXM00`: OPPO K9
 
@@ -670,7 +746,7 @@
 
 `PGCM10`: OPPO K9x
 
-**OPPO K10:**
+**OPPO K10 (`qqcandy`):**
 
 `PGJM10`: OPPO K10
 
@@ -690,45 +766,65 @@
 
 `PHF110`: OPPO K11x
 
-**OPPO K12:**
+**OPPO K12 (`benz-k`):**
 
 `PJR110`: OPPO K12
 
-**OPPO K12 Plus:**
+**OPPO K12 Plus (`jeep`):**
 
 `PKS110`: OPPO K12 Plus
 
-**OPPO K12x (`avatar-m`):**
+**OPPO K12x (`camry-k`):**
 
 `PJT110`: OPPO K12x
 
-**OPPO K12s:**
+**OPPO K12s (`knight-l`):**
 
 `PLD110`: OPPO K12s
 
-**OPPO K13s:**
+**OPPO K13s (`baikal-h`):**
 
 `PLL110`: OPPO K13s
 
-**OPPO K13x:**
+**OPPO K13x (`alpha-l5`):**
 
 `PKV110`: OPPO K13x
 
-**OPPO K13 Turbo (`knight`):**
+**OPPO K13 Turbo (`knight-m`):**
 
 `PLM110`: OPPO K13 Turbo
 
-**OPPO K13 Turbo:**
+**OPPO K13 Turbo Pro (`knight-h`):**
 
 `PLE110`: OPPO K13 Turbo Pro
 
+**OPPO K15 (`jinx-m`):**
+
+`PYD110`: OPPO K15
+
+**OPPO K15 Pro (`lux-m`):**
+
+`PMH110`: OPPO K15 Pro
+
+**OPPO K15 Pro+ (`lux-h`):**
+
+`PMG110`: OPPO K15 Pro+
+
+**OPPO K15s (`doraemon-b5`):**
+
+`PYE130`: OPPO K15s
+
+**OPPO K15x (`baikal-b5`):**
+
+`PLT150`: OPPO K15x
+
 ## 平板电脑
 
-**OPPO Pad:**
+**OPPO Pad (`oslo`):**
 
 `OPD2101`: OPPO Pad
 
-**OPPO Pad Air:**
+**OPPO Pad Air (`reeves`):**
 
 `OPD2102`: OPPO Pad Air
 
@@ -752,17 +848,33 @@
 
 `OPD2409`: OPPO Pad 4 Pro
 
-**OPPO Pad SE:**
+**OPPO Pad SE (`fiji`):**
 
 `OPD2417`: OPPO Pad SE
 
-**OPPO Pad 5:**
+**OPPO Pad 5 (`himalayan`):**
 
 `OPD2506`: OPPO Pad 5
 
-**OPPO Pad Air5:**
+**OPPO Pad Air5 (`greenland`):**
 
 `OPD2501`: OPPO Pad Air5
+
+**OPPO Pad 5 Pro (`iceland`):**
+
+`OPD2511`: OPPO Pad 5 Pro
+
+**OPPO Pad Mini (`ivy`):**
+
+`OPD2515`: OPPO Pad Mini
+
+**OPPO Pad 6 (`jinggangshan`):**
+
+`OPD2601`: OPPO Pad 6
+
+**OPPO Pad Air6 (`nori`):**
+
+`OPD2613`: OPPO Pad Air6
 
 ## Watch/Band 系列
 
@@ -826,6 +938,10 @@
 
 `OWW221`: OPPO Watch 4 Pro
 
+**OPPO Watch 5:**
+
+`OWW266`: OPPO Watch 5
+
 **OPPO Watch X (`star`) (`hengxing`):**
 
 `OWW231`: OPPO Watch X
@@ -849,3 +965,11 @@
 **OPPO Watch X3 (`taycan`):**
 
 `OWW261`: OPPO Watch X3
+
+**OPPO Watch X3 Mini:**
+
+`OWW263`: OPPO Watch X3 Mini
+
+**OPPO Watch S2:**
+
+`OWW265`: OPPO Watch S2

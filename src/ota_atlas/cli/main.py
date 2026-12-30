@@ -31,6 +31,7 @@ from rich.table import Table
 from .. import __version__
 from ..adapters import build_default_registry
 from ..core.errors import DownloadError, InvalidQueryError, OtaError, UnsupportedCapabilityError
+from ..core.latest import LatestLookupError, LatestPackageResolver, LocatedPackage, version_sort_key
 from ..core.models import Capability, DeviceQuery, OtaPackage, brand_label
 from ..core.naming import humanize_fallback_reason
 from ..core.runtime import Runtime, build_runtime
@@ -445,35 +446,268 @@ def _open_payload(
     return opened, url_for_log(resolved.url)
 
 
+# ------------------------------------------------------------- --device helpers
+def _model_brand_defaults(entry_brand: str) -> tuple[str, str]:
+    """Return (catalog_brand, adapter_id) for an entry brand."""
+    b = (entry_brand or "").strip().lower()
+    if b in ("oneplus", "oppo", "realme"):
+        return b, b
+    return (b if b in ("xiaomi", "redmi") else "xiaomi"), "xiaomi"
+
+
+def _print_device_candidates_hint(candidates: list[Any], out: Any = None) -> None:
+    target = out or err_console
+    table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan")
+    table.add_column("序号", no_wrap=True)
+    table.add_column("标准机型名称", overflow="fold")
+    table.add_column("型号代码", no_wrap=True)
+    table.add_column("品牌", no_wrap=True)
+    table.add_column("匹配方式", no_wrap=True)
+    for idx, c in enumerate(candidates[:8], start=1):
+        e = c.entry
+        cname = None
+        for n in [*e.aliases, *e.names]:
+            if any("一" <= ch <= "鿿" for ch in n) and len(n.strip()) <= 28 and "版" not in n:
+                cname = n.strip()
+                break
+        label = f"{e.primary_name}（{cname}）" if cname and cname.lower() not in e.primary_name.lower() else e.primary_name
+        kind = "精确匹配" if c.exact else ("前缀/相近匹配" if c.tier in (2, 3) else "模糊匹配")
+        table.add_row(str(idx), escape(label), escape(e.codename), escape(e.brand), kind)
+    target.print(table)
+
+
+def _is_interactive_stdin() -> bool:
+    try:
+        return bool(sys.stdin.isatty())
+    except Exception:
+        return False
+
+
+def _select_catalog_device(
+    rt: Runtime,
+    *,
+    device_text: str,
+    brand_filter: Optional[str],
+    region: str,
+    assume_yes: bool,
+    json_output: bool,
+    for_listing: bool = False,
+) -> tuple[str, str, str, str, str, Optional[str]]:
+    """Return ``(brand_label, adapter_id, model_code, region, display_name, chinese_name)``.
+
+    Confirmation contract:
+    - Exact unique match (codename or normalised full name/alias) is accepted
+      directly (prints standard model info). Non-exact fuzzy matches or multiple
+      tied exact matches require confirmation:
+      * interactive TTY: prompt to confirm `[Y/n]` or pick an index from the list;
+      * non-interactive (scripts / CI / piped stdin): raise exit-code-1 error
+        listing standard candidates, asking for exact name or ``--yes``.
+    - ``--yes`` confirms the top candidate without prompting.
+    - ``--list-versions`` (read-only) never blocks on prompts; uses top match and notes alternatives.
+    """
+    candidates = rt.catalog.find_candidates(device_text, brand=brand_filter, region=region, limit=10)
+
+    def _pack(entry: Any) -> tuple[str, str, str, str, str, Optional[str]]:
+        b_label, adapter = _model_brand_defaults(entry.brand)
+        zh = rt.catalog.chinese_name_for(entry) if hasattr(rt.catalog, "chinese_name_for") else None
+        return b_label, adapter, entry.codename, (entry.regions[0] if entry.regions else region), entry.primary_name, zh
+
+    if not candidates:
+        cleaned = device_text.strip()
+        import re as _re
+
+        # Direct model code (e.g. CPH2745, RMX9999, PMS110) or pure codename fallback.
+        looks_model_code = bool(_re.match(r"^[A-Za-z]{2,5}[0-9]{3,}[A-Za-z0-9]{0,3}$", cleaned))
+        looks_codename = bool(_re.match(r"^[a-zA-Z][a-zA-Z0-9_]{2,24}$", cleaned)) and not any(
+            "\u4e00" <= ch <= "\u9fff" for ch in cleaned
+        )
+        if looks_model_code or looks_codename:
+            bf = (brand_filter or "").strip().lower()
+            if bf in ("oppo", "oneplus", "realme", "xiaomi", "redmi"):
+                b_label, adapter = _model_brand_defaults(bf)
+            elif cleaned.upper().startswith("RMX"):
+                b_label, adapter = "realme", "realme"
+            elif looks_model_code and cleaned.upper().startswith("P") and len(cleaned) == 6:
+                b_label, adapter = "oneplus", "oneplus"
+            elif looks_model_code:
+                b_label, adapter = "oneplus", "oneplus"
+            else:
+                b_label, adapter = "xiaomi", "xiaomi"
+            if not json_output:
+                console.print(
+                    f"[yellow]机型目录未收录该名称，按型号/代号直接尝试定位：{escape(cleaned)}（品牌 {escape(b_label)}）[/yellow]"
+                )
+            return b_label, adapter, cleaned, region, cleaned, None
+        raise InvalidQueryError(
+            f"机型目录中未找到与 {device_text!r} 匹配的机型",
+            hint="可先运行 ota devices <关键词> 搜索标准机型名称；若知道精确型号代码（如 PJX110）可直接输入型号代码。",
+        )
+
+    top = candidates[0]
+    tied_exact = [c for c in candidates if c.exact and c.score == top.score] if top.exact else []
+    is_unique_exact = top.exact and len(tied_exact) == 1
+    is_interactive = _is_interactive_stdin() and not json_output
+
+    chosen = top
+    needs_confirm = (not is_unique_exact) and (not for_listing)
+
+    if needs_confirm and not assume_yes:
+        if is_interactive:
+            _print_device_candidates_hint(candidates, out=console)
+            if is_unique_exact:
+                e = top.entry
+                prompt = f"确认为 [{e.primary_name} / {e.codename}] 吗？[Y/n]"
+                raw_ans = typer.prompt(prompt, default="Y", show_default=False)
+                if raw_ans.strip().lower() in ("n", "no", "否"):
+                    console.print("[yellow]已取消操作，未执行下载或提取。[/yellow]")
+                    raise typer.Exit(code=1)
+            else:
+                raw_ans = typer.prompt(
+                    "请输入序号选择机型（默认 1，输入 q 取消）",
+                    default="1",
+                    show_default=False,
+                )
+                ans = raw_ans.strip().lower()
+                if ans in ("q", "quit", "n", "no", "取消"):
+                    console.print("[yellow]已取消操作，未执行下载或提取。[/yellow]")
+                    raise typer.Exit(code=1)
+                if ans.isdigit() and 1 <= int(ans) <= min(len(candidates), 8):
+                    chosen = candidates[int(ans) - 1]
+                else:
+                    raise InvalidQueryError(f"无效的选择序号：{raw_ans!r}", hint="请输入候选列表中的序号（如 1）或加 --yes 选择首选。")
+        else:
+            brief = "；".join(
+                f"{i}. {c.entry.primary_name} ({c.entry.codename}, {c.entry.brand})"
+                for i, c in enumerate(candidates[:5], start=1)
+            )
+            raise InvalidQueryError(
+                f"机型输入 {device_text!r} 为非唯一精确匹配或模糊匹配，需要二次确认",
+                hint=f"候选标准机型：{brief}。请确认后输入精确机型名称/型号代码，或在脚本中显式加 --yes 自动确认首选。",
+                details={
+                    "candidates": [
+                        {
+                            "primary_name": c.entry.primary_name,
+                            "codename": c.entry.codename,
+                            "brand": c.entry.brand,
+                            "exact": c.exact,
+                        }
+                        for c in candidates[:8]
+                    ]
+                },
+            )
+
+    b_label, adapter, mcode, eff_region, disp_name, zh = _pack(chosen.entry)
+    # Use user's requested region for OTA lookup unless user left default and entry has explicit region.
+    eff_region = region or eff_region or "cn"
+
+    if for_listing and not json_output:
+        if not is_unique_exact:
+            alt = "、".join(f"{c.entry.primary_name}({c.entry.codename})" for c in candidates[1:4])
+            console.print(
+                f"[dim]机型匹配提示：已按首选匹配机型 {escape(disp_name)}（{escape(mcode)}）列出；"
+                f"{('其它相近候选：' + escape(alt)) if alt else ''}[/dim]"
+            )
+    return b_label, adapter, mcode, eff_region, disp_name, zh
+
+
+def _make_latest_resolver(rt: Runtime) -> LatestPackageResolver:
+    return LatestPackageResolver(rt)
+
+
+def _print_located_summary(
+    loc: LocatedPackage,
+    action_text: str,
+    *,
+    json_output: bool,
+    extra_hint: str | None = None,
+) -> None:
+    if json_output:
+        return
+    from rich.panel import Panel
+
+    lines: list[str] = []
+    title = loc.headline_name()
+    lines.append(f"[bold]标准机型[/bold]：{escape(title)}  [dim](型号代码 {escape(loc.model_code)} · 品牌 {escape(loc.brand)} · 地区 {escape(loc.region.upper())})[/dim]")
+    lines.append(f"[bold]定位版本[/bold]：[bold cyan]{escape(loc.version_label)}[/bold cyan]（大小 {_fmt_size(loc.size_bytes)}）")
+    lines.append(f"[bold]版本来源[/bold]：{escape(loc.origin_type)} — {escape(loc.origin_detail)}")
+    if loc.index_attempted and loc.origin_type != "社区实时索引":
+        lines.append(f"[yellow]索引回退说明[/yellow]：{escape(loc.index_status or '实时社区索引未返回可用结果')}")
+    if loc.official_refresh_attempted and loc.official_refresh_status:
+        lines.append(f"[green]官方接口补查[/green]：{escape(loc.official_refresh_status)}")
+    for note in loc.notes:
+        if note and not (loc.index_status and loc.index_status in note):
+            lines.append(f"[dim]备注：{escape(note)}[/dim]")
+    lines.append(f"[bold green]即将{action_text}的版本：{escape(loc.version_label)}[/bold green]")
+    if extra_hint:
+        lines.append(f"[dim]{escape(extra_hint)}[/dim]")
+    console.print(Panel("\n".join(lines), title="OtaAtlas 最新全量包定位结果", border_style="cyan"))
+
+
 # ----------------------------------------------------------------------- parts
 @app.command("parts")
 def parts_cmd(
     source: Optional[str] = typer.Argument(None, help="本地 zip 或官方链接（downloadCheck / 直链）"),
     package_id: Optional[str] = typer.Option(None, "--package-id", help="使用最近一次 query 结果中的 package id"),
+    device: Optional[str] = typer.Option(None, "--device", "-d", help="按机型名称自动定位最新全量包（与 SOURCE、--package-id 三选一）"),
+    device_brand: Optional[str] = typer.Option(None, "--brand", "-b", help="可选品牌过滤：oppo / oneplus / realme / xiaomi / redmi"),
+    region: str = typer.Option("cn", "--region", help="地区（默认 cn）"),
+    assume_yes: bool = typer.Option(False, "--yes", "-y", help="自动确认模糊匹配的首选机型，不进行交互询问"),
+    no_index: bool = typer.Option(False, "--no-index", help="跳过实时社区索引，直接使用快照与官方接口补查"),
     json_output: bool = typer.Option(False, "--json", help="以 JSON 输出"),
 ) -> None:
     """列出全量包 payload 中的分区（大小、操作类型、SHA256、是否可抽取）。"""
     with _guard(json_output):
-        if bool(source) == bool(package_id):
+        if not device and bool(source) == bool(package_id):
             raise typer.BadParameter("请提供本地 zip/官方链接，或使用 --package-id（二选一）")
+        if device and (source or package_id):
+            raise typer.BadParameter("--device 与位置参数链接、--package-id 互斥，请只提供一种来源")
         rt = _runtime()
         opened: OpenedPayload | None = None
+        located: LocatedPackage | None = None
+        latest_resolver: LatestPackageResolver | None = None
         try:
+            if device:
+                b_label, adapter, mcode, eff_region, disp_name, zh = _select_catalog_device(
+                    rt,
+                    device_text=device,
+                    brand_filter=device_brand,
+                    region=region,
+                    assume_yes=assume_yes,
+                    json_output=json_output,
+                )
+                latest_resolver = _make_latest_resolver(rt)
+                located = latest_resolver.resolve_latest(
+                    brand=b_label,
+                    adapter_id=adapter,
+                    model_code=mcode,
+                    display_name=disp_name,
+                    chinese_name=zh,
+                    region=eff_region,
+                    allow_index=not no_index,
+                )
+                source = located.source_url
+                _print_located_summary(
+                    located,
+                    "列出分区",
+                    json_output=json_output,
+                    extra_hint="远程按需读取，无需下载整包",
+                )
             opened, label = _open_payload(rt, source, package_id)
             infos = opened.extractor.partitions()
             manifest = opened.extractor.manifest
             if json_output:
-                _print_json(
-                    {
-                        "source": label,
-                        "source_mode": opened.source_mode,
-                        "meta": opened.meta,
-                        "block_size": manifest.block_size,
-                        "manifest_size": manifest.manifest_size,
-                        "partition_count": len(infos),
-                        "partitions": [info.model_dump(mode="json") for info in infos],
-                    }
-                )
+                payload_out: dict[str, Any] = {
+                    "source": label,
+                    "source_mode": opened.source_mode,
+                    "meta": opened.meta,
+                    "block_size": manifest.block_size,
+                    "manifest_size": manifest.manifest_size,
+                    "partition_count": len(infos),
+                    "partitions": [info.model_dump(mode="json") for info in infos],
+                }
+                if located is not None:
+                    payload_out["located"] = located.model_dump(mode="json")
+                _print_json(payload_out)
                 return
             console.print(
                 f"[bold]来源[/bold] {escape(label)} · {opened.source_mode} · payload {_fmt_size(opened.meta.get('payload_size'))} · "
@@ -502,6 +736,8 @@ def parts_cmd(
         finally:
             if opened is not None:
                 opened.close()
+            if latest_resolver is not None:
+                latest_resolver.close()
             rt.close()
 
 
@@ -510,6 +746,12 @@ def parts_cmd(
 def extract_cmd(
     source: Optional[str] = typer.Argument(None, help="本地 zip 或官方链接（downloadCheck / 直链）"),
     package_id: Optional[str] = typer.Option(None, "--package-id", help="使用最近一次 query 结果中的 package id"),
+    device: Optional[str] = typer.Option(None, "--device", "-d", help="按机型名称自动定位最新全量包（远程只拉取所需 img 数据块，与 SOURCE、--package-id 三选一）"),
+    device_brand: Optional[str] = typer.Option(None, "--brand", "-b", help="可选品牌过滤：oppo / oneplus / realme / xiaomi / redmi"),
+    region: str = typer.Option("cn", "--region", help="地区（默认 cn）"),
+    assume_yes: bool = typer.Option(False, "--yes", "-y", help="自动确认模糊匹配的首选机型，不进行交互询问"),
+    no_index: bool = typer.Option(False, "--no-index", help="跳过实时社区索引，直接使用快照与官方接口补查"),
+    no_official_refresh: bool = typer.Option(False, "--no-official-refresh", help="快照兜底时不向官方 OTA 接口自动补查更新版"),
     partitions: Optional[str] = typer.Option(None, "-p", "--partitions", help="逗号分隔的分区名，例如 boot,init_boot"),
     all_parts: bool = typer.Option(False, "--all", help="抽取全部分区（跳过含增量操作的分区）"),
     output_dir: Optional[Path] = typer.Option(None, "-o", "--output-dir", help="输出目录（默认 config 中的 extracted）"),
@@ -518,14 +760,45 @@ def extract_cmd(
 ) -> None:
     """从全量包 payload 中按需抽取指定分区镜像（远程只拉取所需数据块）。"""
     with _guard(json_output):
-        if bool(source) == bool(package_id):
+        if not device and bool(source) == bool(package_id):
             raise typer.BadParameter("请提供本地 zip/官方链接，或使用 --package-id（二选一）")
+        if device and (source or package_id):
+            raise typer.BadParameter("--device 与位置参数链接、--package-id 互斥，请只提供一种来源")
         if not partitions and not all_parts:
             raise typer.BadParameter("请使用 -p/--partitions 指定分区，或使用 --all")
         rt = _runtime()
         opened: OpenedPayload | None = None
         progress: Progress | None = None
+        located: LocatedPackage | None = None
+        latest_resolver: LatestPackageResolver | None = None
         try:
+            if device:
+                b_label, adapter, mcode, eff_region, disp_name, zh = _select_catalog_device(
+                    rt,
+                    device_text=device,
+                    brand_filter=device_brand,
+                    region=region,
+                    assume_yes=assume_yes,
+                    json_output=json_output,
+                )
+                latest_resolver = _make_latest_resolver(rt)
+                located = latest_resolver.resolve_latest(
+                    brand=b_label,
+                    adapter_id=adapter,
+                    model_code=mcode,
+                    display_name=disp_name,
+                    chinese_name=zh,
+                    region=eff_region,
+                    allow_index=not no_index,
+                    allow_official_refresh=not no_official_refresh,
+                )
+                source = located.source_url
+                _print_located_summary(
+                    located,
+                    "提取指定分区",
+                    json_output=json_output,
+                    extra_hint="远程按需只拉取分区数据块，无需下载整包",
+                )
             opened, label = _open_payload(rt, source, package_id)
             infos = opened.extractor.partitions()
             by_name = {info.name.lower(): info for info in infos}
@@ -619,15 +892,16 @@ def extract_cmd(
             )
 
             if json_output:
-                _print_json(
-                    {
-                        "source": label,
-                        "source_mode": opened.source_mode,
-                        "output_dir": str(dest_dir),
-                        "results": [r.model_dump(mode="json") for r in results],
-                        "skipped_unsupported": skipped_unsupported,
-                    }
-                )
+                payload_out: dict[str, Any] = {
+                    "source": label,
+                    "source_mode": opened.source_mode,
+                    "output_dir": str(dest_dir),
+                    "results": [r.model_dump(mode="json") for r in results],
+                    "skipped_unsupported": skipped_unsupported,
+                }
+                if located is not None:
+                    payload_out["located"] = located.model_dump(mode="json")
+                _print_json(payload_out)
                 return
 
             table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan")
@@ -655,14 +929,56 @@ def extract_cmd(
         finally:
             if opened is not None:
                 opened.close()
+            if latest_resolver is not None:
+                latest_resolver.close()
             rt.close()
 
 
 # -------------------------------------------------------------------- download
+def _extract_local_partitions(
+    rt: Runtime,
+    zip_path: Path,
+    parts_spec: str,
+    *,
+    dest_dir: Optional[Path] = None,
+    force: bool = False,
+) -> list[dict[str, Any]]:
+    """Extract named partitions from an already-downloaded local zip (zero extra network)."""
+    target_dir = dest_dir or rt.settings.extracted_path
+    target_dir.mkdir(parents=True, exist_ok=True)
+    opened = open_payload_from_local(zip_path)
+    try:
+        infos = opened.extractor.partitions()
+        by_name = {info.name.lower(): info for info in infos}
+        out: list[dict[str, Any]] = []
+        for raw in parts_spec.split(","):
+            name = raw.strip()
+            if not name:
+                continue
+            info = by_name.get(name.lower())
+            if info is None:
+                raise InvalidQueryError(f"本地包 payload 中不存在分区 {name!r}", hint="使用 ota parts 查看分区名。")
+            if not info.extractable:
+                raise UnsupportedCapabilityError(f"分区 {info.name} 非全量可抽取：{info.reason}")
+            r = opened.extractor.extract(info.name, target_dir, force=force)
+            out.append(r.model_dump(mode="json"))
+        return out
+    finally:
+        opened.close()
+
+
 @app.command("download")
 def download_cmd(
     target: Optional[str] = typer.Argument(None, help="官方 OTA 动态链接或直链"),
     package_id: Optional[str] = typer.Option(None, "--package-id", help="使用最近一次 query 结果中的 package id"),
+    device: Optional[str] = typer.Option(None, "--device", "-d", help="按机型名称模糊匹配并自动定位最新全量包下载（与 TARGET、--package-id 三选一）"),
+    device_brand: Optional[str] = typer.Option(None, "--brand", "-b", help="可选品牌过滤：oppo / oneplus / realme / xiaomi / redmi"),
+    region: str = typer.Option("cn", "--region", help="地区（默认 cn）"),
+    assume_yes: bool = typer.Option(False, "--yes", "-y", help="自动确认模糊匹配的首选机型，不进行交互询问"),
+    no_index: bool = typer.Option(False, "--no-index", help="跳过实时社区索引，直接使用快照与官方接口补查"),
+    no_official_refresh: bool = typer.Option(False, "--no-official-refresh", help="快照兜底时不向官方 OTA 接口自动补查更新版"),
+    list_versions: bool = typer.Option(False, "--list-versions", help="只读列出该机型收录的版本与官方链接后退出（不下载）"),
+    extract_after: Optional[str] = typer.Option(None, "--extract", help="整包下载完成后顺便从本地 zip 提取指定分区（逗号分隔，如 boot,init_boot；不额外消耗网络流量）"),
     output_dir: Optional[Path] = typer.Option(None, "--output-dir", "-o", help="下载目录（默认 config 中的 downloads）"),
     md5: Optional[str] = typer.Option(None, "--md5", help="期望的整包 MD5（可选）"),
     sha256: Optional[str] = typer.Option(None, "--sha256", help="期望的整包 SHA256（可选）"),
@@ -672,13 +988,109 @@ def download_cmd(
     mirror: Optional[list[str]] = typer.Option(None, "--mirror", help="备用镜像 URL（可多次指定；主链接失败时自动切换）"),
     json_output: bool = typer.Option(False, "--json", help="以 JSON 输出"),
 ) -> None:
-    """解析（如需要）并下载全量包，支持断点续传与整包哈希校验。"""
+    """解析（如需要）并下载全量包，支持断点续传与整包哈希校验，以及 --device 机型名直达最新版。"""
     with _guard(json_output):
-        if bool(target) == bool(package_id):
+        if list_versions:
+            if not device:
+                raise typer.BadParameter("--list-versions 需要与 --device 一起使用")
+            if target or package_id:
+                raise typer.BadParameter("--list-versions 为只读查询，请只传 --device，不要传链接或 --package-id")
+        if not device and bool(target) == bool(package_id):
             raise typer.BadParameter("请提供 TARGET 链接，或使用 --package-id（二选一）")
+        if device and (target or package_id):
+            raise typer.BadParameter("--device 与位置参数链接、--package-id 互斥，请只提供一种来源")
+
         rt = _runtime()
         downloader: Downloader | None = None
+        located: LocatedPackage | None = None
+        latest_resolver: LatestPackageResolver | None = None
         try:
+            if device:
+                b_label, adapter, mcode, eff_region, disp_name, zh = _select_catalog_device(
+                    rt,
+                    device_text=device,
+                    brand_filter=device_brand,
+                    region=region,
+                    assume_yes=assume_yes,
+                    json_output=json_output,
+                    for_listing=list_versions,
+                )
+                latest_resolver = _make_latest_resolver(rt)
+                if list_versions:
+                    items, notes = latest_resolver.list_versions(
+                        adapter_id=adapter,
+                        model_code=mcode,
+                        region=eff_region,
+                        allow_index=not no_index,
+                        limit=15,
+                    )
+                    rec_version = next((it.version_label for it in items if it.recommended), items[0].version_label if items else None)
+                    if json_output:
+                        _print_json(
+                            {
+                                "ok": True,
+                                "device": {
+                                    "brand": b_label,
+                                    "model_code": mcode,
+                                    "display_name": disp_name,
+                                    "chinese_name": zh,
+                                    "region": eff_region,
+                                },
+                                "recommended_version": rec_version,
+                                "count": len(items),
+                                "versions": [it.model_dump(mode="json") for it in items],
+                                "notes": notes,
+                            }
+                        )
+                        return
+                    console.print(
+                        f"[bold]机型[/bold]：{escape(disp_name)}"
+                        + (f"（{escape(zh)}）" if zh and zh.lower() not in disp_name.lower() else "")
+                        + f" · 型号代码 {escape(mcode)} · 品牌 {escape(b_label)}"
+                    )
+                    for n in notes:
+                        console.print(f"[dim]{escape(n)}[/dim]")
+                    if not items:
+                        console.print("[yellow]未在实时索引或内置快照中找到该机型收录的版本记录。[/yellow]")
+                        return
+                    table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan")
+                    table.add_column("序号", no_wrap=True)
+                    table.add_column("版本号", no_wrap=True)
+                    table.add_column("大小", no_wrap=True, justify="right")
+                    table.add_column("地区", no_wrap=True)
+                    table.add_column("来源", overflow="ellipsis", max_width=22)
+                    table.add_column("推荐", no_wrap=True)
+                    for idx, it in enumerate(items, start=1):
+                        src_short = it.source.replace("实时社区索引 (", "").replace(")", "").replace("内置官方快照", "内置快照")
+                        table.add_row(
+                            str(idx),
+                            escape(it.version_label),
+                            _fmt_size(it.size_bytes),
+                            escape(it.region.upper()),
+                            escape(src_short),
+                            "[green]★ 推荐[/green]" if it.recommended else "",
+                        )
+                    console.print(table)
+                    console.print("[dim]官方链接（可直接复制给 ota download <链接> 或 ota extract <链接>；仅展示前 5 条，完整列表可加 --json）：[/dim]")
+                    for idx, it in enumerate(items[:5], start=1):
+                        console.print(f"  {idx}. {escape(it.version_label)}")
+                        console.print(f"     {it.url}")
+                    console.print("[dim]下载历史版本请复制上方对应官方链接传给 ota download <链接>；本工具不提供按历史版本名自动搜索下载。[/dim]")
+                    return
+
+                located = latest_resolver.resolve_latest(
+                    brand=b_label,
+                    adapter_id=adapter,
+                    model_code=mcode,
+                    display_name=disp_name,
+                    chinese_name=zh,
+                    region=eff_region,
+                    allow_index=not no_index,
+                    allow_official_refresh=not no_official_refresh,
+                )
+                target = located.source_url
+                _print_located_summary(located, "下载到本地", json_output=json_output)
+
             package: OtaPackage | None = None
             if package_id:
                 package = rt.query.last_package(package_id)
@@ -811,8 +1223,25 @@ def download_cmd(
                     "downloaded_from_host": result.downloaded_from_host,
                 },
             )
-            if json_output:
+            if json_output and located is None and not extract_after:
                 _print_json(result)
+                return
+            extract_rows: list[dict[str, Any]] = []
+            if extract_after:
+                extract_rows = _extract_local_partitions(
+                    rt,
+                    Path(result.path),
+                    extract_after,
+                    dest_dir=None,
+                    force=False,
+                )
+            if json_output:
+                out_dict = result.model_dump(mode="json")
+                if located is not None:
+                    out_dict["located"] = located.model_dump(mode="json")
+                if extract_after:
+                    out_dict["extract_results"] = extract_rows
+                _print_json(out_dict)
                 return
             table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan", show_header=False)
             table.add_column("字段", style="bold", no_wrap=True)
@@ -844,9 +1273,21 @@ def download_cmd(
             table.add_row("续传", "是" if result.resumed else "否")
             table.add_row("耗时", f"{result.elapsed_seconds:.1f} 秒")
             console.print(table)
+            if extract_rows:
+                etable = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan")
+                etable.add_column("分区", no_wrap=True)
+                etable.add_column("提取文件", overflow="fold")
+                etable.add_column("大小", no_wrap=True, justify="right")
+                etable.add_column("SHA256（前 16 位）", no_wrap=True)
+                for r in extract_rows:
+                    etable.add_row(str(r["partition"]), escape(str(r["path"])), _fmt_size(r.get("size_bytes")), _short_hash(r.get("sha256")))
+                console.print(f"[bold]已从本地整包提取指定分区[/bold]（输出目录：{escape(str(rt.settings.extracted_path))}）")
+                console.print(etable)
         finally:
             if downloader is not None:
                 downloader.close()
+            if latest_resolver is not None:
+                latest_resolver.close()
             rt.close()
 
 
