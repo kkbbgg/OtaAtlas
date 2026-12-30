@@ -53,6 +53,33 @@ _CACHE_OPLUS_TREE_HOT = "index:oplus:tree:v1"
 _CACHE_TTL_SECONDS = 1800  # 30 minutes hot cache for parsed index payloads
 
 _DOWNLOADCHECK_RE = re.compile(r"https://[^\s\"'<>\\]+downloadCheck\?[^\s\"'<>\\]+")
+_OPLUS_OFFICIAL_ZIP_RE = re.compile(
+    r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:allawnfs|allawnos|allawnofs)\.com/[^\s\"'<>\\]+?\.zip(?:\?[^\s\"'<>\\]*)?",
+    re.IGNORECASE,
+)
+
+
+def _extract_oplus_links(text: str) -> list[str]:
+    """Extract official OTA links from community txt files.
+
+    Prefers long-lived ``downloadCheck`` entry links. Falls back to official
+    ``*.allawnfs.com`` / ``*.allawnos.com`` / ``*.allawnofs.com`` direct ``.zip`` links
+    that do NOT carry short-TTL signature/expiry parameters (some older community
+    entries only store such direct official URLs).
+    """
+    cleaned = html.unescape(text or "")
+    dc = _DOWNLOADCHECK_RE.findall(cleaned)
+    if dc:
+        return list(dict.fromkeys(dc))
+    out: list[str] = []
+    for m in _OPLUS_OFFICIAL_ZIP_RE.findall(cleaned):
+        u = m.rstrip(").,;，。；")
+        low = u.lower()
+        if "?" in low and ("expires=" in low or "signature=" in low or "sign=" in low):
+            continue
+        if u not in out:
+            out.append(u)
+    return out
 _OPLUS_MODEL_PREFIX_RE = re.compile(r"^([A-Z]{1,5}[0-9A-Z]{3,9})_(.+)$")
 _REGION_TAG_MAP = {"(GLO)": "global", "(IN)": "in", "(EU)": "eu", "(CN)": "cn"}
 _REGION_SUFFIX_MAP = {
@@ -356,7 +383,7 @@ class LatestPackageResolver:
 
     # ----------------------------------------------------------- live queries
     def _live_oplus_candidates(
-        self, model_code: str, region: str, *, max_txt_fetch: int = 3
+        self, model_code: str, region: str, *, max_txt_fetch: int | None = 3
     ) -> tuple[list[PackageCandidate], str, list[dict[str, str]]]:
         """Return (candidates_for_latest, status_note, all_version_entries_for_listing)."""
         paths, from_cache = self._oplus_index_paths()
@@ -395,12 +422,13 @@ class LatestPackageResolver:
 
         candidates: list[PackageCandidate] = []
         errors: list[str] = []
-        for item in listing[:max_txt_fetch]:
+        to_fetch = listing if (max_txt_fetch is None or max_txt_fetch <= 0) else listing[:max_txt_fetch]
+        for item in to_fetch:
             try:
                 text, transport = self._fetch_github_file_text(
                     self.oplus_index_repo, self.oplus_index_branch, item["meta_path"]
                 )
-                found = _DOWNLOADCHECK_RE.findall(html.unescape(text))
+                found = _extract_oplus_links(text)
                 if found:
                     item["url"] = found[0]
                     candidates.append(
@@ -1086,7 +1114,12 @@ class LatestPackageResolver:
         allow_index: bool = True,
         limit: int = 20,
     ) -> tuple[list[VersionListItem], list[str]]:
-        """Read-only listing of known versions + official links (never downloads ROM)."""
+        """Read-only listing of known versions + official links (never downloads ROM).
+
+        ``limit <= 0`` lists every known version without truncation.
+        """
+        unlimited = limit <= 0
+        max_fetch = None if unlimited else limit
         is_oplus = adapter_id in ("oneplus", "oppo", "realme")
         items: list[VersionListItem] = []
         notes: list[str] = []
@@ -1094,13 +1127,13 @@ class LatestPackageResolver:
         if allow_index:
             try:
                 if is_oplus:
-                    cands, status, listing = self._live_oplus_candidates(model_code, region, max_txt_fetch=limit)
+                    cands, status, listing = self._live_oplus_candidates(model_code, region, max_txt_fetch=max_fetch)
                     url_by_path = {c.meta_path: c for c in cands}
                     notes.append(status)
-                    # For listing beyond already-fetched txt files, fetch URLs lazily up to limit.
+                    # Fetch links lazily up to limit (or all when unlimited).
                     fetched = 0
                     for row in listing:
-                        if fetched >= limit:
+                        if not unlimited and fetched >= limit:
                             break
                         ver = row["version_label"]
                         reg = row.get("region") or region
@@ -1111,7 +1144,7 @@ class LatestPackageResolver:
                                 text, _ = self._fetch_github_file_text(
                                     self.oplus_index_repo, self.oplus_index_branch, row["meta_path"]
                                 )
-                                found = _DOWNLOADCHECK_RE.findall(html.unescape(text))
+                                found = _extract_oplus_links(text)
                                 if found:
                                     url = found[0]
                             except Exception:
@@ -1133,9 +1166,10 @@ class LatestPackageResolver:
                 else:
                     _cands, status, listing = self._live_xiaomi_candidates(model_code, region)
                     notes.append(status)
+                    notes.append("说明：小米实时社区索引 latest.yml 仅收录各区域当前最新版本，历史旧版本不会出现在该索引中")
                     seen_ver: set[str] = set()
                     for row in listing:
-                        if len(items) >= limit:
+                        if not unlimited and len(items) >= limit:
                             break
                         ver = row["version_label"]
                         if ver in seen_ver:
@@ -1186,7 +1220,8 @@ class LatestPackageResolver:
 
         # Sort all listed versions newest-first by numeric version tuple before recommending.
         items.sort(key=lambda x: version_sort_key(x.version_label), reverse=True)
-        items = items[: max(limit, 1)]
+        if not unlimited:
+            items = items[:limit]
 
         # Mark highest numeric version as recommended (prefer real-time entry on ties).
         best_idx = -1

@@ -686,3 +686,65 @@ def test_official_chain_refresh_does_not_stop_early_below_snapshot(tmp_path: Pat
         index_client.close()
         cdn_client.close()
 
+
+
+# ------------------------------------------------ list-versions link & limit fixes
+def test_extract_oplus_links_supports_direct_official_zip_and_filters_signed() -> None:
+    from ota_atlas.core.latest import _extract_oplus_links
+
+    direct = "https://gauss-componentotacostmanual-cn.allawnfs.com/remove-abc/component-ota/24/10/24/xyz.zip"
+    # 1) downloadCheck preferred when both exist
+    dc = "https://component-ota-cn.allawntech.com/downloadCheck?c=abc123&p=def456"
+    assert _extract_oplus_links(f"{direct}\n{dc}") == [dc]
+    # 2) direct official zip without Expires is extracted
+    assert _extract_oplus_links(direct + "\n") == [direct]
+    # 3) signed / Expires short-TTL links are rejected
+    assert _extract_oplus_links(direct + "?Expires=1720000000&Signature=abcdef") == []
+    # 4) non-official hosts are rejected
+    assert _extract_oplus_links("https://evil-mirror.example.com/fake.zip") == []
+
+
+def test_list_versions_returns_all_11_mixed_links_and_honors_limit_zero(tmp_path: Path) -> None:
+    versions = [
+        "17.0.1.200(CN01)", "16.0.5.1301(CN01)", "16.0.5.1001(CN01)", "16.0.5.701(CN01)",
+        "16.0.3.501(CN01)", "16.0.3.500(CN01)", "16.0.2.400(CN01)", "16.0.1.301(CN01)",
+        "15.0.0.861(CN01)", "15.0.0.500(CN01)", "14.1.0.510(CN01)",
+    ]
+    paths = [f"links/一加ACE3PRO/PJX110_{v}.txt" for v in versions]
+    direct_older = {
+        "15.0.0.861(CN01)": "https://gauss-componentotacostmanual-cn.allawnfs.com/remove-a/component-ota/25/10/13/a.zip",
+        "15.0.0.500(CN01)": "https://gauss-componentotacostmanual-cn.allawnfs.com/remove-b/component-ota/25/01/15/b.zip",
+        "14.1.0.510(CN01)": "https://gauss-componentotacostmanual-cn.allawnfs.com/remove-c/component-ota/24/10/24/c.zip",
+    }
+
+    def fake_fetch(repo: str, branch: str, path: str, **kw: Any) -> tuple[str, str]:
+        ver = path.split("/")[-1][len("PJX110_"):-4]
+        if ver in direct_older:
+            return direct_older[ver], "mock"
+        return f"https://component-ota-cn.allawntech.com/downloadCheck?c={len(ver)}ab&p={ver[:2]}cd", "mock"
+
+    snap_file = tmp_path / "empty_snap.json"
+    snap_file.write_text('{"oplus": {}, "xiaomi": {}}', encoding="utf-8")
+    rt, cdn_client = _make_runtime({})
+    index_client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, text="")))
+    resolver = LatestPackageResolver(rt, snapshot_path=snap_file, client=index_client, sleep_fn=lambda _: None)
+    resolver._oplus_index_paths = lambda: (list(paths), False)  # type: ignore[method-assign]
+    resolver._fetch_github_file_text = fake_fetch  # type: ignore[method-assign]
+    try:
+        items, notes = resolver.list_versions(adapter_id="oneplus", model_code="PJX110", region="cn", limit=20)
+        assert len(items) == 11
+        labels = [it.version_label for it in items]
+        assert "PJX110_14.1.0.510(CN01)" in labels and "PJX110_15.0.0.500(CN01)" in labels
+        assert items[0].version_label == "PJX110_17.0.1.200(CN01)" and items[0].recommended is True
+        old_item = next(it for it in items if it.version_label == "PJX110_14.1.0.510(CN01)")
+        assert old_item.url == direct_older["14.1.0.510(CN01)"]
+
+        items_zero, _ = resolver.list_versions(adapter_id="oneplus", model_code="PJX110", region="cn", limit=0)
+        assert len(items_zero) == 11
+
+        items_five, _ = resolver.list_versions(adapter_id="oneplus", model_code="PJX110", region="cn", limit=5)
+        assert len(items_five) == 5
+    finally:
+        resolver.close()
+        index_client.close()
+        cdn_client.close()

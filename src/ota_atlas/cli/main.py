@@ -614,6 +614,35 @@ def _make_latest_resolver(rt: Runtime) -> LatestPackageResolver:
     return LatestPackageResolver(rt)
 
 
+def _write_versions_links_file(
+    path: Path,
+    items: list[VersionListItem],
+    *,
+    display_name: str,
+    chinese_name: str | None,
+    model_code: str,
+    region: str,
+) -> Path:
+    """Write listed version labels and full single-line URLs to a UTF-8 text file."""
+    header_lines = [
+        "# OtaAtlas 收录版本官方链接清单",
+        f"# 机型：{display_name}" + (f"（{chinese_name}）" if chinese_name else "") + f" | 型号代码：{model_code} | 地区：{region.upper()}",
+        f"# 共 {len(items)} 个版本（★ 为推荐最高版本；链接独占一行，可直接复制给 ota download / ota extract）",
+        "",
+    ]
+    blocks: list[str] = []
+    for idx, it in enumerate(items, start=1):
+        rec = "  ★ 推荐" if it.recommended else ""
+        blocks.append(f"{idx}. {it.version_label}{rec}\n{it.url}")
+    content = "\n".join(header_lines) + "\n\n".join(blocks) + ("\n" if blocks else "")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    except OSError as exc:
+        raise typer.BadParameter(f"无法写入链接文件 {path}：{exc}") from exc
+    return path.resolve()
+
+
 def _print_located_summary(
     loc: LocatedPackage,
     action_text: str,
@@ -978,6 +1007,8 @@ def download_cmd(
     no_index: bool = typer.Option(False, "--no-index", help="跳过实时社区索引，直接使用快照与官方接口补查"),
     no_official_refresh: bool = typer.Option(False, "--no-official-refresh", help="快照兜底时不向官方 OTA 接口自动补查更新版"),
     list_versions: bool = typer.Option(False, "--list-versions", help="只读列出该机型收录的版本与官方链接后退出（不下载）"),
+    version_limit: Optional[int] = typer.Option(None, "--limit", "-n", help="配合 --list-versions：最多列出多少个版本（默认 20；传 0 表示全部列出）"),
+    save_links: Optional[Path] = typer.Option(None, "--save-links", help="配合 --list-versions：将全部版本号与完整未折行官方链接导出到指定文本文件"),
     extract_after: Optional[str] = typer.Option(None, "--extract", help="整包下载完成后顺便从本地 zip 提取指定分区（逗号分隔，如 boot,init_boot；不额外消耗网络流量）"),
     output_dir: Optional[Path] = typer.Option(None, "--output-dir", "-o", help="下载目录（默认 config 中的 downloads）"),
     md5: Optional[str] = typer.Option(None, "--md5", help="期望的整包 MD5（可选）"),
@@ -990,6 +1021,10 @@ def download_cmd(
 ) -> None:
     """解析（如需要）并下载全量包，支持断点续传与整包哈希校验，以及 --device 机型名直达最新版。"""
     with _guard(json_output):
+        if (version_limit is not None or save_links is not None) and not list_versions:
+            raise typer.BadParameter("--limit 与 --save-links 仅在配合 --list-versions 使用时有效")
+        if version_limit is not None and version_limit < 0:
+            raise typer.BadParameter("--limit 不能为负数（传 0 表示全部列出）")
         if list_versions:
             if not device:
                 raise typer.BadParameter("--list-versions 需要与 --device 一起使用")
@@ -1017,31 +1052,45 @@ def download_cmd(
                 )
                 latest_resolver = _make_latest_resolver(rt)
                 if list_versions:
+                    eff_limit = 20 if version_limit is None else version_limit
                     items, notes = latest_resolver.list_versions(
                         adapter_id=adapter,
                         model_code=mcode,
                         region=eff_region,
                         allow_index=not no_index,
-                        limit=15,
+                        limit=eff_limit,
                     )
+                    if eff_limit > 0:
+                        items = items[:eff_limit]
                     rec_version = next((it.version_label for it in items if it.recommended), items[0].version_label if items else None)
-                    if json_output:
-                        _print_json(
-                            {
-                                "ok": True,
-                                "device": {
-                                    "brand": b_label,
-                                    "model_code": mcode,
-                                    "display_name": disp_name,
-                                    "chinese_name": zh,
-                                    "region": eff_region,
-                                },
-                                "recommended_version": rec_version,
-                                "count": len(items),
-                                "versions": [it.model_dump(mode="json") for it in items],
-                                "notes": notes,
-                            }
+                    saved_links_path: Path | None = None
+                    if save_links is not None:
+                        saved_links_path = _write_versions_links_file(
+                            save_links,
+                            items,
+                            display_name=disp_name,
+                            chinese_name=zh,
+                            model_code=mcode,
+                            region=eff_region,
                         )
+                    if json_output:
+                        payload: dict[str, Any] = {
+                            "ok": True,
+                            "device": {
+                                "brand": b_label,
+                                "model_code": mcode,
+                                "display_name": disp_name,
+                                "chinese_name": zh,
+                                "region": eff_region,
+                            },
+                            "recommended_version": rec_version,
+                            "count": len(items),
+                            "versions": [it.model_dump(mode="json") for it in items],
+                            "notes": notes,
+                        }
+                        if saved_links_path is not None:
+                            payload["saved_links_file"] = str(saved_links_path)
+                        _print_json(payload)
                         return
                     console.print(
                         f"[bold]机型[/bold]：{escape(disp_name)}"
@@ -1053,6 +1102,7 @@ def download_cmd(
                     if not items:
                         console.print("[yellow]未在实时索引或内置快照中找到该机型收录的版本记录。[/yellow]")
                         return
+                    console.print(f"[dim]共列出 {len(items)} 个收录版本" + ("（已按 --limit 0 全部列出）" if version_limit == 0 else "（可用 -n 0 全部列出）") + "[/dim]")
                     table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan")
                     table.add_column("序号", no_wrap=True)
                     table.add_column("版本号", no_wrap=True)
@@ -1071,7 +1121,11 @@ def download_cmd(
                             "[green]★ 推荐[/green]" if it.recommended else "",
                         )
                     console.print(table)
-                    console.print("[dim]官方链接（可直接复制给 ota download <链接> 或 ota extract <链接>；仅展示前 5 条，完整列表可加 --json）：[/dim]")
+                    if saved_links_path is not None:
+                        console.print(
+                            f"[bold green]已导出全部 {len(items)} 个版本的完整链接到文件[/bold green]：{escape(str(saved_links_path))}"
+                        )
+                    console.print("[dim]官方链接（可直接复制给 ota download <链接> 或 ota extract <链接>；终端预览前 5 条，完整未折行清单可用 --save-links <文件> 导出或加 --json 查看）：[/dim]")
                     for idx, it in enumerate(items[:5], start=1):
                         console.print(f"  {idx}. {escape(it.version_label)}")
                         console.print(f"     {it.url}")

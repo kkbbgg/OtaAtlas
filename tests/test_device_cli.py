@@ -445,3 +445,57 @@ def test_brand_filter_and_redmi_mapping(cli_env: dict[str, Any], monkeypatch) ->
     data = json.loads(res.stdout)
     assert data["located"]["model_code"] == "annibale"
     assert fake.resolve_calls[0]["adapter_id"] == "xiaomi"
+
+
+def test_list_versions_limit_and_save_links(cli_env: dict[str, Any], monkeypatch, tmp_path: Path) -> None:
+    fake = _install_loc(cli_env, _loc_for(), monkeypatch)
+    fake.list_items = [
+        VersionListItem(
+            version_label=f"PJX110_16.0.1.{100+i}(CN01)",
+            url=f"https://component-ota-cn.allawntech.com/downloadCheck?c=item{i}&p=abc{i}",
+            size_bytes=9_000_000_000 + i,
+            region="cn",
+            source="实时社区索引 (oplusrom)",
+            recommended=(i == 0),
+        )
+        for i in range(6)
+    ]
+
+    class ForbiddenDownloader:
+        def __init__(self, *_a: Any, **_kw: Any) -> None:
+            raise AssertionError("--list-versions must never instantiate Downloader")
+
+    monkeypatch.setattr(cli_env["cli_mod"], "Downloader", ForbiddenDownloader)
+
+    # 1. Default limit is 20 when not specified; pass -n 2 truncates strictly to 2
+    res = runner.invoke(app, ["download", "--device", "PJX110", "--list-versions", "-n", "2"])
+    assert res.exit_code == 0, res.output
+    assert fake.list_calls[-1]["limit"] == 2
+    out = _strip_ansi(res.output)
+    assert "PJX110_16.0.1.100(CN01)" in out and "PJX110_16.0.1.101(CN01)" in out
+    assert "PJX110_16.0.1.102(CN01)" not in out
+
+    # 2. -n 0 lists all (passes limit=0 to engine and never slices to 0)
+    res_all = runner.invoke(app, ["download", "--device", "PJX110", "--list-versions", "--limit", "0"])
+    assert res_all.exit_code == 0, res_all.output
+    assert fake.list_calls[-1]["limit"] == 0
+    out_all = _strip_ansi(res_all.output)
+    for i in range(6):
+        assert f"PJX110_16.0.1.{100+i}(CN01)" in out_all
+
+    # 3. --save-links exports every single version with full unbroken URL line by line
+    out_file = tmp_path / "sub" / "ace3pro_links.txt"
+    res_save = runner.invoke(app, ["download", "--device", "PJX110", "--list-versions", "-n", "0", "--save-links", str(out_file), "--json"])
+    assert res_save.exit_code == 0, res_save.output
+    data = json.loads(res_save.stdout)
+    assert data["count"] == 6
+    assert data["saved_links_file"] == str(out_file.resolve())
+    text = out_file.read_text(encoding="utf-8")
+    for i in range(6):
+        assert f"{i+1}. PJX110_16.0.1.{100+i}(CN01)" in text
+        assert f"https://component-ota-cn.allawntech.com/downloadCheck?c=item{i}&p=abc{i}\n" in text
+
+    # 4. Negative limit -> exit 2; --limit/--save-links without --list-versions -> exit 2
+    assert runner.invoke(app, ["download", "--device", "PJX110", "--list-versions", "-n", "-1"]).exit_code == 2
+    assert runner.invoke(app, ["download", "--device", "PJX110", "--limit", "5", "--yes"]).exit_code == 2
+    assert runner.invoke(app, ["download", "--device", "PJX110", "--save-links", str(out_file), "--yes"]).exit_code == 2

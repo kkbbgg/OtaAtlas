@@ -43,7 +43,7 @@
 | `verify <file> --json` | `VerifyResult {path, size_bytes, md5, sha256, expected_md5, expected_sha256, ok, mismatches[]}` |
 | `parts ... --json` | `{source, source_mode, meta, block_size, manifest_size, partition_count, partitions: PartitionInfo[]}` |
 | `extract ... --json` | `{source, source_mode, output_dir, results: ExtractResult[], skipped_unsupported[]}` |
-| `download --device X --list-versions [--json]` | `{ok: true, device: {brand, model_code, display_name, chinese_name, region}, recommended_version, count, versions: VersionListItem[], notes[]}`（纯只读，不下载） |
+| `download --device X --list-versions [--limit N] [--save-links FILE] [--json]` | `{ok: true, device: {brand, model_code, display_name, chinese_name, region}, recommended_version, count, versions: VersionListItem[], notes[], saved_links_file?}`（纯只读，不下载；`--limit` 默认 20，`0` 为全部；欧加列表支持 `downloadCheck` 及不带过期签名的官方 `*.allawnfs.com` / `*.allawnos.com` / `*.allawnofs.com` 直链） |
 
 `--device` 模式附加字段（仅传入 `--device` 时出现，原有字段保持不变）：
 - `download` / `parts` / `extract` 的 JSON 结果会额外包含 `"located": LocatedPackage`；`download --device ... --extract p1,p2` 还会包含 `"extract_results": ExtractResult[]`。
@@ -79,7 +79,7 @@
 
 ## 4. `--device` 机型输入与非交互确认契约
 
-- **三选一互斥**：`SOURCE`（位置参数链接）/ `--package-id` / `--device` 必须且只能提供一个，否则退出码 `2`（`BadParameter`）。`--list-versions` 必须与 `--device` 搭配且不能同时传链接或 `--package-id`。
+- **三选一互斥**：`SOURCE`（位置参数链接）/ `--package-id` / `--device` 必须且只能提供一个，否则退出码 `2`（`BadParameter`）。`--list-versions` 必须与 `--device` 搭配且不能同时传链接或 `--package-id`；`--limit`（`0` 表示全部，负数报错）与 `--save-links` 仅在搭配 `--list-versions` 时有效（`-o` 仍保留给 `--output-dir`）。
 - **确认决策**（调用 `CatalogService.find_candidates` 后）：
   1. 唯一精确匹配（`exact=True` 且无并列同分精确候选）：直接采用；
   2. 模糊匹配（`exact=False`）或多候选并列精确匹配：
