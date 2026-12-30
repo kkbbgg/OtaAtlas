@@ -32,6 +32,19 @@ from .registry import AdapterRegistry
 LAST_QUERY_KEY = "last_query"
 
 
+def _query_warnings(packages: list[OtaPackage], query: DeviceQuery) -> list[str]:
+    if (
+        packages
+        and query.current_version
+        and all(pkg.ota_version and pkg.ota_version.strip().upper() == query.current_version.strip().upper() for pkg in packages)
+    ):
+        return [
+            f"官方接口本次返回的版本与输入的当前版本一致（{query.current_version}），"
+            "通常表示当前已处于该分支可推送的最新状态，或官方仅下发同版本完整包（非跨版本升级，可用于本地完整包刷入）。"
+        ]
+    return []
+
+
 class QueryService:
     def __init__(self, registry: AdapterRegistry, store: Store, settings: AppSettings, http: HttpTransport) -> None:
         self.registry = registry
@@ -77,6 +90,7 @@ class QueryService:
                     cached=True,
                     fetched_at=fetched_at,
                     adapter_id=adapter.adapter_id,
+                    warnings=_query_warnings(packages, query),
                 )
 
         ctx = AdapterContext(http=self.http, now=utcnow)
@@ -104,7 +118,13 @@ class QueryService:
             summary=f"{len(packages)} 个全量包",
             payload={"query": query.model_dump(mode="json"), "package_ids": [pkg.id for pkg in packages]},
         )
-        return QueryResult(packages=packages, cached=False, fetched_at=fetched_at, adapter_id=adapter.adapter_id)
+        return QueryResult(
+            packages=packages,
+            cached=False,
+            fetched_at=fetched_at,
+            adapter_id=adapter.adapter_id,
+            warnings=_query_warnings(packages, query),
+        )
 
     # --------------------------------------------------------- last query data
     def last_packages(self) -> list[OtaPackage]:

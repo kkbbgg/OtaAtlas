@@ -13,12 +13,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(autouse=True)
-def _isolate_ambient_ota_atlas_home(monkeypatch: pytest.MonkeyPatch):
+def _isolate_ambient_ota_atlas_home(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     """Isolate tests from any ambient OTA_ATLAS_HOME set in the calling shell.
 
-    Individual tests may still override it explicitly via ``monkeypatch.setenv``.
+    Simply deleting OTA_ATLAS_HOME makes ``default_root()`` fall back to the repository
+    checkout (where pyproject.toml lives), so CLI callbacks (``load_settings`` ->
+    ``setup_logging`` -> ``ensure_dirs``) would write ``var/`` and ``logs/ota.log`` into
+    the repository itself during pytest runs. Point each test at its own ``tmp_path``
+    instead. Individual tests may still override it via ``monkeypatch.setenv``.
     """
-    monkeypatch.delenv("OTA_ATLAS_HOME", raising=False)
+    monkeypatch.setenv("OTA_ATLAS_HOME", str(tmp_path / "ota_atlas_home"))
 
 
 @pytest.fixture(autouse=True)

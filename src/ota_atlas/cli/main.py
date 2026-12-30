@@ -345,6 +345,8 @@ def _run_query(
                     f"[bold cyan]{pkg.id}[/bold cyan]  {escape(pkg.filename or '-')}\n"
                     f"  MD5={pkg.md5 or '未提供'}  大小={_fmt_size(pkg.size_bytes)}  直链={escape(url_for_log(pkg.download_url))}"
                 )
+            for warning in result.warnings:
+                console.print(f"[yellow]提示：{escape(str(warning))}[/yellow]")
             console.print("[dim]下一步：ota download --package-id <package id>  （加 --probe 只探测不下载）[/dim]")
         finally:
             rt.close()
@@ -483,12 +485,22 @@ def _is_interactive_stdin() -> bool:
         return False
 
 
+def _entry_matches_brand_filter(entry_brand: str, brand_filter: str) -> bool:
+    eb = (entry_brand or "").strip().lower()
+    bf = (brand_filter or "").strip().lower()
+    if bf in ("xiaomi", "redmi"):
+        # Xiaomi / Redmi share sub-brand naming in the catalogue; do not treat them
+        # as cross-vendor conflicts.
+        return eb in ("xiaomi", "redmi")
+    return eb == bf
+
+
 def _select_catalog_device(
     rt: Runtime,
     *,
     device_text: str,
     brand_filter: Optional[str],
-    region: str,
+    region: Optional[str],
     assume_yes: bool,
     json_output: bool,
     for_listing: bool = False,
@@ -505,14 +517,48 @@ def _select_catalog_device(
     - ``--yes`` confirms the top candidate without prompting.
     - ``--list-versions`` (read-only) never blocks on prompts; uses top match and notes alternatives.
     """
-    candidates = rt.catalog.find_candidates(device_text, brand=brand_filter, region=region, limit=10)
+    bf = (brand_filter or "").strip().lower() or None
+    supported_brands = {"oppo", "oneplus", "realme", "xiaomi", "redmi"}
+    if bf and bf not in supported_brands:
+        raise InvalidQueryError(
+            f"不支持的品牌参数 --brand {brand_filter!r}",
+            hint="可选品牌：oppo / oneplus / realme / xiaomi / redmi（不区分大小写）。",
+            details={"brand": brand_filter},
+        )
+    user_region = (region or "").strip().lower() or None
+
+    # Region policy: an explicit --region is respected strictly. When omitted, look
+    # up CN entries first (preserving domestic defaults); only if the model has no
+    # CN catalogue listing fall back to other regions so overseas-only models (e.g.
+    # regions=["global"]) are not filtered out and misclassified by guesswork.
+    candidates = rt.catalog.find_candidates(device_text, brand=bf, region=user_region or "cn", limit=10)
+    used_overseas_fallback = False
+    if not candidates and user_region is None:
+        candidates = rt.catalog.find_candidates(device_text, brand=bf, region=None, limit=10)
+        used_overseas_fallback = bool(candidates)
 
     def _pack(entry: Any) -> tuple[str, str, str, str, str, Optional[str]]:
         b_label, adapter = _model_brand_defaults(entry.brand)
         zh = rt.catalog.chinese_name_for(entry) if hasattr(rt.catalog, "chinese_name_for") else None
-        return b_label, adapter, entry.codename, (entry.regions[0] if entry.regions else region), entry.primary_name, zh
+        return b_label, adapter, entry.codename, (entry.regions[0] if entry.regions else (user_region or "cn")), entry.primary_name, zh
 
     if not candidates:
+        # Reject an explicit brand conflict when the exact input is a known model of
+        # another brand (e.g. --device PJX110 --brand redmi), instead of silently
+        # labelling PJX110 as Redmi and querying the wrong index.
+        if bf:
+            unfiltered = rt.catalog.find_candidates(device_text, brand=None, region=None, limit=10)
+            conflict = next(
+                (c.entry for c in unfiltered if c.exact and not _entry_matches_brand_filter(c.entry.brand, bf)),
+                None,
+            )
+            if conflict is not None:
+                raise InvalidQueryError(
+                    f"机型 {conflict.primary_name}（型号 {conflict.codename}）属于品牌 {conflict.brand}，与指定的 --brand {bf} 不一致",
+                    hint="请移除 --brand，或改为与该机一致的品牌后重试。",
+                    details={"model_code": conflict.codename, "model_brand": conflict.brand, "brand": bf},
+                )
+
         cleaned = device_text.strip()
         import re as _re
 
@@ -522,12 +568,14 @@ def _select_catalog_device(
             "\u4e00" <= ch <= "\u9fff" for ch in cleaned
         )
         if looks_model_code or looks_codename:
-            bf = (brand_filter or "").strip().lower()
-            if bf in ("oppo", "oneplus", "realme", "xiaomi", "redmi"):
+            cleaned_upper = cleaned.upper()
+            if bf:
                 b_label, adapter = _model_brand_defaults(bf)
-            elif cleaned.upper().startswith("RMX"):
+            elif cleaned_upper.startswith("RMX"):
                 b_label, adapter = "realme", "realme"
-            elif looks_model_code and cleaned.upper().startswith("P") and len(cleaned) == 6:
+            elif looks_model_code and cleaned_upper.startswith("CPH"):
+                b_label, adapter = "oppo", "oppo"
+            elif looks_model_code and cleaned_upper.startswith("P") and len(cleaned) == 6:
                 b_label, adapter = "oneplus", "oneplus"
             elif looks_model_code:
                 b_label, adapter = "oneplus", "oneplus"
@@ -537,7 +585,7 @@ def _select_catalog_device(
                 console.print(
                     f"[yellow]机型目录未收录该名称，按型号/代号直接尝试定位：{escape(cleaned)}（品牌 {escape(b_label)}）[/yellow]"
                 )
-            return b_label, adapter, cleaned, region, cleaned, None
+            return b_label, adapter, cleaned, (user_region or "cn"), cleaned, None
         raise InvalidQueryError(
             f"机型目录中未找到与 {device_text!r} 匹配的机型",
             hint="可先运行 ota devices <关键词> 搜索标准机型名称；若知道精确型号代码（如 PJX110）可直接输入型号代码。",
@@ -597,8 +645,16 @@ def _select_catalog_device(
             )
 
     b_label, adapter, mcode, eff_region, disp_name, zh = _pack(chosen.entry)
-    # Use user's requested region for OTA lookup unless user left default and entry has explicit region.
-    eff_region = region or eff_region or "cn"
+    if user_region:
+        eff_region = user_region
+    elif used_overseas_fallback and chosen.entry.regions:
+        eff_region = chosen.entry.regions[0]
+        if not json_output:
+            console.print(
+                f"[dim]该机型未匹配到国行目录条目，已自动采用目录标注地区：{escape(eff_region)}（可用 --region 覆盖）[/dim]"
+            )
+    else:
+        eff_region = "cn"
 
     if for_listing and not json_output:
         if not is_unique_exact:
@@ -679,7 +735,7 @@ def parts_cmd(
     package_id: Optional[str] = typer.Option(None, "--package-id", help="使用最近一次 query 结果中的 package id"),
     device: Optional[str] = typer.Option(None, "--device", "-d", help="按机型名称自动定位最新全量包（与 SOURCE、--package-id 三选一）"),
     device_brand: Optional[str] = typer.Option(None, "--brand", "-b", help="可选品牌过滤：oppo / oneplus / realme / xiaomi / redmi"),
-    region: str = typer.Option("cn", "--region", help="地区（默认 cn）"),
+    region: Optional[str] = typer.Option(None, "--region", "-r", help="地区（默认国行优先，海外专属机型自动采用目录地区；可指定 cn/global/in 等）"),
     assume_yes: bool = typer.Option(False, "--yes", "-y", help="自动确认模糊匹配的首选机型，不进行交互询问"),
     no_index: bool = typer.Option(False, "--no-index", help="跳过实时社区索引，直接使用快照与官方接口补查"),
     json_output: bool = typer.Option(False, "--json", help="以 JSON 输出"),
@@ -777,7 +833,7 @@ def extract_cmd(
     package_id: Optional[str] = typer.Option(None, "--package-id", help="使用最近一次 query 结果中的 package id"),
     device: Optional[str] = typer.Option(None, "--device", "-d", help="按机型名称自动定位最新全量包（远程只拉取所需 img 数据块，与 SOURCE、--package-id 三选一）"),
     device_brand: Optional[str] = typer.Option(None, "--brand", "-b", help="可选品牌过滤：oppo / oneplus / realme / xiaomi / redmi"),
-    region: str = typer.Option("cn", "--region", help="地区（默认 cn）"),
+    region: Optional[str] = typer.Option(None, "--region", "-r", help="地区（默认国行优先，海外专属机型自动采用目录地区；可指定 cn/global/in 等）"),
     assume_yes: bool = typer.Option(False, "--yes", "-y", help="自动确认模糊匹配的首选机型，不进行交互询问"),
     no_index: bool = typer.Option(False, "--no-index", help="跳过实时社区索引，直接使用快照与官方接口补查"),
     no_official_refresh: bool = typer.Option(False, "--no-official-refresh", help="快照兜底时不向官方 OTA 接口自动补查更新版"),
@@ -1002,7 +1058,7 @@ def download_cmd(
     package_id: Optional[str] = typer.Option(None, "--package-id", help="使用最近一次 query 结果中的 package id"),
     device: Optional[str] = typer.Option(None, "--device", "-d", help="按机型名称模糊匹配并自动定位最新全量包下载（与 TARGET、--package-id 三选一）"),
     device_brand: Optional[str] = typer.Option(None, "--brand", "-b", help="可选品牌过滤：oppo / oneplus / realme / xiaomi / redmi"),
-    region: str = typer.Option("cn", "--region", help="地区（默认 cn）"),
+    region: Optional[str] = typer.Option(None, "--region", "-r", help="地区（默认国行优先，海外专属机型自动采用目录地区；可指定 cn/global/in 等）"),
     assume_yes: bool = typer.Option(False, "--yes", "-y", help="自动确认模糊匹配的首选机型，不进行交互询问"),
     no_index: bool = typer.Option(False, "--no-index", help="跳过实时社区索引，直接使用快照与官方接口补查"),
     no_official_refresh: bool = typer.Option(False, "--no-official-refresh", help="快照兜底时不向官方 OTA 接口自动补查更新版"),
@@ -1192,7 +1248,10 @@ def download_cmd(
             if probe_only:
                 info = downloader.probe(url=resolved.url, headers=resolved.required_headers, re_resolve=re_resolve)
                 if json_output:
-                    _print_json(info)
+                    probe_out = dict(info)
+                    if located is not None:
+                        probe_out["located"] = located.model_dump(mode="json")
+                    _print_json(probe_out)
                     return
                 table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan", show_header=False)
                 table.add_column("字段", style="bold", no_wrap=True)

@@ -94,7 +94,8 @@ ota download --device "一加 Ace 3 Pro"
   3. `--package-id`：最近一次 `ota query` 返回结果中的 `package id`（免去复制长链接）。
 - **`--json`**：输出结构化 JSON，便于脚本与第三方界面集成（JSON 字段契约详见 `docs/client-contract.md`）。传入 `--json` 后命令不会进入交互式提问。
 - **`--region` / `--brand` 的地区与品牌过滤**：
-  - `query` 中 `--region` 有短参数 `-r`；`download` / `parts` / `extract` 中 `--region` 只有长参数（默认 `cn`），品牌过滤均为 `--brand` / `-b`。
+  - `--region` 均支持短参数 `-r`；在 `--device` 定位类命令（`download` / `parts` / `extract`）中，未指定 `--region` 时**默认国行优先，若该机型未收录国行目录条目则自动采用目录标注的地区**（如 `global`），品牌过滤均为 `--brand` / `-b`。
+  - `--brand` 仅支持 `oppo` / `oneplus` / `realme` / `xiaomi` / `redmi`（不区分大小写）；传入其它品牌名，或传入与精确机型所属品牌明显冲突的 `--brand`（如给一加型号 `PJX110` 指定 `--brand redmi`），会直接报错提示而不会强行改标查询。
   - 地区常用值：小米支持 `cn`、`global`、`eea`、`in` 等；欧加支持 `cn`、`cn_cmcc`、`in`、`global`（`gl`）等（海外通道可用性随机型而异）。
 - **布尔开关直接写参数名**：`--json`、`--probe`、`--yes`、`--all`、`--force`、`--original-name`、`--refresh`、`--no-index` 等均为纯开关，直接写上即生效，**不要在后面追加 `true` 或 `false`**。
 - **退出码约定**：
@@ -279,13 +280,13 @@ ota devices xiaomi --search "K90" --region cn
 | 任意模糊情况 + `--yes` / `-y` | 跳过提问，自动采用首选候选 | 自动采用首选候选 |
 | `--list-versions`（只读列版本） | 始终免确认，按首选机型列出并附带相近候选提示 | 同左（绝不下载文件） |
 
-如需缩小同名候选范围，可搭配 `--brand`（如 `-b oneplus`）或 `--region`（默认 `cn`）。
+如需缩小同名候选范围，可搭配 `--brand`（如 `-b oneplus`）或 `--region`（默认国行优先，海外专属机型自动采用目录地区；显式指定 `-r` 时严格按指定地区过滤）。
 
 #### 最新版本的多源定位顺序
 
 当使用 `--device` 下载、查看分区或提取镜像时，工具按以下顺序定位**可验证的官方全量包**，并在结果面板中明确告诉你**最终采用的版本号、链接来源与补查结论**：
 
-1. **实时社区索引优先**：从公开社区索引（欧加 `oplusrom`、小米 `miui-updates-tracker`）拉取收录链接，按版本号数值大小比较（而非字符串字典序）并优先匹配请求地区。欧加索引拉取依次尝试 GitHub Raw → jsDelivr CDN → GitHub Contents API，并使用操作系统根证书库进行 TLS 证书校验。
+1. **实时社区索引优先**：从公开社区索引（欧加 `oplusrom`、小米 `miui-updates-tracker`）拉取收录链接，按版本号数值大小比较（而非字符串字典序）并优先匹配请求地区。索引文件与链接文件拉取依次尝试 jsDelivr CDN → GitHub Raw → GitHub Contents API（优先使用 CDN 加速源以避免部分网络下 GitHub Raw 高延迟等待），并使用操作系统根证书库进行 TLS 证书校验。
 2. **回退内置官方快照并自动向官方接口补查**：当实时索引超时、不可达或未收录目标机型时，自动回退到内置快照 `data/latest_snapshot.json`（收录 298 款热门国行机型：欧加 139 款、小米/红米 159 款）及本机此前验证成功的缓存快照。随后**自动以快照基准版本向厂商官方 OTA 接口补查是否有更高版本**：
    - 补查到可验证的更高版本 → **自动改用更新版本**；
    - 未返回更高版本（或普通升级通道返回 `2004` 表示当前通道无更高更新）→ **保留快照版本，绝不降级**，并在输出面板中如实写明补查结论。
@@ -298,7 +299,7 @@ ota devices xiaomi --search "K90" --region cn
 | `--no-index` | `download` / `parts` / `extract` | 跳过实时社区索引，直接使用内置/本地缓存快照与官方接口定位 |
 | `--no-official-refresh` | `download` / `extract` | 快照兜底时不再向官方 OTA 接口自动补查更新版本 |
 | `--brand` / `-b` | `download` / `parts` / `extract` | 候选机型品牌过滤 |
-| `--region` | `download` / `parts` / `extract` | 版本地区过滤（默认 `cn`） |
+| `--region` / `-r` | `download` / `parts` / `extract` | 版本地区（未指定时国行优先、海外专属机型自动采用目录地区；指定后严格按指定地区过滤） |
 
 内置机型对照目录可通过 `scripts/build_catalog.py` 离线幂等重建；最新包快照可通过 `scripts/build_latest_snapshot.py` 联网重新采集核验（详见 [开发与数据维护](#开发与数据维护)）。
 
@@ -331,6 +332,7 @@ ota query --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45
 
 - **欧加 `-v` 与设置页版本号不同**：欧加接口要求传**系统内部 OTA 版本串**（对应属性 `ro.build.version.ota`，格式如 `PJX110_11.A.38_0380_202409241710`），可在已连接电脑并开启 USB 调试的手机上执行 `adb shell getprop ro.build.version.ota` 获取。直接传设置界面显示的 `14.0.1.790(CN01)` 可能被服务端拒绝并返回 `responseCode=500`。
 - **“下一跳”而非任意版本**：接口返回的是从 `-v` 出发的下一版升级包；跨大版本指定包请使用 `--list-versions` 或官方链接。部分手动尝鲜/特定通道包不在普通升级通道中，官方接口返回 `2004` 代表当前查询通道下无更新包。
+- **同版本返回提示**：若官方接口本次仅下发与输入版本号完全相同的完整包（例如当前已处于该分支可推送的最新状态），终端与 JSON `warnings` 字段都会明确给出提示，便于区分“同版本完整包”与“跨版本升级包”。
 - **欧加各区域元数据补全**：默认开启 `enrich_package_metadata` 时，小米等通道会通过 HTTP Range 读取包内 `metadata` 补全安全补丁日期与发布时间（可在配置中关闭）。
 - **兼容别名**：`ota search` 保留为 `ota query` 的隐藏兼容别名（参数与行为完全一致，不在 `ota --help` 列表中显示），供已有脚本平滑过渡；新调用建议统一使用 `ota query`。
 
@@ -358,8 +360,8 @@ ota resolve "<downloadCheck 链接或官方 CDN 直链>" --json
 | `target`（位置参数，可选） | — | — | 官方 `downloadCheck` 链接或 CDN `.zip` 直链（与 `--device`、`--package-id` 三选一） |
 | `--package-id` | — | — | 使用最近一次 `ota query` 返回的 package id |
 | `--device` | `-d` | — | 按机型名称自动定位最新全量包（详见 [`--device` 专节](#机型名参数-device-使用详解)） |
-| `--brand` | `-b` | — | 配合 `--device` 时的候选品牌过滤 |
-| `--region` | — | `cn` | 地区过滤（配合 `--device` / `--list-versions`） |
+| `--brand` | `-b` | — | 配合 `--device` 时的候选品牌过滤（仅限五品牌；非法品牌或与精确机型品牌冲突时报错） |
+| `--region` | `-r` | 国行优先（海外专属自动回退） | 地区过滤（配合 `--device` / `--list-versions`；显式指定后严格匹配） |
 | `--yes` | `-y` | 关 | 自动确认 `--device` 模糊匹配的首选机型，不交互询问 |
 | `--no-index` | — | 关 | 跳过实时社区索引，直接使用快照与官方接口补查 |
 | `--no-official-refresh` | — | 关 | 快照兜底时不向官方 OTA 接口自动补查更新版 |
@@ -371,7 +373,7 @@ ota resolve "<downloadCheck 链接或官方 CDN 直链>" --json
 | `--md5` | — | — | 期望的整包 MD5，下载后自动比对 |
 | `--sha256` | — | — | 期望的整包 SHA256，下载后自动比对 |
 | `--segments` | — | 配置默认 `4` | 并发下载分段数（部分 CDN 单连接限速时可调至 `16`~`40`） |
-| `--probe` | — | 关 | 只解析并探测文件大小与断点续传支持情况，不下载 |
+| `--probe` | — | 关 | 只解析并探测文件大小与断点续传支持情况，不下载（配合 `--device` 且加 `--json` 时，结果同样附带 `located` 机型与版本定位信息） |
 | `--original-name` | — | 关 | 保留源文件名（不使用默认友好命名 `英文设备名 (代号)_版本_地区.zip`） |
 | `--mirror` | — | — | 备用镜像 URL，**可重复指定多次**，主链接失败时自动切换 |
 | `--json` | — | 关 | 以 JSON 格式输出结果 |
@@ -404,7 +406,7 @@ ota parts --device "一加Ace3Pro"
 ota parts --package-id <package_id>
 ```
 
-参数：`source`（位置参数，本地 zip 或官方链接，可选），以及 `--package-id`、`--device/-d`、`--brand/-b`、`--region`（默认 `cn`，无 `-r` 短写）、`--yes/-y`、`--no-index`、`--json`。数据来源须满足“三选一”。
+参数：`source`（位置参数，本地 zip 或官方链接，可选），以及 `--package-id`、`--device/-d`、`--brand/-b`、`--region/-r`（默认国行优先，海外专属机型自动采用目录地区）、`--yes/-y`、`--no-index`、`--json`。数据来源须满足“三选一”。
 
 ### ota extract 提取分区镜像
 
@@ -431,7 +433,7 @@ ota extract "./downloads/example.zip" --all -o ./extracted
 | `--package-id` | — | — | 使用最近一次 `ota query` 结果中的 package id |
 | `--device` | `-d` | — | 按机型名称自动定位最新全量包 |
 | `--brand` | `-b` | — | 配合 `--device` 时的品牌过滤 |
-| `--region` | — | `cn` | 地区过滤（无 `-r` 短写） |
+| `--region` | `-r` | 国行优先（海外专属自动回退） | 地区过滤（显式指定后严格匹配） |
 | `--yes` | `-y` | 关 | 自动确认模糊匹配首选机型 |
 | `--no-index` | — | 关 | 跳过实时社区索引 |
 | `--no-official-refresh` | — | 关 | 快照兜底时不自动向官方接口补查 |

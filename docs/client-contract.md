@@ -39,14 +39,14 @@
 | `devices ... --json` | `[{brand, codename, primary_name, names[], aliases[], series, year, regions[], source, source_url, updated_at}]` |
 | `query ... --json`（`search` 为隐藏兼容别名） | `QueryResult {packages: OtaPackage[], cached, fetched_at, adapter_id, warnings[]}` |
 | `resolve <link> --json` | `ResolveResult {resolved: ResolvedLink, adapter_id, brand, kind}` |
-| `download ... --json` | `DownloadResult`（见下） |
+| `download ... --json` | `DownloadResult`（见下）；`--probe --json` 时为 `{status, host, total_size, accept_ranges, etag, last_modified}` |
 | `verify <file> --json` | `VerifyResult {path, size_bytes, md5, sha256, expected_md5, expected_sha256, ok, mismatches[]}` |
 | `parts ... --json` | `{source, source_mode, meta, block_size, manifest_size, partition_count, partitions: PartitionInfo[]}` |
 | `extract ... --json` | `{source, source_mode, output_dir, results: ExtractResult[], skipped_unsupported[]}` |
 | `download --device X --list-versions [--limit N] [--save-links FILE] [--json]` | `{ok: true, device: {brand, model_code, display_name, chinese_name, region}, recommended_version, count, versions: VersionListItem[], notes[], saved_links_file?}`（纯只读，不下载；`--limit` 默认 20，`0` 为全部；欧加列表支持 `downloadCheck` 及不带过期签名的官方 `*.allawnfs.com` / `*.allawnos.com` / `*.allawnofs.com` 直链） |
 
 `--device` 模式附加字段（仅传入 `--device` 时出现，原有字段保持不变）：
-- `download` / `parts` / `extract` 的 JSON 结果会额外包含 `"located": LocatedPackage`；`download --device ... --extract p1,p2` 还会包含 `"extract_results": ExtractResult[]`。
+- `download`（含 `--probe --json`）/ `parts` / `extract` 的 JSON 结果会额外包含 `"located": LocatedPackage`；`download --device ... --extract p1,p2` 还会包含 `"extract_results": ExtractResult[]`。
 - `LocatedPackage` 字段：`brand, adapter_id, model_code, display_name, chinese_name, region, source_url, version_label, ota_version, size_bytes, md5, origin_type, origin_detail, index_attempted, index_status, official_refresh_attempted, official_refresh_status, notes[]`。
 - `VersionListItem` 字段：`version_label, url, size_bytes, region, source, recommended`。
 | `history --json` | `[{id, created_at, kind, brand, model, region, branch, version, summary}]` |
@@ -80,6 +80,9 @@
 ## 4. `--device` 机型输入与非交互确认契约
 
 - **三选一互斥**：`SOURCE`（位置参数链接）/ `--package-id` / `--device` 必须且只能提供一个，否则退出码 `2`（`BadParameter`）。`--list-versions` 必须与 `--device` 搭配且不能同时传链接或 `--package-id`；`--limit`（`0` 表示全部，负数报错）与 `--save-links` 仅在搭配 `--list-versions` 时有效（`-o` 仍保留给 `--output-dir`）。
+- **`--brand` 与 `--region` 校验规则**：
+  - `--brand` 仅接受 `oppo / oneplus / realme / xiaomi / redmi`（不区分大小写），非法值返回退出码 `1` 与 `invalid_query`；若 `--brand` 与精确匹配的已知机型品牌冲突（小米/红米子品牌互通除外），同样返回 `invalid_query`，不强行改标查询。目录未收录型号代码兜底时，`RMX*` 判为 `realme`、`CPH*` 判为 `oppo`、纯代号默认 `xiaomi`，若传入合法 `--brand` 则优先采用用户指定品牌。
+  - `--region`（支持 `-r`）未显式指定时：目录候选先按 `cn` 国行查找，无国行候选时再回退全部地区候选并采用条目 `regions[0]`；显式传入 `--region` 时严格按指定地区过滤与查询。
 - **确认决策**（调用 `CatalogService.find_candidates` 后）：
   1. 唯一精确匹配（`exact=True` 且无并列同分精确候选）：直接采用；
   2. 模糊匹配（`exact=False`）或多候选并列精确匹配：

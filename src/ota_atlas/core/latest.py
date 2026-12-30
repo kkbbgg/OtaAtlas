@@ -203,6 +203,37 @@ def _is_oplus_model_code(text: str) -> bool:
     return bool(re.match(r"^[A-Z]{2,5}[0-9A-Z]{3,9}$", text.strip().upper()))
 
 
+_XIAOMI_VERSION_REGION_SUFFIXES: tuple[tuple[str, str], ...] = (
+    ("CNXM", "cn"),
+    ("MIXM", "global"),
+    ("EUXM", "eu"),
+    ("INXM", "in"),
+    ("IDXM", "id"),
+    ("RUXM", "ru"),
+    ("TRXM", "tr"),
+    ("TWXM", "tw"),
+    ("JPXM", "jp"),
+    ("KRXM", "kr"),
+)
+
+
+def _xiaomi_entry_region(entry: dict[str, str], default_region: str) -> str:
+    """Infer the actual region tag of a miui-updates-tracker entry.
+
+    Used so that cross-region fallback listings label each package with its real
+    region (e.g. ``global``) instead of the requested region or a literal "other".
+    """
+    ver = (entry.get("version") or "").strip().upper()
+    for suffix, region_code in _XIAOMI_VERSION_REGION_SUFFIXES:
+        if ver.endswith(suffix):
+            return region_code
+    raw_reg = (entry.get("region") or "").strip().lower()
+    if raw_reg:
+        aliases = {"china": "cn", "global": "global", "eea": "eu", "europe": "eu", "india": "in"}
+        return aliases.get(raw_reg, raw_reg)
+    return default_region
+
+
 def _size_str_to_bytes(text: str | None) -> int | None:
     if not text:
         return None
@@ -247,7 +278,7 @@ class LatestPackageResolver:
         xiaomi_index_repo: str | None = None,
         connect_timeout: float = 6.0,
         index_read_timeout: float = 15.0,
-        yml_read_timeout: float = 40.0,
+        yml_read_timeout: float = 20.0,
         sleep_fn: Any = time.sleep,
         client: httpx.Client | None = None,
     ) -> None:
@@ -284,12 +315,18 @@ class LatestPackageResolver:
         return resp
 
     def _fetch_github_file_text(self, repo: str, branch: str, repo_path: str, *, read_timeout: float | None = None) -> tuple[str, str]:
-        """Fetch a file from a GitHub repo trying Raw, jsDelivr CDN and Contents API in order."""
+        """Fetch a file from a GitHub repo trying jsDelivr CDN, GitHub Raw and Contents API in order.
+
+        jsDelivr is tried first because raw.githubusercontent.com often suffers high
+        latency or multi-second stalls on residential networks, which previously
+        caused every cold index lookup to wait for a slow Raw download/timeout first.
+        Falls back automatically to GitHub Raw and then the GitHub Contents API.
+        """
         quoted = quote(repo_path, safe="/")
         attempts: list[str] = []
         urls = [
-            ("GitHub Raw", f"https://raw.githubusercontent.com/{repo}/{branch}/{quoted}"),
             ("jsDelivr CDN", f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/{quoted}"),
+            ("GitHub Raw", f"https://raw.githubusercontent.com/{repo}/{branch}/{quoted}"),
             ("GitHub Contents API", f"https://api.github.com/repos/{repo}/contents/{quoted}?ref={quote(branch, safe='')}"),
         ]
         for label, url in urls:
@@ -485,7 +522,7 @@ class LatestPackageResolver:
             {
                 "version_label": e.get("version", ""),
                 "url": e.get("link", ""),
-                "region": region_key if suffixes and e in region_pool else "other",
+                "region": _xiaomi_entry_region(e, region_key),
             }
             for e in use_pool
         ]
@@ -1128,18 +1165,27 @@ class LatestPackageResolver:
             try:
                 if is_oplus:
                     cands, status, listing = self._live_oplus_candidates(model_code, region, max_txt_fetch=max_fetch)
-                    url_by_path = {c.meta_path: c for c in cands}
+                    url_by_path = {c.meta_path: c for c in cands if c.meta_path}
+                    # Paths already fetched during _live_oplus_candidates pre-fetch:
+                    # never download the same txt twice if it yielded no link.
+                    to_fetch_prefetched = listing if (max_fetch is None or max_fetch <= 0) else listing[:max_fetch]
+                    prefetched_paths = {row["meta_path"] for row in to_fetch_prefetched}
                     notes.append(status)
                     # Fetch links lazily up to limit (or all when unlimited).
                     fetched = 0
+                    seen_keys: set[tuple[int, ...]] = set()
                     for row in listing:
                         if not unlimited and fetched >= limit:
                             break
                         ver = row["version_label"]
                         reg = row.get("region") or region
-                        cached_cand = url_by_path.get(row["meta_path"])
-                        url = cached_cand.url if cached_cand else None
+                        url = row.get("url")
                         if not url:
+                            cached_cand = url_by_path.get(row["meta_path"])
+                            url = cached_cand.url if cached_cand else None
+                        if not url:
+                            if row["meta_path"] in prefetched_paths:
+                                continue
                             try:
                                 text, _ = self._fetch_github_file_text(
                                     self.oplus_index_repo, self.oplus_index_branch, row["meta_path"]
@@ -1152,8 +1198,10 @@ class LatestPackageResolver:
                         if not url:
                             continue
                         full_label = ver if ver.upper().startswith(model_code.strip().upper() + "_") else f"{model_code.strip()}_{ver}"
-                        if any(x.version_label == full_label for x in items):
+                        vkey = version_sort_key(full_label)
+                        if vkey in seen_keys or any(x.version_label == full_label for x in items):
                             continue
+                        seen_keys.add(vkey)
                         items.append(
                             VersionListItem(
                                 version_label=full_label,
@@ -1179,7 +1227,7 @@ class LatestPackageResolver:
                             VersionListItem(
                                 version_label=ver,
                                 url=row["url"],
-                                region=region,
+                                region=row.get("region") or region,
                                 source="实时社区索引 (miui-updates-tracker)",
                             )
                         )
@@ -1213,9 +1261,17 @@ class LatestPackageResolver:
             break
 
         snap_items.sort(key=lambda x: version_sort_key(x.version_label), reverse=True)
+        existing_keys = {version_sort_key(x.version_label) for x in items} if is_oplus else set()
         for s in snap_items:
             if any(x.version_label == s.version_label or x.url == s.url for x in items):
                 continue
+            if is_oplus:
+                skey = version_sort_key(s.version_label)
+                if skey in existing_keys:
+                    # Same numeric version already listed from live index (e.g. one label
+                    # carries (CN01) and the other does not); keep the live entry only.
+                    continue
+                existing_keys.add(skey)
             items.append(s)
 
         # Sort all listed versions newest-first by numeric version tuple before recommending.
