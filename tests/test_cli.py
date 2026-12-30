@@ -49,13 +49,37 @@ def test_resolve_rejects_unknown_link_with_json_error(monkeypatch, tmp_path):
     assert data["error"]["code"] == "invalid_query"
 
 
-def test_query_missing_version_returns_clear_error(monkeypatch, tmp_path):
+def test_query_version_required_in_help_and_usage(monkeypatch, tmp_path):
     monkeypatch.setenv("OTA_ATLAS_HOME", str(tmp_path))
-    result = runner.invoke(app, ["query", "--brand", "xiaomi", "--model", "houji", "--json"])
-    assert result.exit_code == 1
-    data = json.loads(result.stdout)
-    assert data["error"]["code"] == "invalid_query"
-    assert "版本" in data["error"]["message"]
+    for cmd in ("query", "search"):
+        help_result = runner.invoke(app, [cmd, "--help"])
+        assert help_result.exit_code == 0
+        help_text = _strip_ansi(help_result.output)
+        # Group wrapped description lines under their owning option row.
+        blocks: dict[str, str] = {}
+        current_key = None
+        for line in help_text.splitlines():
+            stripped = line.strip("│ ")
+            m = re.match(r"^(?:\*\s+)?(--[a-z-]+)", stripped)
+            if line.startswith("│") and m:
+                current_key = m.group(1)
+                blocks[current_key] = line
+            elif line.startswith("│") and current_key is not None and line.rstrip().endswith("│"):
+                blocks[current_key] += "\n" + line
+            else:
+                current_key = None
+        version_block = blocks["--version"]
+        region_block = blocks["--region"]
+        assert "[required]" in version_block
+        assert "[default:" not in version_block
+        assert "[required]" not in region_block
+        assert "[default: cn]" in region_block
+
+        result = runner.invoke(app, [cmd, "--brand", "xiaomi", "--model", "houji"])
+        assert result.exit_code == 2
+        out = _strip_ansi(result.output)
+        assert "--version" in out
+        assert "Missing option" in out
 
 
 def _copy_catalog(tmp_path):

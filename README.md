@@ -130,7 +130,7 @@ ota devices oneplus --search "一加" --limit 10
 
 ### 2. 查询官方稳定版全量包
 
-`search` 是 `query` 的等价别名，两者的参数与行为完全一致。
+`search` 是 `query` 的等价别名，两者的参数与行为完全一致。其中 `-b/--brand`、`-m/--model` 与 `-v/--version` 均为必填参数（`[required]`），遗漏时命令行会直接提示缺少必填选项。
 
 ```bash
 # 小米 / Redmi 示例

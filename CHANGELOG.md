@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 将 `ota query` / `ota search` 的 `-v/--version` 参数标记为命令行必填选项（帮助信息中显示 `[required]`），与 `--brand`、`--model` 行为保持一致；遗漏时在参数解析阶段按用法错误（退出码 2）明确提示。
+
 ### Fixed
 
 - 修复设置 `OTA_ATLAS_HOME` 指向未包含 `data/` 的目录时，内置机型目录（`data/catalog`）与小米设备清单（`data/xiaomi_devices.json`）被错误解析到空运行目录，导致 `ota devices` 返回空列表、小米机型映射缺失及下载友好命名退化为原始哈希文件名的问题。只读机型数据现在与可写运行根目录解耦，同时保留在 `OTA_ATLAS_HOME` 下显式部署非空 `data/` 作为覆盖数据源的优先级。
