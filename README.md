@@ -4,100 +4,518 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-OtaAtlas 是一个多品牌 Android **官方 OTA 全量包查询、`downloadCheck` 链接解析与下载校验**工具，同时提供命令行程序（`ota`）与 Python 包（`ota_atlas`）。
+OtaAtlas 是一个多品牌 Android **官方 OTA 全量包查询、链接解析、下载校验与分区镜像提取**工具，同时提供命令行程序（`ota`）与 Python 包（`ota_atlas`）。
 
 - **支持品牌**：OPPO、一加（OnePlus）、realme（欧加系）以及小米（Xiaomi，含 Redmi 机型）。
-- **统一入口**：命令行命令为 `ota`（与 `python -m ota_atlas` 等价），提供 `devices`、`query`、`resolve`、`download`、`verify`、`parts`、`extract` 等子命令。
-- **按机型名直达最新全量包**：只需给机型名称（支持模糊输入），即可在 `ota download` / `ota extract` / `ota parts` 中通过 `--device` 自动定位最新官方全量包：既支持下载整包，也支持远程按需只拉取指定分区（如 `boot.img`、`init_boot.img`）的数据块而不下载整包。
+- **按机型名直达**：只知道手机名称或型号代码时，通过 `--device` 即可自动定位最新全量包，支持模糊匹配与标准机型二次确认。
+- **远程按需提取**：提取 `boot.img`、`init_boot.img` 等分区时，通过 HTTP Range 仅拉取所需数据块，无需下载数 GB 的完整包。
 - **合规边界**：仅访问厂商公开 OTA 接口与官方 CDN，仅支持公开稳定版全量包；不包含账号登录、风控绕过或真实设备标识伪造功能。
 
-## 功能特性
+## 快速上手与安装
 
-| 能力 | OPPO / 一加 / realme（欧加系） | 小米 / Redmi |
-|---|---|---|
-| 在线查询（`query`） | 公开 `/update/v6` 接口（AES-CTR + RSA-OAEP 加密）；支持 `cn`、`cn_cmcc`、`in`、`global`（`gl`）等区域；`in`、`gl` 可用性较高，`eu`、`sg` 因机型与运营商而异 | `miotaV3` 公开免登录稳定版通道（`s=1`）；支持 `cn`、`global`、`eea`、`in` 等地区；自动从版本串推断 Android 版本，并支持通过 HTTP Range 读取包内元数据补全补丁日期 |
-| 链接解析（`resolve`） | `downloadCheck` 动态链接（`HEAD` 请求携带公开协议头）解析为 302 CDN 直链并读取 `Expires` 有效期；支持 `*.allawnfs.com`、`*.allawnofs.com` 等官方 CDN 直链 | `*.miui.com` 官方 CDN 直链处理；默认主链接 `superota`，备用镜像 `ultimateota`、`cdnorg`；返回 `expires_at=null`（链接中的 `t` 为签名时间戳而非过期时间） |
-| 下载与校验（`download` / `verify`） | 多段并发 + 断点续传；401/403/410 时自动用原始链接重解析；支持 MD5/SHA256 校验（官方仅提供 payload 哈希时 `verified` 为 `null`） | 多段并发 + 断点续传 + 镜像自动切换；官方整包 MD5 校验，不匹配文件自动隔离为 `.bad` 后缀 |
+环境要求 **Python >= 3.11**。克隆仓库后按你的操作系统创建虚拟环境并安装：
 
-通用能力：
-
-- **内置机型目录与模糊匹配**：`data/catalog/` 内置 1,348 条公开机型对照记录（型号代码、中英文市场名称、别名与地区），支持通过 `ota devices` 离线搜索，以及 `--device` 模糊输入自动匹配标准机型，并可通过 `scripts/build_catalog.py` 离线幂等重建。
-- **内置已核验官方快照库**：`data/latest_snapshot.json` 收录 298 款热门国行机型（欧加 139 款、小米/红米 159 款）的已验证官方全量包链接，配合本地已验证缓存与多镜像社区索引，提供多层可用性保障（定位策略详见下文“按机型名自动定位最新全量包”）。
-- **友好的文件命名**：默认生成 `英文设备名 (代号)_版本_地区.zip` 格式的文件名（如 `OnePlus Ace 3 Pro (PJX110)_17.0.1.200(CN01)_CN.zip`），在信息缺失、超长或文件冲突时自动安全回退为原始文件名；也可通过 `--original-name` 直接保留原名。
-- **payload 分区查看与按需抽取**：`ota parts` / `ota extract` 支持本地 zip 文件、`--package-id` 或官方链接，通过 HTTP Range 只拉取所需数据块（兼容 ZIP64），并对抽取的分区执行 SHA256 校验。工具仅输出镜像文件，不提供刷机引导。
-- **本地缓存与历史**：查询结果、解析和下载记录保存在本地 SQLite 数据库 `var/ota.db`，日志写入 `logs/ota.log`；写入前自动对 URL 签名参数、`Bearer` Token 等敏感字段脱敏。
-
-## 安装
-
-环境要求 **Python >= 3.11**。
-
-```bash
+```powershell
+# Windows（PowerShell）
 git clone https://github.com/kkbbgg/OtaAtlas.git
 cd OtaAtlas
-```
-
-### Windows（PowerShell）
-
-```powershell
 py -3.12 -m venv .venv
-
-# 安装项目与命令行入口（运行依赖）
 .venv\Scripts\python.exe -m pip install -e .
-
-# 如需参与开发或运行测试，可安装开发依赖：
-.venv\Scripts\python.exe -m pip install -e ".[dev]"
 ```
-
-### macOS / Linux
 
 ```bash
+# macOS / Linux
+git clone https://github.com/kkbbgg/OtaAtlas.git
+cd OtaAtlas
 python3 -m venv .venv
-
 .venv/bin/python -m pip install -e .
-# 可选：开发 / 测试依赖
-.venv/bin/python -m pip install -e ".[dev]"
 ```
 
-依赖声明位于 `pyproject.toml` 与 `requirements.txt`（运行依赖），测试与代码检查依赖单独维护在 `requirements-dev.txt` 及可选依赖组 `dev` 中。安装完成后可通过 `ota --help` 或 `python -m ota_atlas --help` 查看入口。
+安装完成后命令行入口为 `ota`（与 `python -m ota_atlas` 等价；未激活虚拟环境时也可使用 `.venv/Scripts/python -m ota_atlas` 或 `.venv/bin/python -m ota_atlas`）。如需参与开发或运行测试，追加安装开发依赖：`pip install -e ".[dev]"`（或 `pip install -r requirements-dev.txt`）。
 
-## 配置
+**默认配置开箱即用**，不需要创建任何配置文件即可运行。执行 `ota doctor` 可查看当前 Python 虚拟环境、运行目录、缓存环境变量与适配器状态（只读检查）。
 
-OtaAtlas 默认使用内置配置即可运行，默认路径（`downloads/`、`var/`、`logs/`、`extracted/`）均相对于运行根目录解析。
+### 30 秒跑通
 
-如需自定义配置，可将模板复制为 `config/config.toml`：
+下面 4 条命令覆盖了最常见的使用方式（未激活虚拟环境时可将 `ota` 换成 `python -m ota_atlas`）：
+
+```bash
+# 1. 离线查机型目录，确认标准名称与型号代码（不联网）
+ota devices --search "一加Ace3Pro"
+
+# 2. 只读列出该机收录的历史与最新版本链接（只读，绝不下载 ROM）
+ota download --device "ace3pro" --list-versions -n 0 --save-links versions.txt
+
+# 3. 不下载整包，直接远程提取最新全量包中的 boot.img
+ota extract --device "一加 Ace 3 Pro" -p boot -o ./extracted
+
+# 4. 下载最新官方全量包整包（支持断点续传与哈希校验）
+ota download --device "一加 Ace 3 Pro"
+```
+
+**目录导航**
+
+- [快速上手与安装](#快速上手与安装)
+- [命令总纲（先看大纲速查）](#命令总纲)
+- [常用组合场景（6 条端到端流水线）](#常用组合场景)
+- [命令详细手册（参数与边界详解）](#命令详细手册)
+- [配置与运行数据](#配置与运行数据)
+- [开发与数据维护](#开发与数据维护)
+- [隐私与安全设计](#隐私与安全设计)
+- [合规与免责声明](#合规与免责声明)
+- [许可证与第三方数据致谢](#许可证与第三方数据致谢)
+
+## 命令总纲
+
+先在这一节浏览全局命令地图和通用规则，再按场景或单命令查阅后续章节。
+
+### 命令一览表
+
+下表中的命令名均可点击，直接跳转到对应章节的详细参数表。
+
+| 分类 | 命令 / 入口 | 一句话作用 | 最简示例 |
+|---|---|---|---|
+| 找机型与找包 | [`ota devices`](#ota-devices-离线机型目录) | 离线搜索内置机型目录（代号、型号、中英文别名） | `ota devices -s "Ace 3 Pro"` |
+| 找机型与找包 | [`--device` 参数](#机型名参数-device-使用详解) | 在 `download` / `parts` / `extract` 中按模糊机型名定位最新包 | `ota extract -d "红米K90" -p boot` |
+| 找机型与找包 | [`--list-versions` 参数](#ota-download-整包下载与版本列表) | 只读列出该机型在索引与快照中收录的版本和官方链接 | `ota download -d "ace3pro" --list-versions` |
+| 找机型与找包 | [`ota query`](#ota-query-查询升级全量包) | 给定品牌、型号与当前内部版本串，查询下一跳官方推送的全量包 | `ota query -b xiaomi -m houji -v OS2.0.5.0.VNCCNXM` |
+| 解析与下载 | [`ota resolve`](#ota-resolve-解析链接) | 将 `downloadCheck` 动态链接解析为 CDN 直链并读取有效期（不下载） | `ota resolve "<链接>"` |
+| 解析与下载 | [`ota download`](#ota-download-整包下载与版本列表) | 多段并发下载整包、断点续传、镜像切换与哈希校验 | `ota download "<链接>" -o ./downloads` |
+| 解析与下载 | [`ota verify`](#ota-verify-校验文件哈希) | 计算本地文件 MD5 / SHA256 并与期望值比对 | `ota verify ./a.zip --sha256 "<SHA256>"` |
+| 分区操作 | [`ota parts`](#ota-parts-查看分区列表) | 列出包内 payload 分区的大小、哈希与是否可抽取 | `ota parts "<链接>"` |
+| 分区操作 | [`ota extract`](#ota-extract-提取分区镜像) | 从远程链接或本地 zip 中按需提取指定分区镜像 | `ota extract "<链接>" -p boot,init_boot` |
+| 本地状态 | [`其他辅助命令`](#其他辅助命令) | `brands` / `doctor` / `cache` / `history` / `config` | `ota history -n 10` |
+
+### 通用参数与规则
+
+- **包来源三选一（互斥）**：`download`、`parts`、`extract` 的数据来源均支持三种方式，每次只传其中一种：
+  1. 位置参数（`target` 或 `source`）：官方 `downloadCheck` 链接、官方 CDN `.zip` 直链，或 `parts`/`extract` 支持的本地 `.zip` 文件路径；
+  2. `--device` / `-d`：机型名称、型号代码或代号（走自动定位流程）；
+  3. `--package-id`：最近一次 `ota query` 返回结果中的 `package id`（免去复制长链接）。
+- **`--json`**：输出结构化 JSON，便于脚本与第三方界面集成（JSON 字段契约详见 `docs/client-contract.md`）。传入 `--json` 后命令不会进入交互式提问。
+- **`--region` / `--brand` 的地区与品牌过滤**：
+  - `query` 中 `--region` 有短参数 `-r`；`download` / `parts` / `extract` 中 `--region` 只有长参数（默认 `cn`），品牌过滤均为 `--brand` / `-b`。
+  - 地区常用值：小米支持 `cn`、`global`、`eea`、`in` 等；欧加支持 `cn`、`cn_cmcc`、`in`、`global`（`gl`）等（海外通道可用性随机型而异）。
+- **布尔开关直接写参数名**：`--json`、`--probe`、`--yes`、`--all`、`--force`、`--original-name`、`--refresh`、`--no-index` 等均为纯开关，直接写上即生效，**不要在后面追加 `true` 或 `false`**。
+- **退出码约定**：
+
+| 退出码 | 含义 |
+|---|---|
+| `0` | 执行成功 |
+| `1` | 运行期失败（网络/接口错误、校验失败）或用户取消、非交互环境需要二次确认 |
+| `2` | 命令行参数错误（缺少必填项、参数互斥冲突、`--limit` 为负数等） |
+
+### 命令选型速查
+
+| 你的需求 | 推荐入口 |
+|---|---|
+| 只知道手机叫什么（如“一加 Ace 3 Pro”），想下最新包或提取最新镜像 | `ota download/extract/parts --device "机型名"` |
+| 想知道某机型收录过哪些版本，并拿到官方链接去下历史旧包 | `ota download --device "机型名" --list-versions`（配合 `-n 0 --save-links`） |
+| 手上已经有官方 `downloadCheck` 链接或 CDN 直链 | 直接 `ota download "<链接>"` 或 `ota extract "<链接>" -p ...` |
+| 手机已有一个明确的系统内部版本串，想知道下一跳推送什么包或查海外通道 | `ota query --brand ... --model ... --version ...` |
+
+## 常用组合场景
+
+现实中的需求通常需要把几个命令串起来用。以下 6 条组合流水线覆盖了绝大多数完整工作流。
+
+### 场景一：按机型名远程提取最新分区镜像（不下载整包）
+
+**目标**：只想要最新版的 `boot.img` 和 `init_boot.img`（例如用于本地研究），不想下载 9 GB 的整包。
+
+```bash
+# 1. 离线搜索确认标准机型名与型号代码（可选，拿不准名字时先跑这一步）
+ota devices --search "ace3pro"
+
+# 2. 查看该机最新全量包里有哪些分区、大小与哈希（远程只读元数据）
+ota parts --device "一加Ace3Pro"
+
+# 3. 远程按需只拉取这两个分区的数据块并做 SHA256 校验
+ota extract --device "一加Ace3Pro" -p boot,init_boot -o ./extracted
+```
+
+**搭配要点**：`--device` 会先定位最新官方包，再对远端 zip 发起 HTTP Range 请求，只下载目标分区对应的压缩数据块。提取出的文件位于 `./extracted/`（默认目录）下。
+
+### 场景二：挑选历史收录版本并下载提取
+
+**目标**：最新版不喜欢，想下某个旧版本并提取其中的分区。
+
+```bash
+# 1. 列出全部收录版本，同时导出一份干净的链接清单到 links.txt（只读操作）
+ota download --device "ace3pro" --list-versions -n 0 --save-links links.txt
+
+# 2. 用文本编辑器打开 links.txt，复制目标版本的官方链接（每个链接独占一行）
+# 3. 可选：先探测一下链接是否有效、文件多大、是否支持断点续传
+ota download "<目标版本链接>" --probe
+
+# 4. 下载该历史整包，并在下载完成后直接从本地 zip 提取 boot.img（不额外消耗网络流量）
+ota download "<目标版本链接>" -o ./downloads --extract boot
+```
+
+**搭配要点**：
+- `links.txt` 中 URL 独占一行、不折行，比在窄终端窗口里复制链接可靠得多；
+- 如果你**只要分区、不需要保留 9 GB 整包**，第 4 步可换成 `ota extract "<目标版本链接>" -p boot -o ./extracted`，连整包都不用下。
+
+### 场景三：使用官方链接完成探测下载与校验
+
+**目标**：手里已有一条从官网或社区拿到的官方 `downloadCheck` 链接，想稳妥下载并校验。
+
+```bash
+# 1. （可选）先查看 CDN 直链与链接剩余有效期
+ota resolve "<downloadCheck 链接>"
+
+# 2. 探测远端大小与 Range 支持情况（不下载）
+ota download "<downloadCheck 链接>" --probe
+
+# 3. 提高并发分段数下载（应对单连接限速 CDN），可指定备用镜像
+ota download "<downloadCheck 链接>" --segments 16 --mirror "<备用官方链接>" -o ./downloads
+
+# 4. 下载完成后如有官方 MD5/SHA256，可独立复核（下载器内置校验通过后此步可选）
+ota verify "./downloads/<文件名>.zip" --sha256 "<期望SHA256>"
+```
+
+**搭配要点**：
+- **日常下载不必手动先跑 `resolve`**：`download` / `extract` / `parts` 内部会自动解析 `downloadCheck`，遇到 `401/403/410` 链接过期时还会自动重新解析换链。单独使用 `ota resolve` 主要用于提前查看有效期、排查链接或把直链交给外部下载器。
+- 中断或限流后**重跑同一条 `ota download` 命令即可断点续传**；若并发过高导致超时，可适当调低 `--segments`。
+
+### 场景四：追踪指定版本升级并接力下载提取
+
+**目标**：明确知道某台设备当前的内部版本号，想看看官方下一跳推送哪个包，并直接下载或提取。
+
+```bash
+# 1. 小米 / Redmi：传入当前版本串（如 OS2.0.5.0.VNCCNXM）
+ota query -b xiaomi -m houji -r cn -v OS2.0.5.0.VNCCNXM
+
+# 欧加系：传入 ro.build.version.ota 内部串（可通过 adb shell getprop ro.build.version.ota 获取）
+ota query -b oneplus -m CPH2649 -r in -v "CPH2649_11.A.45_0450_202503211524"
+
+# 2. 上一步完成后，结果已缓存在本地，直接通过 --package-id 接力，无需复制长链接：
+ota download --package-id <package_id> -o ./downloads
+# 或者只提取其中的分区：
+ota parts --package-id <package_id>
+ota extract --package-id <package_id> -p boot -o ./extracted
+```
+
+**搭配要点**：欧加接口返回的是“从 `-v` 当前版本升级的下一包”，适合追踪链式升级路径；若你需要跨版本的历史特定全量包，用场景二中的 `--list-versions` 或直接获取官方链接更合适。
+
+### 场景五：校验与解包本地已下载的整包
+
+**目标**：整包已经躺在硬盘上（无论是本工具下的还是别处拷来的），想验证完整性并解出分区。
+
+```bash
+# 1. 计算本地文件哈希并与官方值比对（不传期望值则只计算输出哈希值）
+ota verify "./downloads/example.zip" --md5 "<官方MD5>"
+ota verify "./downloads/example.zip" --sha256 "<官方SHA256>"
+
+# 2. 读取本地 zip 的 payload 分区列表（纯本地读取）
+ota parts "./downloads/example.zip"
+
+# 3. 从本地 zip 提取指定分区（全程零网络消耗）
+ota extract "./downloads/example.zip" -p boot,vendor_boot -o ./extracted
+```
+
+**搭配要点**：向 `parts` / `extract` 传**本地文件路径**时，工具会自动识别为本地 zip 解析，不访问网络。若目标 img 已存在且哈希不一致，加 `--force` 才会覆盖。
+
+### 场景六：脚本自动化与非交互调用
+
+**目标**：在 Python / PowerShell 脚本中批量调用，要求绝不卡在交互提问上。
+
+```python
+import json
+import subprocess
+
+# 非交互模式铁律：加 --json 与 --yes（确认首选机型）
+# 若想先让用户/程序核对候选，第一次可不加 --yes，捕获退出码 1 并读取 details.candidates
+proc = subprocess.run(
+    ["ota", "download", "--device", "一加ace3pro", "--list-versions", "-n", "0", "--json"],
+    capture_output=True,
+    text=True,
+    encoding="utf-8",
+)
+
+if proc.returncode == 0:
+    data = json.loads(proc.stdout)
+    for item in data["items"]:
+        print(item["version"], item["url"])
+else:
+    # returncode == 1：运行错误或需要确认候选（见 stderr / 错误 JSON）
+    # returncode == 2：参数错误
+    print("调用失败：", proc.stderr or proc.stdout)
+```
+
+**搭配要点**：非 TTY 环境（管道、CI、脚本）或加 `--json` 时，模糊匹配不会挂起等待 stdin，而是返回退出码 `1` 并在 `details.candidates` 中给出候选标准机型；确认首选后加 `--yes` 重跑即可。`--list-versions` 与 `--save-links` 组合可完全绕开终端复制问题。
+
+## 命令详细手册
+
+### ota devices 离线机型目录
+
+搜索项目内置的公开机型对照目录（包含型号代码如 `PJX110`、内部代号如 `houji`、中英文市场名称与别名），**全程不访问网络**。
+
+```bash
+ota devices
+ota devices oneplus --search "一加" --limit 10
+ota devices xiaomi --search "K90" --region cn
+```
+
+| 参数 | 简写 | 默认值 | 说明 |
+|---|---|---|---|
+| `brand`（位置参数，可选） | — | 全部品牌 | 限定品牌：`oppo` / `oneplus` / `realme` / `xiaomi` / `redmi` |
+| `--search` | `-s` | — | 按代号、英文名、中文名或别名搜索（支持空格分词） |
+| `--region` | `-r` | — | 按地区过滤（目录中未标注地区的条目保留） |
+| `--series` | — | — | 按产品系列过滤，例如 `Ace`、`Find X`、`GT` |
+| `--limit` | `-n` | — | 最多显示条数 |
+
+### 机型名参数 device 使用详解
+
+`--device` / `-d` 适用于 `ota download`、`ota parts`、`ota extract` 三条命令，让你无需知道官方下载链接和内部版本串，只凭日常叫法就能定位全量包。
+
+**支持的输入写法**：不区分大小写、空格、连字符、全半角，例如 `一加Ace3Pro`、`一加 ace3pro`、`1+ Ace3 Pro`、`OnePlus Ace 3 Pro`、型号代码 `PJX110` 或小米内部代号（如 `venice`）均可识别。
+
+#### 匹配与二次确认规则
+
+| 输入匹配情况 | 交互式终端 | 脚本 / 管道 / `--json`（未加 `--yes`） |
+|---|---|---|
+| **唯一精确命中**（归一化后与标准名、别名或型号代码完全一致） | 直接展示标准机型信息并继续，无需确认 | 直接采用，无需确认 |
+| **非精确模糊命中** 或 **多个并列标准机型**（如国行/海外同名） | 展示候选标准机型列表，按提示 `[Y/n]` 确认首选或输入序号选择其它项（取消则退出码 1） | **不挂起读取输入**，返回退出码 `1`，并在错误信息或 JSON `details.candidates` 中列出候选标准机型 |
+| 任意模糊情况 + `--yes` / `-y` | 跳过提问，自动采用首选候选 | 自动采用首选候选 |
+| `--list-versions`（只读列版本） | 始终免确认，按首选机型列出并附带相近候选提示 | 同左（绝不下载文件） |
+
+如需缩小同名候选范围，可搭配 `--brand`（如 `-b oneplus`）或 `--region`（默认 `cn`）。
+
+#### 最新版本的多源定位顺序
+
+当使用 `--device` 下载、查看分区或提取镜像时，工具按以下顺序定位**可验证的官方全量包**，并在结果面板中明确告诉你**最终采用的版本号、链接来源与补查结论**：
+
+1. **实时社区索引优先**：从公开社区索引（欧加 `oplusrom`、小米 `miui-updates-tracker`）拉取收录链接，按版本号数值大小比较（而非字符串字典序）并优先匹配请求地区。欧加索引拉取依次尝试 GitHub Raw → jsDelivr CDN → GitHub Contents API，并使用操作系统根证书库进行 TLS 证书校验。
+2. **回退内置官方快照并自动向官方接口补查**：当实时索引超时、不可达或未收录目标机型时，自动回退到内置快照 `data/latest_snapshot.json`（收录 298 款热门国行机型：欧加 139 款、小米/红米 159 款）及本机此前验证成功的缓存快照。随后**自动以快照基准版本向厂商官方 OTA 接口补查是否有更高版本**：
+   - 补查到可验证的更高版本 → **自动改用更新版本**；
+   - 未返回更高版本（或普通升级通道返回 `2004` 表示当前通道无更高更新）→ **保留快照版本，绝不降级**，并在输出面板中如实写明补查结论。
+3. **快照也未收录时的直查兜底**：若快照同样未收录该机型，则以公开初始基准版本串查询厂商官方 OTA 接口尝试定位当前可推送版本。
+
+相关控制开关：
+
+| 开关 | 适用命令 | 作用 |
+|---|---|---|
+| `--no-index` | `download` / `parts` / `extract` | 跳过实时社区索引，直接使用内置/本地缓存快照与官方接口定位 |
+| `--no-official-refresh` | `download` / `extract` | 快照兜底时不再向官方 OTA 接口自动补查更新版本 |
+| `--brand` / `-b` | `download` / `parts` / `extract` | 候选机型品牌过滤 |
+| `--region` | `download` / `parts` / `extract` | 版本地区过滤（默认 `cn`） |
+
+内置机型对照目录可通过 `scripts/build_catalog.py` 离线幂等重建；最新包快照可通过 `scripts/build_latest_snapshot.py` 联网重新采集核验（详见 [开发与数据维护](#开发与数据维护)）。
+
+### ota query 查询升级全量包
+
+`ota query` 向厂商官方免登录接口查询“从指定当前内部版本升级，下一版推送哪个公开稳定版全量包”，适合追踪特定基线的升级路径、海外地区或运营商通道。
+
+```bash
+# 小米 / Redmi（--version 为当前 MIUI / HyperOS 版本串，Android 版本自动推断）
+ota query --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM
+
+# 欧加系（--version 必须为设备内部 OTA 版本串）
+ota query --brand realme --model RMX3706 --region cn --version "RMX3706_11.A.36_0360_202305152136"
+ota query --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45_0450_202503211524" --json
+```
+
+| 参数 | 简写 | 默认值 / 必填 | 说明 |
+|---|---|---|---|
+| `--brand` | `-b` | **必填** | `oppo` / `oneplus` / `realme` / `xiaomi` / `redmi` |
+| `--model` | `-m` | **必填** | 型号代码或代号（欧加如 `PJX110`、`RMX3706`；小米如 `houji`） |
+| `--version` | `-v` | **必填** | 当前设备 OTA 版本串（格式要求见下方注意事项） |
+| `--region` | `-r` | `cn` | 地区：小米 `cn`/`global`/`eea`/`in` 等；欧加 `cn`/`cn_cmcc`/`in`/`global`/`sg`/`eu`（`in`、`global` 可用性较高，`sg`、`eu` 视机型与运营商而定） |
+| `--branch` | — | `stable` | 升级分支（公开稳定版） |
+| `--android` | — | 自动推断 | Android 大版本号（小米一般可省略；欧加可按需指定） |
+| `--carrier` | — | — | 运营商/NV 标识（欧加 `nvCarrier` 覆盖，如 `00011011`） |
+| `--refresh` | — | 关 | 忽略本地查询缓存强制重新请求 |
+| `--no-cache` | — | 关 | 不读取本地查询缓存 |
+
+**注意事项与兼容说明**：
+
+- **欧加 `-v` 与设置页版本号不同**：欧加接口要求传**系统内部 OTA 版本串**（对应属性 `ro.build.version.ota`，格式如 `PJX110_11.A.38_0380_202409241710`），可在已连接电脑并开启 USB 调试的手机上执行 `adb shell getprop ro.build.version.ota` 获取。直接传设置界面显示的 `14.0.1.790(CN01)` 可能被服务端拒绝并返回 `responseCode=500`。
+- **“下一跳”而非任意版本**：接口返回的是从 `-v` 出发的下一版升级包；跨大版本指定包请使用 `--list-versions` 或官方链接。部分手动尝鲜/特定通道包不在普通升级通道中，官方接口返回 `2004` 代表当前查询通道下无更新包。
+- **欧加各区域元数据补全**：默认开启 `enrich_package_metadata` 时，小米等通道会通过 HTTP Range 读取包内 `metadata` 补全安全补丁日期与发布时间（可在配置中关闭）。
+- **兼容别名**：`ota search` 保留为 `ota query` 的隐藏兼容别名（参数与行为完全一致，不在 `ota --help` 列表中显示），供已有脚本平滑过渡；新调用建议统一使用 `ota query`。
+
+### ota resolve 解析链接
+
+将官方 `downloadCheck` 动态链接解析为 CDN 下载直链并读取有效期，**只发探测请求，绝不下载文件内容**。仅支持参数 `link`（位置参数，必填）与通用开关 `--json`。
+
+```bash
+ota resolve "<downloadCheck 链接或官方 CDN 直链>"
+ota resolve "<downloadCheck 链接或官方 CDN 直链>" --json
+```
+
+- **欧加系**：对 `downloadCheck` 链接执行携带公开协议头的请求，跟随 302 跳转获取 CDN 直链并解析 `Expires` 有效期；对 `*.allawnfs.com`、`*.allawnofs.com` 等官方 CDN 直链直接处理。
+- **小米 / Redmi**：处理 `*.miui.com` 官方直链，返回主链接 `superota` 与备用镜像 `ultimateota`、`cdnorg`；其链接中的 `t` 参数为签名时间戳而非过期时间，因此返回 `expires_at: null`。
+- 未知域名或非官方链接会被拒绝并返回退出码 `1`（错误码 `invalid_query`）。
+
+### ota download 整包下载与版本列表
+
+多段并发下载官方全量包、断点续传、备用镜像切换与哈希校验；同时承载只读列版本功能 `--list-versions`。
+
+#### 参数表
+
+| 参数 | 简写 | 默认值 | 说明 |
+|---|---|---|---|
+| `target`（位置参数，可选） | — | — | 官方 `downloadCheck` 链接或 CDN `.zip` 直链（与 `--device`、`--package-id` 三选一） |
+| `--package-id` | — | — | 使用最近一次 `ota query` 返回的 package id |
+| `--device` | `-d` | — | 按机型名称自动定位最新全量包（详见 [`--device` 专节](#机型名参数-device-使用详解)） |
+| `--brand` | `-b` | — | 配合 `--device` 时的候选品牌过滤 |
+| `--region` | — | `cn` | 地区过滤（配合 `--device` / `--list-versions`） |
+| `--yes` | `-y` | 关 | 自动确认 `--device` 模糊匹配的首选机型，不交互询问 |
+| `--no-index` | — | 关 | 跳过实时社区索引，直接使用快照与官方接口补查 |
+| `--no-official-refresh` | — | 关 | 快照兜底时不向官方 OTA 接口自动补查更新版 |
+| `--list-versions` | — | 关 | **只读模式**：只列出该机型收录的版本与官方链接后退出，不下载文件 |
+| `--limit` | `-n` | `20` | **仅配合 `--list-versions`**：最多列出多少个版本；传 `0` 表示全部列出（负数报错） |
+| `--save-links` | — | — | **仅配合 `--list-versions`**：将全部版本号与完整未折行链接导出到指定文本文件 |
+| `--extract` | — | — | 整包下载完成后从本地 zip 顺便提取指定分区（逗号分隔，如 `boot,init_boot`），输出到默认提取目录 `extracted/`（或配置 `[extract].output_dir`），不额外消耗网络流量 |
+| `--output-dir` | `-o` | `downloads/` | 整包下载保存目录（默认取配置 `[paths].downloads_dir`） |
+| `--md5` | — | — | 期望的整包 MD5，下载后自动比对 |
+| `--sha256` | — | — | 期望的整包 SHA256，下载后自动比对 |
+| `--segments` | — | 配置默认 `4` | 并发下载分段数（部分 CDN 单连接限速时可调至 `16`~`40`） |
+| `--probe` | — | 关 | 只解析并探测文件大小与断点续传支持情况，不下载 |
+| `--original-name` | — | 关 | 保留源文件名（不使用默认友好命名 `英文设备名 (代号)_版本_地区.zip`） |
+| `--mirror` | — | — | 备用镜像 URL，**可重复指定多次**，主链接失败时自动切换 |
+| `--json` | — | 关 | 以 JSON 格式输出结果 |
+
+#### 关于 `--list-versions` 的收录范围说明
+
+`--list-versions` 是**只读聚合查询**，结果来自社区公开索引与本地快照/缓存的并集（欧加链接支持 `downloadCheck` 与无过期签名的官方 `allawn*` `.zip` 直链两种格式）：
+
+- **收录不等于厂商全部历史**：厂商官方 OTA 接口本身不提供“列出全部历史版本”的接口。欧加系列出的数量取决于社区索引（如 `oplusrom`）与内置快照收录了多少个版本文件；未被收录的早期版本不会凭空出现。
+- **小米/Redmi 列表特点**：实时社区索引 `miui-updates-tracker` 的 `latest.yml` 按设计仅收录各区域**当前最新版**，因此小米机型的 `--list-versions` 通常只返回最新一条（命令备注中会明确提示这一点）。
+- **导出文件格式**：`--save-links` 生成的 UTF-8 文本以 `#` 开头写说明注释，每个条目以 `序号. 版本号` 标识，下一行紧跟完整 URL（条目之间空行分隔），方便直接阅读与复制。
+
+### ota verify 校验文件哈希
+
+对本地任意文件计算哈希并与期望值比对。支持位置参数 `file`（必填），以及 `--md5`、`--sha256`（至少传一个才做比对；都不传时仅计算并输出文件哈希）。
+
+```bash
+ota verify "./downloads/example.zip" --md5 "<期望MD5>"
+ota verify "./downloads/example.zip" --sha256 "<期望SHA256>"
+```
+
+### ota parts 查看分区列表
+
+列出全量包 payload 中各分区的大小、操作类型、SHA256 与是否支持全量抽取（含增量操作的分区会被标记为不可抽取）。
+
+```bash
+ota parts "<downloadCheck 链接或官方 zip 直链>"
+ota parts "./downloads/example.zip"
+ota parts --device "一加Ace3Pro"
+ota parts --package-id <package_id>
+```
+
+参数：`source`（位置参数，本地 zip 或官方链接，可选），以及 `--package-id`、`--device/-d`、`--brand/-b`、`--region`（默认 `cn`，无 `-r` 短写）、`--yes/-y`、`--no-index`、`--json`。数据来源须满足“三选一”。
+
+### ota extract 提取分区镜像
+
+从全量包 payload 中提取指定分区镜像并输出为 `img` 文件，自动执行分区级 SHA256 校验（兼容 ZIP64）。远程链接只通过 HTTP Range 拉取目标分区数据块；本地 zip 则纯本地解包。**本工具仅输出镜像文件，不提供刷机、解锁或引导教程。**
+
+```bash
+# 远程按需提取（不下整包）
+ota extract "<downloadCheck 链接或官方 zip 直链>" -p boot,init_boot -o ./extracted
+
+# 按机型名定位最新版提取
+ota extract --device "一加Ace3Pro" -p boot -o ./extracted
+
+# 提取全部可抽取的全量分区（自动跳过含增量操作的分区）
+ota extract "./downloads/example.zip" --all -o ./extracted
+```
+
+| 参数 | 简写 | 默认值 | 说明 |
+|---|---|---|---|
+| `source`（位置参数，可选） | — | — | 本地 zip 路径或官方链接（与 `--device`、`--package-id` 三选一） |
+| `--partitions` | `-p` | — | 逗号分隔的分区名，如 `boot,init_boot`（与 `--all` 至少传一个） |
+| `--all` | — | 关 | 抽取全部分区（自动跳过含增量操作的分区） |
+| `--output-dir` | `-o` | `extracted/` | 分区镜像输出目录 |
+| `--force` | — | 关 | 当目标文件已存在且哈希不一致时强制覆盖 |
+| `--package-id` | — | — | 使用最近一次 `ota query` 结果中的 package id |
+| `--device` | `-d` | — | 按机型名称自动定位最新全量包 |
+| `--brand` | `-b` | — | 配合 `--device` 时的品牌过滤 |
+| `--region` | — | `cn` | 地区过滤（无 `-r` 短写） |
+| `--yes` | `-y` | 关 | 自动确认模糊匹配首选机型 |
+| `--no-index` | — | 关 | 跳过实时社区索引 |
+| `--no-official-refresh` | — | 关 | 快照兜底时不自动向官方接口补查 |
+
+### 其他辅助命令
+
+| 命令 | 作用 | 常用选项与示例 |
+|---|---|---|
+| `ota brands` | 列出已注册的品牌适配器与能力（`--json` 输出详情） | `ota brands` |
+| `ota doctor` | 环境自检：Python 虚拟环境、缓存相关环境变量、运行与配置目录、磁盘剩余空间、适配器注册状态（只读） | `ota doctor` / `ota doctor --json` |
+| `ota cache` | 查看查询缓存统计 | `ota cache`；清空缓存加 `--clear` |
+| `ota history` | 查看或清空本地 SQLite（`var/ota.db`）中的查询/解析/下载历史（仅保存脱敏后 URL） | `ota history -n 10`；`--kind query/resolve/download` 过滤类型；`--clear` 清空 |
+| `ota config` | 打印当前生效的配置（默认值 + `config/config.toml`）与解析后的路径 | `ota config --json` |
+
+## 配置与运行数据
+
+OtaAtlas **零配置即可运行**。默认的可写目录与文件如下（均相对于运行根目录解析）：
+
+| 路径 | 用途 |
+|---|---|
+| `downloads/` | 下载的整包默认保存目录（可用 `-o` 或配置修改） |
+| `extracted/` | 提取的分区镜像默认保存目录（可用 `-o` 或配置修改） |
+| `var/ota.db` | 本地 SQLite 数据库，保存查询缓存、历史记录与已验证快照缓存（写入前自动脱敏） |
+| `logs/ota.log` | 本地运行日志（默认按 5 MB 轮转、保留 14 天） |
+
+### 运行根目录与自定义配置文件
+
+运行根目录默认自动探测（优先包含 `pyproject.toml` 的项目根目录，否则为当前工作目录），也可通过环境变量 `OTA_ATLAS_HOME` 指向任意目录（适合多实例隔离或便携部署）。
+
+如需修改超时、并发数、限速间隔、命名模板等高级配置，可将模板复制为 `config/config.toml`（该文件已被 `.gitignore` 忽略，不会进入 Git）：
 
 ```powershell
-# Windows PowerShell
+# Windows（PowerShell）
+New-Item -ItemType Directory -Force config
 Copy-Item config.example.toml config\config.toml
 ```
 
 ```bash
 # macOS / Linux
+mkdir -p config
 cp config.example.toml config/config.toml
 ```
 
-本地配置文件 `config/config.toml` 已被 `.gitignore` 忽略，不会被 Git 跟踪。常用配置项示例（完整字段见 `config.example.toml`）：
+<details>
+<summary>点击展开查看完整配置项示例（config.toml）</summary>
+
+完整字段与默认值以仓库中的 `config.example.toml` 为准：
 
 ```toml
 [http]
 timeout_connect = 10.0
 timeout_read = 40.0
-api_min_interval = 3.0       # 同一主机查询最小间隔（秒）
-resolve_min_interval = 1.0
+api_min_interval = 3.0        # 同一主机接口请求最小间隔（秒）
+resolve_min_interval = 1.0    # 链接解析请求最小间隔（秒）
+jitter = 0.3
 max_retries = 3
+backoff_base = 1.5
 http2 = false
 user_agent = "OtaAtlas/0.1"
 
+[cache]
+query_ttl_seconds = 21600     # 查询缓存有效期（6 小时）
+negative_ttl_seconds = 300    # 无更新结果的缓存时间
+history_retention_days = 90
+
 [query]
-enrich_package_metadata = true   # 通过 HTTP Range 读取包内 metadata 补全安全补丁日期
+enrich_package_metadata = true  # 通过 HTTP Range 读取 zip metadata 补全补丁日期
 
 [download]
-segments = 4                     # 默认并发连接数
-chunk_size = 8388608             # 分段大小：8 MiB
+segments = 4
+chunk_size = 8388608          # 分段大小（8 MiB）
+retries = 3
 verify = true
-naming = "friendly"              # friendly 或 original
+naming = "friendly"           # friendly 或 original
 naming_template = "{device} ({codename})_{version}_{region}"
-naming_fallback = "original"
+naming_fallback = "original"  # 命名信息缺失、超长或冲突时回退为原始文件名
+
+[extract]
+output_dir = "extracted"
+
+[logging]
+level = "INFO"
+rotation = "5 MB"
+retention_days = 14
 
 [paths]
 downloads_dir = "downloads"
@@ -106,202 +524,72 @@ logs_dir = "logs"
 config_file = "config/config.toml"
 ```
 
+</details>
+
 ### 环境变量
 
 | 变量 | 作用 | 默认值 |
 |---|---|---|
-| `OTA_ATLAS_HOME` | 覆盖可写运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 等运行时数据；若该目录下显式放置了非空 `data/` 则优先作为机型库数据源） | 自动探测（包含 `pyproject.toml` 的项目根目录，否则为当前工作目录） |
-| `OTA_DEBUG` | 设为 `1` 时，CLI 遇到未预期异常会输出完整异常堆栈 | 未设置（默认输出简洁错误信息与提示） |
+| `OTA_ATLAS_HOME` | 指定可写运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 等运行时数据；若该目录下放置了包含有效数据的 `data/` 目录，则优先作为机型库与快照数据源） | 自动探测（项目根目录或当前工作目录） |
+| `OTA_DEBUG` | 设为 `1` 时，CLI 遇到未预期异常会输出完整异常堆栈（默认仅输出简洁错误与提示） | 未设置 |
 | `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` | 网络代理设置（底层 `httpx.Client(trust_env=True)` 自动读取） | 系统环境变量 |
-| `OTA_ATLAS_OPLUS_INDEX_REPO` / `OTA_ATLAS_OPLUS_INDEX_BRANCH` | `--device` 欧加实时社区索引的 GitHub 仓库与分支（当原仓库迁移或分叉维护时可指向镜像仓库） | `chlink2025/oplusrom` / `main` |
+| `OTA_ATLAS_OPLUS_INDEX_REPO` / `OTA_ATLAS_OPLUS_INDEX_BRANCH` | `--device` 欧加实时社区索引的 GitHub 仓库与分支（社区原仓库迁移或维护镜像分叉时可指向新地址） | `chlink2025/oplusrom` / `main` |
 | `OTA_ATLAS_XIAOMI_INDEX_REPO` / `OTA_ATLAS_XIAOMI_INDEX_BRANCH` | `--device` 小米实时社区索引的 GitHub 仓库与分支 | `XiaomiFirmwareUpdater/miui-updates-tracker` / `master` |
 
-内置只读机型数据（`data/catalog` 与 `data/xiaomi_devices.json`）默认从项目自带的数据目录读取，与 `OTA_ATLAS_HOME` 指向的可写运行目录解耦；仅当 `OTA_ATLAS_HOME` 下存在包含有效数据的 `data/` 目录时才优先使用其中的覆盖数据。同时程序支持 `OTA_DEBUG`、`HTTP_PROXY` 等通用环境变量。
+内置只读机型目录（`data/catalog/`、`data/xiaomi_devices.json`）与快照默认从程序包自带的数据目录读取，与 `OTA_ATLAS_HOME` 指向的可写目录解耦。
 
-根目录的 `.env.example` 列出了环境变量模板。程序通过 `os.environ` 直接读取环境变量，不自动解析 `.env` 文件；可通过 shell、IDE 或 `direnv` 等工具将变量加载到进程环境中。
+根目录 `.env.example` 仅列出环境变量参考模板。程序通过 `os.environ` 直接读取环境变量，**不会自动加载 `.env` 文件**；如需使用 `.env`，请通过 shell、`direnv` 或 IDE 运行配置将其注入进程环境。
 
-## CLI 使用说明
-
-以下示例中的命令均可加 `--json` 输出结构化 JSON，便于脚本或第三方界面集成（JSON 契约详见 `docs/client-contract.md`）。
-
-### 1. 品牌列表与离线机型目录（不访问网络）
+## 开发与数据维护
 
 ```bash
-ota brands
-ota devices --search "Ace 3 Pro"
-ota devices oneplus --search "一加" --limit 10
-```
-
-### 2. 按机型名自动定位最新全量包（`--device`）
-
-如果只知道手机的市场名称或型号，不知道内部版本串，也不想手动找官方下载链接，可以直接在 `download`、`extract`、`parts` 中使用 `--device`（简写 `-d`），与位置参数链接、`--package-id` **三选一**互斥使用。
-
-```bash
-# 1. 模糊输入机型名，自动定位最新全量包并下载到 ./downloads
-ota download --device "一加Ace3Pro"
-
-# 2. 不知道确切怎么打，模糊搜索（大小写、空格、中英文品牌写法不敏感）
-#    终端交互模式下会列出匹配到的标准机型名称供你确认
-ota download --device "一加ace7pro"
-
-# 3. 只想要 boot.img / init_boot.img，不想下载 9GB 整包：
-#    远程按需只拉取所需分区数据块，直接在本地生成指定 img
-ota extract --device "一加Ace3Pro" -p boot,init_boot -o ./extracted
-
-# 4. 既要把整包下载保存到本地，又顺便提取指定分区（从本地 zip 提取，不额外消耗流量）
-ota download --device "小米18" --extract boot,init_boot
-
-# 5. 查看该机型收录了哪些版本（只读列出官方链接，绝不触发下载）
-ota download --device "一加 Ace 3 Pro" --list-versions
-
-# 6. 查看分区列表 / 脚本自动化（--yes 跳过交互确认）
-ota parts --device "PJX110"
-ota download --device "红米K90" --yes --json
-```
-
-#### 机型名匹配与二次确认规则
-
-- **支持的模糊形式**：`一加Ace3Pro`、`一加 ace3pro`、`1+ Ace3 Pro`、`1加ace3pro`、`OnePlus Ace 3 Pro`、型号代码 `PJX110`、内部代号（小米如 `venice`）等写法均可识别，不区分大小写、空格、连字符与全半角。
-- **何时需要二次确认**：
-  - **唯一精确命中**（归一化后与标准名、别名、型号代码完全一致）：直接展示标准机型信息并继续执行，无需手敲确认；
-  - **模糊匹配（非精确）或同时命中多个并列标准机型**（例如国行/海外同名不同型号）：交互式终端会列出带序号的标准机型列表供你选择（输入 `q` 取消）；脚本/管道等非交互环境或 `--json` 模式下不会挂起等待输入，而是返回**退出码 1** 并在错误信息 / `details.candidates` 中列出候选标准机型，确认目标后加 `--yes` 自动选择首选，或直接输入更精确的机型名称。
-  - `--list-versions` 属于只读查询，始终跳过二次确认且不下载任何文件。
-
-#### 最新版本的定位顺序（档位 B）
-
-`--device` 按以下顺序自动定位并**验证官方包归属与可用性**（欧加读取远程 zip 内 `metadata` 核对机型与版本，小米核对官方域名与版本路径并做 Range 探测），每次执行都会在输出面板中明确告诉你**最终下载/提取的是哪个版本、来自哪里**：
-
-1. **实时社区索引优先**：从公开社区索引（欧加 `oplusrom`、小米 `miui-updates-tracker`）拉取收录的版本，按数值比较版本号（而非字符串字典序）并优先匹配请求地区（默认 `--region cn` 国行）。欧加索引拉取依次尝试 GitHub Raw → jsDelivr CDN → GitHub Contents API，并使用操作系统根证书库进行严格证书校验（兼容 Windows 本地网络加速工具）。
-2. **失败/超时自动退回内置官方快照 + 官方接口自动补查**：当实时社区索引不可达、超时或未收录时，自动回退到内置 `data/latest_snapshot.json` 及本机此前验证成功的缓存快照；随后**自动使用快照中的基准版本向厂商官方 OTA 接口补查是否有更高版本**（欧加沿内部 OTA 版本串链式追踪）：
-   - 补查到可验证的更高版本 → **自动改用更新版本**，并标明来源为“内置快照 + 官方接口补查更新”；
-   - 补查未返回更高版本（或官方普通通道返回 `2004` 无更新，例如部分尝鲜手动包不在普通推送通道）→ **保留快照版本，绝不降级**，并在面板中如实输出补查结论和最终采用的版本号。
-3. **快照也未收录时的兜底**：直接以公开初始基准串查询厂商官方 OTA 接口尝试定位最新包。
-
-相关开关：`--no-index`（跳过实时社区索引直接使用快照与官方接口）、`--no-official-refresh`（快照兜底时不做官方补查）、`--brand`（同名候选按品牌过滤）、`--region`（地区过滤，默认 `cn`）。
-
-需要历史版本时，通过 `--list-versions` 复制对应版本的官方链接，再传给 `ota download <链接>` 或 `ota extract <链接> -p ...` 即可。工具刻意不提供“按模糊历史版本名自动搜索下载”，避免与官方直链下载功能重叠、引入不确定的版本匹配错误。
-
-### 3. 查询官方稳定版全量包
-
-`query` 用于向厂商官方接口查询“从指定当前版本升级，下一版推送哪个全量包”，适合追踪特定基线版本升级路径、海外地区或运营商通道。其中 `-b/--brand`、`-m/--model` 与 `-v/--version` 均为必填参数（`[required]`），遗漏时命令行会直接提示缺少必填选项。
-
-> 命令分工速览：只想确认手机型号代号用 `ota devices`；只想按机型名直接下载最新包或提取镜像用 `ota download/extract --device <机型名>`；需要指定当前内部版本串追踪“下一跳升级包”或查询海外分区时用 `ota query`。
-
-```bash
-# 小米 / Redmi 示例
-ota query --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM
-ota query --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM --json
-
-# 欧加系示例（-v / --version 需传入设备内部 OTA 版本串）
-ota query --brand realme --model RMX3706 --region cn --version "RMX3706_11.A.36_0360_202305152136"
-ota query --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45_0450_202503211524" --json
-```
-
-兼容说明：`search` 保留为 `query` 的隐藏兼容别名（参数与行为完全一致，不在 `ota --help` 命令列表中展示），已有使用 `ota search ...` 的脚本可继续正常运行；新用法建议统一使用 `query`。
-
-欧加接口的 `-v`（`--version`）参数需要填写**系统内部 OTA 版本串**（对应设备属性 `ro.build.version.ota`，可通过 `adb shell getprop ro.build.version.ota` 获取，格式如 `PJX110_11.A.38_0380_202409241710`）；传入设置界面显示的版本号（如 `14.0.1.790(CN01)`）可能被服务端拒绝并返回 `responseCode=500`。另外，欧加接口按“下一个版本”返回升级包，若需获取跨大版本的特定全量包，可直接使用官方 `downloadCheck` 链接解析或下载。
-
-### 4. 解析 downloadCheck 链接或官方直链（不下载）
-
-```bash
-ota resolve "<downloadCheck 链接或 CDN 直链>"
-ota resolve "<downloadCheck 链接或 CDN 直链>" --json
-```
-
-### 5. 下载与校验
-
-```bash
-# 仅探测文件大小与 Range 支持情况，不下载
-ota download "<官方链接>" --probe
-
-# 使用最近一次查询返回的 package id 下载到 ./downloads
-ota download --package-id <package_id> -o ./downloads
-
-# 指定备用镜像与 MD5 校验下载，保留原始文件名
-ota download "<官方链接>" --mirror "<官方备用镜像直链>" --md5 "<期望MD5>" -o ./downloads --original-name
-
-# 提高并发分段数以适配单连接限速的 CDN
-ota download "<官方链接>" --segments 40 -o ./downloads
-
-# 单独校验本地文件（省略 --md5 / --sha256 时仅计算并输出哈希）
-ota verify "./downloads/example.zip" --md5 "<期望MD5>"
-ota verify "./downloads/example.zip" --sha256 "<期望SHA256>"
-```
-
-下载相关说明：
-
-- `--segments N` 指定并发 TCP 连接数（默认 `4`）。部分 CDN 对单连接限速时，适当提高并发数（如 `16`~`40`）可提升吞吐；若出现连接超时或限流，可降低并发数，重跑相同命令即可断点续传。
-- 布尔开关选项（如 `--json`、`--probe`、`--force`、`--original-name`、`--refresh`、`--all`）均为纯开关参数，直接指定选项名即可生效，无需附加布尔取值。
-
-### 6. 查看与抽取 payload 分区（远程按需拉取，无需下载整包）
-
-```bash
-# 查看分区列表（仅读取远端包元数据与 manifest）
-ota parts "<downloadCheck 链接或 zip 直链>"
-
-# 按需抽取指定分区
-ota extract "<downloadCheck 链接或 zip 直链>" --partitions boot,init_boot -o ./extracted
-
-# 结合最近一次查询的 package id 抽取分区
-ota parts --package-id <package_id>
-ota extract --package-id <package_id> --all -o ./extracted
-```
-
-### 7. 本地状态与环境诊断
-
-```bash
-ota doctor                # 检查运行目录、Python 环境与适配器注册状态
-ota cache                 # 查看查询缓存统计（加 --clear 清空）
-ota history --limit 10    # 查看最近的本地查询与操作记录
-ota config --json         # 输出当前生效的配置与路径
-```
-
-## 开发与测试
-
-```bash
-# 运行离线测试套件（全部使用 mock 数据，不访问真实 OTA 接口）
+# 1. 运行离线测试套件（全部使用 mock 数据，不访问真实 OTA 接口）
 python -m pytest
 
-# 代码风格检查
+# 2. 代码风格检查
 python -m ruff check src tests scripts
 
-# 离线幂等重建内置机型目录（纯标准库，读取 data/sources 快照）
+# 3. 离线幂等重建内置机型目录（纯标准库，读取 data/sources 中的公开来源快照）
 python scripts/build_catalog.py
 
-# （可选，需联网）重新采集并核验内置最新全量包快照 data/latest_snapshot.json
+# 4. （可选，需联网）重新采集并核验内置最新全量包快照 data/latest_snapshot.json
+# 支持断点续跑与耗时预算控制，参数详见 --help
 python scripts/build_latest_snapshot.py --help
 ```
 
-`scripts/live_download_test.py` 是一个**手动联网的大文件下载与断点续传测试脚本**（默认查询小米 `houji` CN 包并测试中断恢复）。该脚本在独立的隔离目录 `var/live_dl_test_*` 下运行并在结束时自动清理临时数据，仅在需要联网验证下载器行为时手动执行。
+`scripts/live_download_test.py` 是一个**手动联网的大文件下载与断点续传验证脚本**（默认查询小米 `houji` 国行包并测试中途中断恢复）。该脚本在独立的隔离目录 `var/live_dl_test_*` 下运行并在结束时自动清理临时数据，仅在需要真实联网验证下载器行为时手动执行。
 
-## 目录结构
+<details>
+<summary>点击展开查看项目目录结构</summary>
 
 ```text
 OtaAtlas/
 ├─ pyproject.toml              # 包元数据、依赖与命令行入口配置
 ├─ requirements.txt            # 运行依赖
-├─ requirements-dev.txt        # 测试 / lint 依赖
+├─ requirements-dev.txt        # 测试与 lint 依赖
 ├─ config.example.toml         # 配置模板（复制为 config/config.toml 后生效）
 ├─ .env.example                # 环境变量参考模板
 ├─ src/
 │  └─ ota_atlas/
-│     ├─ cli/main.py           # Typer CLI（query/search/resolve/download/verify/parts/extract 等）
-│     ├─ core/                 # 数据模型、注册表、机型目录、最新包定位（latest.py）、查询/解析/命名服务
-│     ├─ adapters/             # oplus（OPPO/一加/realme）与 xiaomi（Xiaomi/Redmi）适配器
-│     ├─ download/             # 分段并发下载、断点续传、镜像切换与哈希校验
-│     ├─ infra/                # 配置、HTTP 传输、限速、SQLite 缓存 Store、日志脱敏、远程 zip 读取
-│     └─ payload/              # payload manifest 解析与本地/远程分区抽取
-├─ data/                       # 公开机型目录 JSON、内置已核验最新全量包快照与公开来源快照
-├─ docs/                       # 协议说明与客户端接入契约
-├─ scripts/                    # 目录构建脚本与手动联网测试脚本
-└─ tests/                      # 离线单元测试与合成测试夹具
+│     ├─ cli/main.py           # Typer CLI（devices / query / resolve / download / verify / parts / extract 等）
+│     ├─ core/                # 数据模型、机型目录、最新包多源定位（latest.py）、查询/解析/命名服务
+│     ├─ adapters/            # oplus（OPPO/一加/realme）与 xiaomi（Xiaomi/Redmi）适配器
+│     ├─ download/            # 分段并发下载、断点续传、镜像切换与哈希校验
+│     ├─ infra/               # 配置、HTTP 传输、限速、SQLite Store、日志脱敏、远程 zip 读取
+│     └─ payload/             # payload manifest 解析与本地/远程分区提取
+├─ data/                      # 公开机型目录、内置已核验最新全量包快照与公开来源快照
+├─ docs/                      # 协议说明与客户端接入契约
+├─ scripts/                   # 机型目录/快照构建脚本与手动联网测试脚本
+└─ tests/                     # 离线单元测试与合成测试夹具
 ```
+
+</details>
 
 ## 隐私与安全设计
 
 - **不采集真实设备标识**：欧加 `/update/v6` 请求头中的 `deviceId` 为每次请求随机生成的 64 位匿名标识，请求体 `deviceId` 为全零值；不读取或发送 IMEI、序列号、MAC、DUID 等设备标识。
 - **公开协议常量**：代码中的加密公钥与请求常量均来自厂商公开客户端或公开协议实现，用于访问公开免登录接口，不涉及任何用户私密账号凭据（协议细节见 `docs/protocol-notes.md`）。
-- **日志与存储脱敏**：`src/ota_atlas/infra/redact.py` 在写入日志前替换 `sign`、`Signature`、`token`、`s`、`t` 等 URL 参数值与 `Authorization` 请求头；`ota resolve` 的历史记录仅保存脱敏后的 URL。本地 `var/ota.db` 与 `logs/ota.log` 默认保存在运行目录内并已被 Git 忽略；对外分享日志文件前建议先确认内容已脱敏。
+- **日志与存储脱敏**：`src/ota_atlas/infra/redact.py` 在写入日志前替换 `sign`、`Signature`、`token`、`s`、`t` 等 URL 参数值与 `Authorization` 请求头；`ota resolve` 的历史记录仅保存脱敏后的 URL。本地 `var/ota.db` 与 `logs/ota.log` 默认保存在运行目录内并已被 Git 忽略；如需对外分享本地日志文件，建议先确认其内容。
 - **测试数据合成**：`tests/fixtures/` 下的测试数据均为合成数据（下载路径、哈希、`TraceId` 与签名字段均为占位符），不包含真实抓包参数。
 
 安全漏洞反馈渠道与详细安全边界说明见 [SECURITY.md](SECURITY.md)。
