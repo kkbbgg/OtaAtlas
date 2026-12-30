@@ -257,13 +257,13 @@ ota devices oneplus --search "一加" --limit 10
 ota devices xiaomi --search "K90" --region cn
 ```
 
-| 参数 | 简写 | 默认值 | 说明 |
-|---|---|---|---|
-| `brand`（位置参数，可选） | — | 全部品牌 | 限定品牌：`oppo` / `oneplus` / `realme` / `xiaomi` / `redmi` |
-| `--search` | `-s` | — | 按代号、英文名、中文名或别名搜索（支持空格分词） |
-| `--region` | `-r` | — | 按地区过滤（目录中未标注地区的条目保留） |
-| `--series` | — | — | 按产品系列过滤，例如 `Ace`、`Find X`、`GT` |
-| `--limit` | `-n` | — | 最多显示条数 |
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `brand`（位置参数，可选） | 全部品牌 | 限定品牌：`oppo` / `oneplus` / `realme` / `xiaomi` / `redmi` |
+| `--search` / `-s` | — | 按代号、英文名、中文名或别名搜索（支持空格分词） |
+| `--region` / `-r` | — | 按地区过滤（目录中未标注地区的条目保留） |
+| `--series` | — | 按产品系列过滤，例如 `Ace`、`Find X`、`GT` |
+| `--limit` / `-n` | — | 最多显示条数 |
 
 ### 机型名参数 device 使用详解
 
@@ -316,17 +316,17 @@ ota query --brand realme --model RMX3706 --region cn --version "RMX3706_11.A.36_
 ota query --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45_0450_202503211524" --json
 ```
 
-| 参数 | 简写 | 默认值 / 必填 | 说明 |
-|---|---|---|---|
-| `--brand` | `-b` | **必填** | `oppo` / `oneplus` / `realme` / `xiaomi` / `redmi` |
-| `--model` | `-m` | **必填** | 型号代码或代号（欧加如 `PJX110`、`RMX3706`；小米如 `houji`） |
-| `--version` | `-v` | **必填** | 当前设备 OTA 版本串（格式要求见下方注意事项） |
-| `--region` | `-r` | `cn` | 地区：小米 `cn`/`global`/`eea`/`in` 等；欧加 `cn`/`cn_cmcc`/`in`/`global`/`sg`/`eu`（`in`、`global` 可用性较高，`sg`、`eu` 视机型与运营商而定） |
-| `--branch` | — | `stable` | 升级分支（公开稳定版） |
-| `--android` | — | 自动推断 | Android 大版本号（小米一般可省略；欧加可按需指定） |
-| `--carrier` | — | — | 运营商/NV 标识（欧加 `nvCarrier` 覆盖，如 `00011011`） |
-| `--refresh` | — | 关 | 忽略本地查询缓存强制重新请求 |
-| `--no-cache` | — | 关 | 不读取本地查询缓存 |
+| 参数 | 默认值 / 必填 | 说明 |
+|---|---|---|
+| `--brand` / `-b` | **必填** | `oppo` / `oneplus` / `realme` / `xiaomi` / `redmi` |
+| `--model` / `-m` | **必填** | 型号代码或代号（欧加如 `PJX110`、`RMX3706`；小米如 `houji`） |
+| `--version` / `-v` | **必填** | 当前设备 OTA 版本串（格式要求见下方注意事项） |
+| `--region` / `-r` | `cn` | 地区：小米 `cn`/`global`/`eea`/`in` 等；欧加 `cn`/`cn_cmcc`/`in`/`global`/`sg`/`eu`（`in`、`global` 可用性较高，`sg`、`eu` 视机型与运营商而定） |
+| `--branch` | `stable` | 升级分支（公开稳定版） |
+| `--android` | 自动推断 | Android 大版本号（小米一般可省略；欧加可按需指定） |
+| `--carrier` | — | 运营商/NV 标识（欧加 `nvCarrier` 覆盖，如 `00011011`） |
+| `--refresh` | 关 | 忽略本地查询缓存强制重新请求 |
+| `--no-cache` | 关 | 不读取本地查询缓存 |
 
 **注意事项与兼容说明**：
 
@@ -355,28 +355,28 @@ ota resolve "<downloadCheck 链接或官方 CDN 直链>" --json
 
 #### 参数表
 
-| 参数 | 简写 | 默认值 | 说明 |
-|---|---|---|---|
-| `target`（位置参数，可选） | — | — | 官方 `downloadCheck` 链接或 CDN `.zip` 直链（与 `--device`、`--package-id` 三选一） |
-| `--package-id` | — | — | 使用最近一次 `ota query` 返回的 package id |
-| `--device` | `-d` | — | 按机型名称自动定位最新全量包（详见 [`--device` 专节](#机型名参数-device-使用详解)） |
-| `--brand` | `-b` | — | 配合 `--device` 时的候选品牌过滤（仅限五品牌；非法品牌或与精确机型品牌冲突时报错） |
-| `--region` | `-r` | 国行优先（海外专属自动回退） | 地区过滤（配合 `--device` / `--list-versions`；显式指定后严格匹配） |
-| `--yes` | `-y` | 关 | 自动确认 `--device` 模糊匹配的首选机型，不交互询问 |
-| `--no-index` | — | 关 | 跳过实时社区索引，直接使用快照与官方接口补查 |
-| `--no-official-refresh` | — | 关 | 快照兜底时不向官方 OTA 接口自动补查更新版 |
-| `--list-versions` | — | 关 | **只读模式**：只列出该机型收录的版本与官方链接后退出，不下载文件 |
-| `--limit` | `-n` | `20` | **仅配合 `--list-versions`**：最多列出多少个版本；传 `0` 表示全部列出（负数报错） |
-| `--save-links` | — | — | **仅配合 `--list-versions`**：将全部版本号与完整未折行链接导出到指定文本文件 |
-| `--extract` | — | — | 整包下载完成后从本地 zip 顺便提取指定分区（逗号分隔，如 `boot,init_boot`），输出到默认提取目录 `extracted/`（或配置 `[extract].output_dir`），不额外消耗网络流量 |
-| `--output-dir` | `-o` | `downloads/` | 整包下载保存目录（默认取配置 `[paths].downloads_dir`） |
-| `--md5` | — | — | 期望的整包 MD5，下载后自动比对 |
-| `--sha256` | — | — | 期望的整包 SHA256，下载后自动比对 |
-| `--segments` | — | 配置默认 `4` | 并发下载分段数（部分 CDN 单连接限速时可调至 `16`~`40`） |
-| `--probe` | — | 关 | 只解析并探测文件大小与断点续传支持情况，不下载（配合 `--device` 且加 `--json` 时，结果同样附带 `located` 机型与版本定位信息） |
-| `--original-name` | — | 关 | 保留源文件名（不使用默认友好命名 `英文设备名 (代号)_版本_地区.zip`） |
-| `--mirror` | — | — | 备用镜像 URL，**可重复指定多次**，主链接失败时自动切换 |
-| `--json` | — | 关 | 以 JSON 格式输出结果 |
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `target`（位置参数，可选） | — | 官方 `downloadCheck` 链接或 CDN `.zip` 直链（与 `--device`、`--package-id` 三选一） |
+| `--package-id` | — | 使用最近一次 `ota query` 返回的 package id |
+| `--device` / `-d` | — | 按机型名称自动定位最新全量包（详见 [`--device` 专节](#机型名参数-device-使用详解)） |
+| `--brand` / `-b` | — | 配合 `--device` 时的候选品牌过滤（仅限五品牌；非法品牌或与精确机型品牌冲突时报错） |
+| `--region` / `-r` | 国行优先（海外专属自动回退） | 地区过滤（配合 `--device` / `--list-versions`；显式指定后严格匹配） |
+| `--yes` / `-y` | 关 | 自动确认 `--device` 模糊匹配的首选机型，不交互询问 |
+| `--no-index` | 关 | 跳过实时社区索引，直接使用快照与官方接口补查 |
+| `--no-official-refresh` | 关 | 快照兜底时不向官方 OTA 接口自动补查更新版 |
+| `--list-versions` | 关 | **只读模式**：只列出该机型收录的版本与官方链接后退出，不下载文件 |
+| `--limit` / `-n` | `20` | **仅配合 `--list-versions`**：最多列出多少个版本；传 `0` 表示全部列出（负数报错） |
+| `--save-links` | — | **仅配合 `--list-versions`**：将全部版本号与完整未折行链接导出到指定文本文件 |
+| `--extract` | — | 整包下载完成后从本地 zip 顺便提取指定分区（逗号分隔，如 `boot,init_boot`），输出到默认提取目录 `extracted/`（或配置 `[extract].output_dir`），不额外消耗网络流量 |
+| `--output-dir` / `-o` | `downloads/` | 整包下载保存目录（默认取配置 `[paths].downloads_dir`） |
+| `--md5` | — | 期望的整包 MD5，下载后自动比对 |
+| `--sha256` | — | 期望的整包 SHA256，下载后自动比对 |
+| `--segments` | 配置默认 `4` | 并发下载分段数（部分 CDN 单连接限速时可调至 `16`~`40`） |
+| `--probe` | 关 | 只解析并探测文件大小与断点续传支持情况，不下载（配合 `--device` 且加 `--json` 时，结果同样附带 `located` 机型与版本定位信息） |
+| `--original-name` | 关 | 保留源文件名（不使用默认友好命名 `英文设备名 (代号)_版本_地区.zip`） |
+| `--mirror` | — | 备用镜像 URL，**可重复指定多次**，主链接失败时自动切换 |
+| `--json` | 关 | 以 JSON 格式输出结果 |
 
 #### 关于 `--list-versions` 的收录范围说明
 
@@ -423,20 +423,20 @@ ota extract --device "一加Ace3Pro" -p boot -o ./extracted
 ota extract "./downloads/example.zip" --all -o ./extracted
 ```
 
-| 参数 | 简写 | 默认值 | 说明 |
-|---|---|---|---|
-| `source`（位置参数，可选） | — | — | 本地 zip 路径或官方链接（与 `--device`、`--package-id` 三选一） |
-| `--partitions` | `-p` | — | 逗号分隔的分区名，如 `boot,init_boot`（与 `--all` 至少传一个） |
-| `--all` | — | 关 | 抽取全部分区（自动跳过含增量操作的分区） |
-| `--output-dir` | `-o` | `extracted/` | 分区镜像输出目录 |
-| `--force` | — | 关 | 当目标文件已存在且哈希不一致时强制覆盖 |
-| `--package-id` | — | — | 使用最近一次 `ota query` 结果中的 package id |
-| `--device` | `-d` | — | 按机型名称自动定位最新全量包 |
-| `--brand` | `-b` | — | 配合 `--device` 时的品牌过滤 |
-| `--region` | `-r` | 国行优先（海外专属自动回退） | 地区过滤（显式指定后严格匹配） |
-| `--yes` | `-y` | 关 | 自动确认模糊匹配首选机型 |
-| `--no-index` | — | 关 | 跳过实时社区索引 |
-| `--no-official-refresh` | — | 关 | 快照兜底时不自动向官方接口补查 |
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `source`（位置参数，可选） | — | 本地 zip 路径或官方链接（与 `--device`、`--package-id` 三选一） |
+| `--partitions` / `-p` | — | 逗号分隔的分区名，如 `boot,init_boot`（与 `--all` 至少传一个） |
+| `--all` | 关 | 抽取全部分区（自动跳过含增量操作的分区） |
+| `--output-dir` / `-o` | `extracted/` | 分区镜像输出目录 |
+| `--force` | 关 | 当目标文件已存在且哈希不一致时强制覆盖 |
+| `--package-id` | — | 使用最近一次 `ota query` 结果中的 package id |
+| `--device` / `-d` | — | 按机型名称自动定位最新全量包 |
+| `--brand` / `-b` | — | 配合 `--device` 时的品牌过滤 |
+| `--region` / `-r` | 国行优先（海外专属自动回退） | 地区过滤（显式指定后严格匹配） |
+| `--yes` / `-y` | 关 | 自动确认模糊匹配首选机型 |
+| `--no-index` | 关 | 跳过实时社区索引 |
+| `--no-official-refresh` | 关 | 快照兜底时不自动向官方接口补查 |
 
 ### 其他辅助命令
 
