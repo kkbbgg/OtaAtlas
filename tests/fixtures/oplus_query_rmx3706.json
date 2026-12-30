@@ -1,0 +1,120 @@
+{
+ "_comment": "Sanitized mock fixture for OtaAtlas unit tests. Download URLs, object paths, hashes, IDs and signatures are synthetic placeholders, not real captures.",
+ "parent": "ota",
+ "components": [
+  {
+   "componentId": "mock_my_manifest_example",
+   "componentName": "my_manifest",
+   "componentVersion": "EXAMPLE_11.A.01_0000_202401010000",
+   "componentPackets": {
+    "size": "7549973765",
+    "shardsSize": 1073741824,
+    "vabInfo": {
+     "data": {
+      "otaStreamingProperty": "payload_metadata.bin:2075:278114,payload.bin:2075:7549968143,payload_properties.txt:7549970276:357,metadata:69:1010,metadata.pb:1147:861",
+      "vab_package_hash": "00000000000000000000000000000000",
+      "extra_params": "metadata_hash:0000000000000000000000000000000000000000000000000000000000000000",
+      "header": [
+       "FILE_HASH=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "FILE_SIZE=7549968143",
+       "METADATA_HASH=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "METADATA_SIZE=277847",
+       "security_patch=2023-10-05",
+       "ota_target_version=RMX3706_11.A.48_0480_202311201335",
+       "security_patch_vendor=2023-10-05",
+       "oplus_separate_soft=22624",
+       "oplus_update_engine_verify_disable=0",
+       "oplus_rom_version=V13.1.0"
+      ]
+     }
+    },
+    "manualUrl": "https://gauss-componentotacostmanual-cn.allawnfs.com/mock-remove-placeholder/component-ota/example/mock_full_package_0001.zip",
+    "id": "mock_my_manifest_example_1_00000000000000000000000000000000",
+    "type": "1",
+    "url": "https://gauss-compotacostauto-cn.allawnfs.com/mock-remove-placeholder/component-ota/example/mock_full_package_0001.zip",
+    "md5": "00000000000000000000000000000000"
+   }
+  }
+ ],
+ "securityPatch": "2023-10-05",
+ "realVersionName": "RMX3706_13.1.0.118(SP01CN01)",
+ "otaVersion": "RMX3706_11.A.48_0480_202311201335",
+ "isNvDescription": true,
+ "description": {
+  "opex": {},
+  "share": ".",
+  "panelUrl": "https://example.com/mock-changelog/panel.html",
+  "url": "https://example.com/mock-changelog/index.html",
+  "firstTitle": "本次更新包含安卓补丁更新，优化系统性能，提升系统稳定性，修复部分已知问题。"
+ },
+ "versionName": "RMX3706_13.1.0.118(SP01CN01)",
+ "rid": "00000000-0000-0000-0000-000000000000",
+ "reminderValue": {
+  "download": {
+   "notice": [
+    1,
+    3,
+    5,
+    7,
+    7,
+    7
+   ],
+   "pop": [
+    1,
+    1,
+    1
+   ],
+   "version": "1701677192000"
+  },
+  "upgrade": {
+   "notice": [
+    3,
+    5,
+    7,
+    7,
+    7
+   ],
+   "pop": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "version": "1701677192000"
+  }
+ },
+ "isRecruit": false,
+ "realAndroidVersion": "Android 13",
+ "opexInfo": [],
+ "isSecret": false,
+ "realOsVersion": "ColorOS 13.1.0",
+ "osVersion": "ColorOS 13.1",
+ "publishedTime": 1705331756699,
+ "componentAssembleType": true,
+ "isV5GkaVersion": 0,
+ "googlePatchInfo": "0",
+ "id": "000000000000000000000000",
+ "colorOSVersion": "ColorOS 13.1",
+ "isConfidential": 0,
+ "paramFlag": 1,
+ "reminderType": 1,
+ "noticeType": 0,
+ "isBandwidthControl": true,
+ "decentralize": {
+  "strategyVersion": "9",
+  "round": 28800,
+  "offset": 16735
+ },
+ "versionCode": 480,
+ "silenceUpdate": 0,
+ "securityPatchVendor": "2023-10-05",
+ "gkaReq": 0,
+ "realOtaVersion": "RMX3706_11.A.48_0480_202311201335",
+ "androidVersion": "Android 13",
+ "nightUpdateLimit": "00-99",
+ "versionTypeH5": "正式版",
+ "aid": "RMX3706NV97_11.A",
+ "nvId16": "NV97",
+ "status": "published"
+}

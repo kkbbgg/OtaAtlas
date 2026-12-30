@@ -1,0 +1,147 @@
+{
+  "_comment": "Sanitized mock fixture for OtaAtlas unit tests. md5, filename signature query, Validate and TraceId are synthetic placeholders, not real captures.",
+  "UserLevel": 9,
+  "LatestRom": {
+    "type": "rom",
+    "device": "houji",
+    "name": "2.0.215.0.VNCCNXM",
+    "description": "MIUI升级",
+    "descriptionUrl": "http://update.miui.com/updates/updateinfo/default.html",
+    "md5": "0123456789abcdef0123456789abcdef",
+    "codebase": "15.0",
+    "branch": "F",
+    "filename": "houji-ota_full-OS2.0.215.0.VNCCNXM-user-15.0-0123456789ab.zip?t=1700000000&s=MOCK_SIGN",
+    "filesize": "6.0G",
+    "version": "OS2.0.215.0.VNCCNXM",
+    "changelog": {
+      "推荐": [
+        {
+          "txt": "修复 特定场景下的 WLAN 稳定性问题"
+        }
+      ],
+      "系统": [
+        {
+          "txt": "修复 部分场景连接蓝牙音乐播放异常的问题"
+        }
+      ]
+    },
+    "filepath": {
+      "icon": "",
+      "image": "",
+      "video": ""
+    },
+    "Validate": "MOCK_VALIDATE_SIGNATURE_PLACEHOLDER",
+    "Erase": 0,
+    "bigversion": "0",
+    "osbigversion": "2.2",
+    "isBeta": 0,
+    "isGov": 0
+  },
+  "CurrentRom": {
+    "type": "rom",
+    "device": "houji",
+    "name": "2.0.5.0.VNCCNXM",
+    "codebase": "15.0",
+    "branch": "F",
+    "version": "OS2.0.5.0.VNCCNXM",
+    "isBeta": 0,
+    "isGov": 0,
+    "vt": 0
+  },
+  "IncrementRom": {
+    "type": "ota",
+    "device": "houji",
+    "name": "2.0.215.0.VNCCNXM",
+    "description": "MIUI升级",
+    "descriptionUrl": "http://update.miui.com/updates/updateinfo/default.html",
+    "md5": "0123456789abcdef0123456789abcdef",
+    "codebase": "15.0",
+    "branch": "F",
+    "filename": "houji-ota_full-OS2.0.215.0.VNCCNXM-user-15.0-0123456789ab.zip?t=1700000000&s=MOCK_SIGN",
+    "filesize": "6.0G",
+    "version": "OS2.0.215.0.VNCCNXM",
+    "versionForApply": "OS2.0.5.0.VNCCNXM",
+    "changelog": {
+      "推荐": [
+        {
+          "txt": "修复 特定场景下的 WLAN 稳定性问题"
+        }
+      ],
+      "系统": [
+        {
+          "txt": "修复 部分场景连接蓝牙音乐播放异常的问题"
+        }
+      ]
+    },
+    "filepath": {
+      "icon": "",
+      "image": "",
+      "video": ""
+    },
+    "Validate": "MOCK_VALIDATE_SIGNATURE_PLACEHOLDER",
+    "Erase": 0,
+    "bigversion": "0",
+    "osbigversion": "2.2",
+    "isBeta": 0,
+    "isGov": 0
+  },
+  "VersionBoot": "",
+  "MirrorList": [
+    "https://ultimateota.d.miui.com",
+    "https://superota.d.miui.com",
+    "http://superota.d.miui.com"
+  ],
+  "RetryTimes": "-1",
+  "FailedThreshold": "-1",
+  "FailedTimes": "0",
+  "FailedInterval": "-1",
+  "SignalMonitor": "0",
+  "DnsType": 0,
+  "FileMirror": {
+    "icon": "https://file.update.miui.com/icon/10/",
+    "image": "http://file.update.miui.com/image/",
+    "video": "http://file.update.miui.com/video/",
+    "headimage": "http://file.update.miui.com/image/headimage/stable/"
+  },
+  "StoreIconMirror": "https://t1.market.xiaomi.com/thumbnail/webp/l459/",
+  "UseGota": 0,
+  "Signup": {
+    "version": "",
+    "total": "",
+    "rank": ""
+  },
+  "AuthResult": 0,
+  "Cta": 0,
+  "Code": {
+    "code": 2000,
+    "message": "success"
+  },
+  "GentleNotice": {
+    "text": "<p>注意事项</p> <li>&#160;系统更新时不会删除任何用户数据，但建议您在更新前做好数据备份</li> <li>&#160;软件更新包会在更新完成后自动删除，不会占用您的存储空间</li><li>&#160;更新后，为提升使用体验，系统会在后台进行一系列深度优化，期间设备可能出现发热、耗电增加等情况，属于正常现象，此现象将在 1 ~ 3 天内自行恢复</li> <li>&#160;在使用过程中遇到任何问题，可以通过“服务与反馈”应用寻求帮助、进行问题反馈</li> <li>&#160;更多小米澎湃OS使用技巧，欢迎进入社区讨论</li>"
+  },
+  "RConfig": {
+    "focusNotify": 1,
+    "demoForceUpgrade": 0
+  },
+  "TraceId": "00000000000000000000000000000000",
+  "UserCmtLink": {
+    "sw": 0
+  },
+  "CrossRomCode": {
+    "code": 2000,
+    "message": "success"
+  },
+  "LatestRomCode": {
+    "code": 2000,
+    "message": "success"
+  },
+  "xmsUpdateInfo": {
+    "hasXmsUpdate": 0,
+    "pkgCnt": 0,
+    "prio": 0,
+    "gentleNotice": {
+      "text": "<p>注意事项</p> <li> 若部分应用已通过其他渠道提前更新至最新版本，则该应用此次安装将不会带来额外变化</li> <li> 系统更新时不会删除任何用户数据，但建议您在更新前做好数据备份</li> <li> 软件更新包会在更新完成后删除，不会占用您的存储空间</li> <li> 更新后，为提升使用体验，系统会在后台进行一系列深度优化，期间设备可能出现发热、耗电增加等情况，属于正常现象，此现象将在 1 ~ 3 天内自行恢复</li> <li> 在使用过程中遇到任何问题，可以通过“用户反馈”应用寻求帮助、进行问题反馈</li> <li> 更多小米澎湃OS使用技巧欢迎进入社区讨论</li>"
+    }
+  },
+  "patchInfo": []
+}

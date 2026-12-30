@@ -1,0 +1,51 @@
+# OtaAtlas configuration example (all relative paths are resolved against the project root).
+# Copy to config/config.toml to customize:
+#   New-Item -ItemType Directory -Force config
+#   Copy-Item config.example.toml config/config.toml
+# Secrets / credentials are never needed here: OtaAtlas uses public, no-login OTA endpoints.
+
+[http]
+timeout_connect = 10.0
+timeout_read = 40.0
+# Minimum spacing between requests to the same host (seconds). Keep these conservative.
+api_min_interval = 3.0
+resolve_min_interval = 1.0
+jitter = 0.3
+max_retries = 3
+backoff_base = 1.5
+http2 = false
+user_agent = "OtaAtlas/0.1"
+
+[cache]
+query_ttl_seconds = 21600   # 6 hours
+negative_ttl_seconds = 300
+history_retention_days = 90
+
+[query]
+# Enrich security_patch / publish_time by reading zip metadata over HTTP Range
+enrich_package_metadata = true
+
+[download]
+segments = 4
+chunk_size = 8388608        # 8 MiB per segment
+retries = 3
+verify = true
+# friendly = English device name + region; original = keep the source filename
+naming = "friendly"
+naming_template = "{device} ({codename})_{version}_{region}"
+# naming problems (missing info, conflict, rename error) always fall back to the original name
+naming_fallback = "original"
+
+[extract]
+output_dir = "extracted"
+
+[logging]
+level = "INFO"
+rotation = "5 MB"
+retention_days = 14
+
+[paths]
+downloads_dir = "downloads"
+var_dir = "var"
+logs_dir = "logs"
+config_file = "config/config.toml"

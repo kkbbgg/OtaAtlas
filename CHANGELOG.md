@@ -1,0 +1,16 @@
+# Changelog
+
+本项目的所有重要变更记录在此文件中。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [0.1.0] - 2026-12-30
+
+### Added
+
+- 首次公开发布。
+- 多品牌官方公开稳定版 OTA 查询（`query` / `search`），支持 OPPO、一加、realme 与小米、Redmi，支持多地区区域参数与区域后缀自动处理。
+- 内置 1,245 条公开机型目录记录与离线幂等构建脚本，支持通过 `ota devices` 离线检索。
+- `downloadCheck` 动态链接解析（`resolve`）与官方 CDN 直链处理，支持链接过期后自动重新解析。
+- 多段并发下载、断点续传、镜像自动切换与 MD5 / SHA256 校验（`download` / `verify`），支持友好文件命名与回退机制。
+- 基于 HTTP Range 的远程元数据补全、payload 分区表查看与按需分区抽取（`parts` / `extract`）。
+- 本地 SQLite 缓存与查询历史、URL 签名参数脱敏日志、`doctor` 环境诊断与 JSON 输出契约。
+- 跨平台持续集成工作流（Ubuntu / Windows × Python 3.11 / 3.12）与离线单元测试套件。

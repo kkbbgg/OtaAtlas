@@ -1,0 +1,27 @@
+# Normalize line endings to LF in repository, checkout platform-appropriate
+* text=auto eol=lf
+
+# Windows-specific scripts stay CRLF on checkout
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Explicit text files
+*.py text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.tgz binary
+*.ozip binary
+*.img binary
+*.bin binary

@@ -1,0 +1,3773 @@
+{
+ "brand": "xiaomi",
+ "version": 1,
+ "updated_at": "2026-12-28",
+ "source": "Updater-KMP device-list",
+ "entries": [
+  {
+   "brand": "redmi",
+   "codename": "phoenix",
+   "primary_name": "Redmi K30 4G",
+   "names": [
+    "Redmi K30 4G",
+    "POCO X2 4G"
+   ],
+   "aliases": [
+    "POCO X2 4G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "warm",
+   "primary_name": "Redmi A4 5G",
+   "names": [
+    "Redmi A4 5G",
+    "POCO C75 5G"
+   ],
+   "aliases": [
+    "POCO C75 5G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "serenity",
+   "primary_name": "Redmi A5",
+   "names": [
+    "Redmi A5",
+    "REDMI A7",
+    "POCO C71",
+    "POCO C81x"
+   ],
+   "aliases": [
+    "REDMI A7",
+    "POCO C71",
+    "POCO C81x"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "picasso",
+   "primary_name": "Redmi K30",
+   "names": [
+    "Redmi K30",
+    "K30i"
+   ],
+   "aliases": [
+    "K30i"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "spark",
+   "primary_name": "Redmi Pad SE 8.7 4G",
+   "names": [
+    "Redmi Pad SE 8.7 4G"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "flare",
+   "primary_name": "Redmi Pad SE 8.7 WiFi",
+   "names": [
+    "Redmi Pad SE 8.7 WiFi"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "umi",
+   "primary_name": "Xiaomi 10",
+   "names": [
+    "Xiaomi 10"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "cmi",
+   "primary_name": "Xiaomi 10 Pro",
+   "names": [
+    "Xiaomi 10 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "joyeuse",
+   "primary_name": "Redmi Note 9 Pro",
+   "names": [
+    "Redmi Note 9 Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "curtana",
+   "primary_name": "Redmi Note 9 Pro (India)",
+   "names": [
+    "Redmi Note 9 Pro (India)",
+    "Note 9S",
+    "Note 10 Lite"
+   ],
+   "aliases": [
+    "Note 9S",
+    "Note 10 Lite"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "excalibur",
+   "primary_name": "Redmi Note 9 Pro Max",
+   "names": [
+    "Redmi Note 9 Pro Max"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "lmi",
+   "primary_name": "Redmi K30 Pro",
+   "names": [
+    "Redmi K30 Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "monet",
+   "primary_name": "Xiaomi 10 Lite",
+   "names": [
+    "Xiaomi 10 Lite"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "vangogh",
+   "primary_name": "Xiaomi 10 Lite (China)",
+   "names": [
+    "Xiaomi 10 Lite (China)"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "merlin",
+   "primary_name": "Redmi Note 9",
+   "names": [
+    "Redmi Note 9",
+    "10X 4G"
+   ],
+   "aliases": [
+    "10X 4G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "atom",
+   "primary_name": "Redmi 10X",
+   "names": [
+    "Redmi 10X"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "bomb",
+   "primary_name": "Redmi 10X Pro",
+   "names": [
+    "Redmi 10X Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "toco",
+   "primary_name": "Xiaomi Note 10 Lite",
+   "names": [
+    "Xiaomi Note 10 Lite"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "lancelot",
+   "primary_name": "Redmi 9",
+   "names": [
+    "Redmi 9",
+    "9 Prime"
+   ],
+   "aliases": [
+    "9 Prime"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "gram",
+   "primary_name": "POCO M2 Pro",
+   "names": [
+    "POCO M2 Pro"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "cezanne",
+   "primary_name": "Redmi K30 Ultra",
+   "names": [
+    "Redmi K30 Ultra"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "cas",
+   "primary_name": "Xiaomi 10 Ultra",
+   "names": [
+    "Xiaomi 10 Ultra"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "surya",
+   "primary_name": "POCO X3 NFC",
+   "names": [
+    "POCO X3 NFC"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "apollo",
+   "primary_name": "Xiaomi 10T",
+   "names": [
+    "Xiaomi 10T",
+    "10T Pro",
+    "Redmi K30S Ultra"
+   ],
+   "aliases": [
+    "10T Pro",
+    "Redmi K30S Ultra"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "citrus",
+   "primary_name": "POCO M3",
+   "names": [
+    "POCO M3"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "lime",
+   "primary_name": "Redmi 9T",
+   "names": [
+    "Redmi 9T",
+    "9 Power",
+    "Note 9 4G"
+   ],
+   "aliases": [
+    "9 Power",
+    "Note 9 4G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "cannon",
+   "primary_name": "Redmi Note 9",
+   "names": [
+    "Redmi Note 9"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "gauguin",
+   "primary_name": "Xiaomi 10T Lite",
+   "names": [
+    "Xiaomi 10T Lite",
+    "10i",
+    "Redmi Note 9 Pro"
+   ],
+   "aliases": [
+    "10i",
+    "Redmi Note 9 Pro"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "cannong",
+   "primary_name": "Redmi Note 9T",
+   "names": [
+    "Redmi Note 9T"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "venus",
+   "primary_name": "Xiaomi 11",
+   "names": [
+    "Xiaomi 11"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "alioth",
+   "primary_name": "Redmi K40",
+   "names": [
+    "Redmi K40",
+    "POCO F3"
+   ],
+   "aliases": [
+    "POCO F3"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "haydn",
+   "primary_name": "Xiaomi 11i",
+   "names": [
+    "Xiaomi 11i",
+    "Redmi K40 Pro/Pro+"
+   ],
+   "aliases": [
+    "Redmi K40 Pro/Pro+"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "mojito",
+   "primary_name": "Redmi Note 10",
+   "names": [
+    "Redmi Note 10"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "rosemary",
+   "primary_name": "Redmi Note 10S",
+   "names": [
+    "Redmi Note 10S",
+    "POCO M5s"
+   ],
+   "aliases": [
+    "POCO M5s"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "camellian",
+   "primary_name": "Redmi Note 10 (Global)",
+   "names": [
+    "Redmi Note 10 (Global)",
+    "Note 10T",
+    "POCO M3 Pro"
+   ],
+   "aliases": [
+    "Note 10T",
+    "POCO M3 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sweet",
+   "primary_name": "Redmi Note 10 Pro",
+   "names": [
+    "Redmi Note 10 Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sweet_k6a",
+   "primary_name": "Redmi Note 12 Pro 4G",
+   "names": [
+    "Redmi Note 12 Pro 4G"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sweetin",
+   "primary_name": "Redmi Note 10 Pro (India)",
+   "names": [
+    "Redmi Note 10 Pro (India)",
+    "Pro Max"
+   ],
+   "aliases": [
+    "Pro Max"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "thyme",
+   "primary_name": "Xiaomi 10S",
+   "names": [
+    "Xiaomi 10S"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "vayu",
+   "primary_name": "POCO X3 Pro",
+   "names": [
+    "POCO X3 Pro"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "courbet",
+   "primary_name": "Xiaomi 11 Lite 4G",
+   "names": [
+    "Xiaomi 11 Lite 4G"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "star",
+   "primary_name": "Xiaomi 11 Ultra",
+   "names": [
+    "Xiaomi 11 Ultra",
+    "Pro"
+   ],
+   "aliases": [
+    "Pro"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "renoir",
+   "primary_name": "Xiaomi 11 Lite",
+   "names": [
+    "Xiaomi 11 Lite"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "cetus",
+   "primary_name": "Xiaomi MIX Fold",
+   "names": [
+    "Xiaomi MIX Fold"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "ares",
+   "primary_name": "Redmi K40 Gaming",
+   "names": [
+    "Redmi K40 Gaming",
+    "POCO F3 GT"
+   ],
+   "aliases": [
+    "POCO F3 GT"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "biloba",
+   "primary_name": "Redmi Note 8 (2021)",
+   "names": [
+    "Redmi Note 8 (2021)"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "camellia",
+   "primary_name": "Redmi Note 10",
+   "names": [
+    "Redmi Note 10",
+    "Note 11SE",
+    "Note 10T",
+    "POCO M3 Pro"
+   ],
+   "aliases": [
+    "Note 11SE",
+    "Note 10T",
+    "POCO M3 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "chopin",
+   "primary_name": "Redmi Note 10 Pro (China)",
+   "names": [
+    "Redmi Note 10 Pro (China)",
+    "POCO X3 GT"
+   ],
+   "aliases": [
+    "POCO X3 GT"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "nabu",
+   "primary_name": "Xiaomi Pad 5",
+   "names": [
+    "Xiaomi Pad 5"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "elish",
+   "primary_name": "Xiaomi Pad 5 Pro WiFi",
+   "names": [
+    "Xiaomi Pad 5 Pro WiFi"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "enuma",
+   "primary_name": "Xiaomi Pad 5 Pro 5G",
+   "names": [
+    "Xiaomi Pad 5 Pro 5G"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "dagu",
+   "primary_name": "Xiaomi Pad 5 Pro 12.4",
+   "names": [
+    "Xiaomi Pad 5 Pro 12.4"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "odin",
+   "primary_name": "Xiaomi MIX 4",
+   "names": [
+    "Xiaomi MIX 4"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "selene",
+   "primary_name": "Redmi 10",
+   "names": [
+    "Redmi 10",
+    "10 Prime",
+    "Note 11 4G"
+   ],
+   "aliases": [
+    "10 Prime",
+    "Note 11 4G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "vili",
+   "primary_name": "Xiaomi 11T Pro",
+   "names": [
+    "Xiaomi 11T Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "agate",
+   "primary_name": "Xiaomi 11T",
+   "names": [
+    "Xiaomi 11T"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "lisa",
+   "primary_name": "Xiaomi 11 LE",
+   "names": [
+    "Xiaomi 11 LE",
+    "11 Lite NE"
+   ],
+   "aliases": [
+    "11 Lite NE"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "mona",
+   "primary_name": "Xiaomi Civi",
+   "names": [
+    "Xiaomi Civi"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "evergo",
+   "primary_name": "Redmi Note 11",
+   "names": [
+    "Redmi Note 11",
+    "Note 11T"
+   ],
+   "aliases": [
+    "Note 11T"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "pissarro",
+   "primary_name": "Xiaomi 11i",
+   "names": [
+    "Xiaomi 11i",
+    "Redmi Note 11 Pro/Pro+"
+   ],
+   "aliases": [
+    "Redmi Note 11 Pro/Pro+"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "evergreen",
+   "primary_name": "POCO M4 Pro",
+   "names": [
+    "POCO M4 Pro"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "cupid",
+   "primary_name": "Xiaomi 12",
+   "names": [
+    "Xiaomi 12"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "psyche",
+   "primary_name": "Xiaomi 12X",
+   "names": [
+    "Xiaomi 12X"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "zeus",
+   "primary_name": "Xiaomi 12 Pro",
+   "names": [
+    "Xiaomi 12 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "fleur",
+   "primary_name": "Redmi Note 11S 4G",
+   "names": [
+    "Redmi Note 11S 4G",
+    "POCO M4 Pro 4G"
+   ],
+   "aliases": [
+    "POCO M4 Pro 4G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "opal",
+   "primary_name": "Redmi Note 11S",
+   "names": [
+    "Redmi Note 11S"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "veux",
+   "primary_name": "Redmi Note 11E Pro",
+   "names": [
+    "Redmi Note 11E Pro",
+    "Note 11 Pro",
+    "POCO X4 Pro"
+   ],
+   "aliases": [
+    "Note 11 Pro",
+    "POCO X4 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "spes",
+   "primary_name": "Redmi Note 11",
+   "names": [
+    "Redmi Note 11"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "spesn",
+   "primary_name": "Redmi Note 11 NFC",
+   "names": [
+    "Redmi Note 11 NFC"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "ingres",
+   "primary_name": "Redmi K50G",
+   "names": [
+    "Redmi K50G",
+    "POCO F4 GT"
+   ],
+   "aliases": [
+    "POCO F4 GT"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "light",
+   "primary_name": "Redmi 10",
+   "names": [
+    "Redmi 10",
+    "11 Prime",
+    "Note 11E",
+    "POCO M4"
+   ],
+   "aliases": [
+    "11 Prime",
+    "Note 11E",
+    "POCO M4"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "lightcm",
+   "primary_name": "Redmi Note 11R",
+   "names": [
+    "Redmi Note 11R"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "viva",
+   "primary_name": "Redmi Note 11 Pro 4G",
+   "names": [
+    "Redmi Note 11 Pro 4G"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "vida",
+   "primary_name": "Redmi Note 11 Pro 4G (India)",
+   "names": [
+    "Redmi Note 11 Pro 4G (India)"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "munch",
+   "primary_name": "Redmi K40S",
+   "names": [
+    "Redmi K40S",
+    "POCO F4"
+   ],
+   "aliases": [
+    "POCO F4"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "matisse",
+   "primary_name": "Redmi K50 Pro",
+   "names": [
+    "Redmi K50 Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "rubens",
+   "primary_name": "Redmi K50",
+   "names": [
+    "Redmi K50"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "fog",
+   "primary_name": "Redmi 10C",
+   "names": [
+    "Redmi 10C"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "dandelion",
+   "primary_name": "Redmi 9A",
+   "names": [
+    "Redmi 9A",
+    "9i",
+    "9AT",
+    "10A"
+   ],
+   "aliases": [
+    "9i",
+    "9AT",
+    "10A"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "lilac",
+   "primary_name": "Redmi Note 10T",
+   "names": [
+    "Redmi Note 10T"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "zijin",
+   "primary_name": "Xiaomi Civi 1S",
+   "names": [
+    "Xiaomi Civi 1S"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "xaga",
+   "primary_name": "Redmi Note 11T Pro/Pro+",
+   "names": [
+    "Redmi Note 11T Pro/Pro+",
+    "POCO X4 GT",
+    "Redmi K50i"
+   ],
+   "aliases": [
+    "POCO X4 GT",
+    "Redmi K50i"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "frost",
+   "primary_name": "POCO C40",
+   "names": [
+    "POCO C40"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "taoyao",
+   "primary_name": "Xiaomi 12 Lite",
+   "names": [
+    "Xiaomi 12 Lite"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "daumier",
+   "primary_name": "Xiaomi 12 Pro Dimensity",
+   "names": [
+    "Xiaomi 12 Pro Dimensity"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "unicorn",
+   "primary_name": "Xiaomi 12S Pro",
+   "names": [
+    "Xiaomi 12S Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "mayfly",
+   "primary_name": "Xiaomi 12S",
+   "names": [
+    "Xiaomi 12S"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "thor",
+   "primary_name": "Xiaomi 12S Ultra",
+   "names": [
+    "Xiaomi 12S Ultra"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "zizhan",
+   "primary_name": "Xiaomi MIX Fold 2",
+   "names": [
+    "Xiaomi MIX Fold 2"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "diting",
+   "primary_name": "Xiaomi 12T Pro",
+   "names": [
+    "Xiaomi 12T Pro",
+    "Redmi K50 Ultra"
+   ],
+   "aliases": [
+    "Redmi K50 Ultra"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "rock",
+   "primary_name": "Redmi 11 Prime 4G",
+   "names": [
+    "Redmi 11 Prime 4G",
+    "POCO M5"
+   ],
+   "aliases": [
+    "POCO M5"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "ice",
+   "primary_name": "Redmi A1",
+   "names": [
+    "Redmi A1",
+    "POCO C50"
+   ],
+   "aliases": [
+    "POCO C50"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "ziyi",
+   "primary_name": "Xiaomi 13 Lite",
+   "names": [
+    "Xiaomi 13 Lite",
+    "Civi 2"
+   ],
+   "aliases": [
+    "Civi 2"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "yunluo",
+   "primary_name": "Redmi Pad",
+   "names": [
+    "Redmi Pad"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "plato",
+   "primary_name": "Xiaomi 12T",
+   "names": [
+    "Xiaomi 12T"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "ruby",
+   "primary_name": "Redmi Note 12 Pro",
+   "names": [
+    "Redmi Note 12 Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sunstone",
+   "primary_name": "Redmi Note 12",
+   "names": [
+    "Redmi Note 12",
+    "Note 12R Pro"
+   ],
+   "aliases": [
+    "Note 12R Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "moonstone",
+   "primary_name": "POCO X5",
+   "names": [
+    "POCO X5"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "fuxi",
+   "primary_name": "Xiaomi 13",
+   "names": [
+    "Xiaomi 13"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "nuwa",
+   "primary_name": "Xiaomi 13 Pro",
+   "names": [
+    "Xiaomi 13 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "mondrian",
+   "primary_name": "Redmi K60",
+   "names": [
+    "Redmi K60",
+    "POCO F5 Pro"
+   ],
+   "aliases": [
+    "POCO F5 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "socrates",
+   "primary_name": "Redmi K60 Pro",
+   "names": [
+    "Redmi K60 Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "rembrandt",
+   "primary_name": "Redmi K60E",
+   "names": [
+    "Redmi K60E"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "redwood",
+   "primary_name": "Redmi Note 12 Pro Speed",
+   "names": [
+    "Redmi Note 12 Pro Speed",
+    "POCO X5 Pro"
+   ],
+   "aliases": [
+    "POCO X5 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "earth",
+   "primary_name": "Redmi 12C",
+   "names": [
+    "Redmi 12C",
+    "POCO C55"
+   ],
+   "aliases": [
+    "POCO C55"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "water",
+   "primary_name": "Redmi A2/A2+",
+   "names": [
+    "Redmi A2/A2+",
+    "POCO C51"
+   ],
+   "aliases": [
+    "POCO C51"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "blue",
+   "primary_name": "Redmi A3",
+   "names": [
+    "Redmi A3",
+    "POCO C61"
+   ],
+   "aliases": [
+    "POCO C61"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "klein",
+   "primary_name": "Redmi A3x",
+   "names": [
+    "Redmi A3x"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "marble",
+   "primary_name": "Redmi Note 12 Turbo",
+   "names": [
+    "Redmi Note 12 Turbo",
+    "POCO F5"
+   ],
+   "aliases": [
+    "POCO F5"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "tapas",
+   "primary_name": "Redmi Note 12 4G",
+   "names": [
+    "Redmi Note 12 4G"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "topaz",
+   "primary_name": "Redmi Note 12 4G NFC",
+   "names": [
+    "Redmi Note 12 4G NFC"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "pipa",
+   "primary_name": "Xiaomi Pad 6",
+   "names": [
+    "Xiaomi Pad 6"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "liuqin",
+   "primary_name": "Xiaomi Pad 6 Pro",
+   "names": [
+    "Xiaomi Pad 6 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "ishtar",
+   "primary_name": "Xiaomi 13 Ultra",
+   "names": [
+    "Xiaomi 13 Ultra"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sea",
+   "primary_name": "Redmi Note 12S",
+   "names": [
+    "Redmi Note 12S"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "yuechu",
+   "primary_name": "Xiaomi Civi 3",
+   "names": [
+    "Xiaomi Civi 3"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "pearl",
+   "primary_name": "Redmi Note 12T Pro",
+   "names": [
+    "Redmi Note 12T Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "fire",
+   "primary_name": "Redmi 12",
+   "names": [
+    "Redmi 12"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sky",
+   "primary_name": "Redmi Note 12",
+   "names": [
+    "Redmi Note 12",
+    "Note 12R",
+    "POCO M6 Pro"
+   ],
+   "aliases": [
+    "Note 12R",
+    "POCO M6 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "yudi",
+   "primary_name": "Xiaomi Pad 6 Max 14",
+   "names": [
+    "Xiaomi Pad 6 Max 14"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "corot",
+   "primary_name": "Xiaomi 13T Pro",
+   "names": [
+    "Xiaomi 13T Pro",
+    "Redmi K60 Ultra"
+   ],
+   "aliases": [
+    "Redmi K60 Ultra"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "babylon",
+   "primary_name": "Xiaomi MIX Fold 3",
+   "names": [
+    "Xiaomi MIX Fold 3"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "xun",
+   "primary_name": "Redmi Pad SE",
+   "names": [
+    "Redmi Pad SE"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sapphire",
+   "primary_name": "Redmi Note 13 4G",
+   "names": [
+    "Redmi Note 13 4G"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "sapphiren",
+   "primary_name": "Redmi Note 13 NFC",
+   "names": [
+    "Redmi Note 13 NFC"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "zircon",
+   "primary_name": "Redmi Note 13 Pro+",
+   "names": [
+    "Redmi Note 13 Pro+"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "gold",
+   "primary_name": "Redmi Note 13",
+   "names": [
+    "Redmi Note 13",
+    "13R Pro",
+    "POCO X6 Neo"
+   ],
+   "aliases": [
+    "13R Pro",
+    "POCO X6 Neo"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "garnet",
+   "primary_name": "Redmi Note 13 Pro",
+   "names": [
+    "Redmi Note 13 Pro",
+    "POCO X6"
+   ],
+   "aliases": [
+    "POCO X6"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "emerald",
+   "primary_name": "Redmi Note 13 Pro 4G",
+   "names": [
+    "Redmi Note 13 Pro 4G",
+    "POCO M6 Pro 4G"
+   ],
+   "aliases": [
+    "POCO M6 Pro 4G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "tanzanite",
+   "primary_name": "Redmi Note 14 4G",
+   "names": [
+    "Redmi Note 14 4G"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "beryl",
+   "primary_name": "Redmi Note 14",
+   "names": [
+    "Redmi Note 14",
+    "Note 15R Pro",
+    "Note 14 SE",
+    "POCO M7 Pro"
+   ],
+   "aliases": [
+    "Note 15R Pro",
+    "Note 14 SE",
+    "POCO M7 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "emerald_r",
+   "primary_name": "Redmi Note 14S",
+   "names": [
+    "Redmi Note 14S"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "obsidian",
+   "primary_name": "Redmi Note 14 Pro 4G",
+   "names": [
+    "Redmi Note 14 Pro 4G"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "malachite",
+   "primary_name": "Redmi Note 14 Pro",
+   "names": [
+    "Redmi Note 14 Pro",
+    "REDMI M100 Pro",
+    "POCO X7"
+   ],
+   "aliases": [
+    "REDMI M100 Pro",
+    "POCO X7"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "amethyst",
+   "primary_name": "Redmi Note 14 Pro+",
+   "names": [
+    "Redmi Note 14 Pro+",
+    "REDMI M100 Pro Max"
+   ],
+   "aliases": [
+    "REDMI M100 Pro Max"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "peridot",
+   "primary_name": "Redmi Turbo 3",
+   "names": [
+    "Redmi Turbo 3",
+    "POCO F6"
+   ],
+   "aliases": [
+    "POCO F6"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "rodin",
+   "primary_name": "REDMI Turbo 4",
+   "names": [
+    "REDMI Turbo 4",
+    "POCO X7 Pro"
+   ],
+   "aliases": [
+    "POCO X7 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "onyx",
+   "primary_name": "REDMI Turbo 4 Pro",
+   "names": [
+    "REDMI Turbo 4 Pro",
+    "POCO F7"
+   ],
+   "aliases": [
+    "POCO F7"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "aristotle",
+   "primary_name": "Xiaomi 13T",
+   "names": [
+    "Xiaomi 13T"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "houji",
+   "primary_name": "Xiaomi 14",
+   "names": [
+    "Xiaomi 14"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "shennong",
+   "primary_name": "Xiaomi 14 Pro",
+   "names": [
+    "Xiaomi 14 Pro",
+    "14 Pro Ti Satellite"
+   ],
+   "aliases": [
+    "14 Pro Ti Satellite"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "shennong_t",
+   "primary_name": "Xiaomi 14 Pro Ti Satellite (1.0.2.0-1.0.7.0)",
+   "names": [
+    "Xiaomi 14 Pro Ti Satellite (1.0.2.0-1.0.7.0)"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "chenfeng",
+   "primary_name": "Xiaomi 14 Civi",
+   "names": [
+    "Xiaomi 14 Civi",
+    "Xiaomi Civi 4 Pro"
+   ],
+   "aliases": [
+    "Xiaomi Civi 4 Pro"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "degas",
+   "primary_name": "Xiaomi 14T",
+   "names": [
+    "Xiaomi 14T"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "moon",
+   "primary_name": "Redmi 13",
+   "names": [
+    "Redmi 13",
+    "13x",
+    "POCO M6"
+   ],
+   "aliases": [
+    "13x",
+    "POCO M6"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "gale",
+   "primary_name": "Redmi 13C",
+   "names": [
+    "Redmi 13C",
+    "POCO C65"
+   ],
+   "aliases": [
+    "POCO C65"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "air",
+   "primary_name": "Redmi 13C 5G",
+   "names": [
+    "Redmi 13C 5G",
+    "13R 5G",
+    "POCO M6 5G"
+   ],
+   "aliases": [
+    "13R 5G",
+    "POCO M6 5G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "lake",
+   "primary_name": "Redmi 14C",
+   "names": [
+    "Redmi 14C",
+    "A3 Pro",
+    "POCO C75"
+   ],
+   "aliases": [
+    "A3 Pro",
+    "POCO C75"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "flame",
+   "primary_name": "Redmi 14R 5G",
+   "names": [
+    "Redmi 14R 5G",
+    "14C 5G",
+    "POCO M7 5G"
+   ],
+   "aliases": [
+    "14C 5G",
+    "POCO M7 5G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "vermeer",
+   "primary_name": "Redmi K70",
+   "names": [
+    "Redmi K70",
+    "POCO F6 Pro"
+   ],
+   "aliases": [
+    "POCO F6 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "manet",
+   "primary_name": "Redmi K70 Pro",
+   "names": [
+    "Redmi K70 Pro"
+   ],
+   "aliases": [],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "duchamp",
+   "primary_name": "Redmi K70E",
+   "names": [
+    "Redmi K70E",
+    "POCO X6 Pro"
+   ],
+   "aliases": [
+    "POCO X6 Pro"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "zorn",
+   "primary_name": "REDMI K80",
+   "names": [
+    "REDMI K80",
+    "POCO F7 Pro"
+   ],
+   "aliases": [
+    "POCO F7 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "miro",
+   "primary_name": "REDMI K80 Pro",
+   "names": [
+    "REDMI K80 Pro",
+    "POCO F7 Ultra"
+   ],
+   "aliases": [
+    "POCO F7 Ultra"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "dali",
+   "primary_name": "REDMI K80 Ultra",
+   "names": [
+    "REDMI K80 Ultra"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "aurora",
+   "primary_name": "Xiaomi 14 Ultra",
+   "names": [
+    "Xiaomi 14 Ultra"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "sheng",
+   "primary_name": "Xiaomi Pad 6S Pro",
+   "names": [
+    "Xiaomi Pad 6S Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "dizi",
+   "primary_name": "Redmi Pad Pro WiFi",
+   "names": [
+    "Redmi Pad Pro WiFi",
+    "POCO Pad"
+   ],
+   "aliases": [
+    "POCO Pad"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "ruan",
+   "primary_name": "Redmi Pad Pro 5G",
+   "names": [
+    "Redmi Pad Pro 5G",
+    "POCO Pad 5G"
+   ],
+   "aliases": [
+    "POCO Pad 5G"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "koto",
+   "primary_name": "REDMI Pad 2 4G",
+   "names": [
+    "REDMI Pad 2 4G",
+    "REDMI Pad 3 4G"
+   ],
+   "aliases": [
+    "REDMI Pad 3 4G"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "taiko",
+   "primary_name": "REDMI Pad 2",
+   "names": [
+    "REDMI Pad 2",
+    "REDMI Pad 3"
+   ],
+   "aliases": [
+    "REDMI Pad 3"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "flute",
+   "primary_name": "REDMI Pad 2 Pro",
+   "names": [
+    "REDMI Pad 2 Pro",
+    "POCO Pad M1"
+   ],
+   "aliases": [
+    "POCO Pad M1"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "organ",
+   "primary_name": "REDMI Pad 2 Pro 5G",
+   "names": [
+    "REDMI Pad 2 Pro 5G"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "turner",
+   "primary_name": "REDMI K Pad",
+   "names": [
+    "REDMI K Pad",
+    "Xiaomi Pad Mini"
+   ],
+   "aliases": [
+    "Xiaomi Pad Mini"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "breeze",
+   "primary_name": "Redmi 13",
+   "names": [
+    "Redmi 13",
+    "Redmi Note 13R",
+    "POCO M6 Plus"
+   ],
+   "aliases": [
+    "Redmi Note 13R",
+    "POCO M6 Plus"
+   ],
+   "series": "Redmi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "rothko",
+   "primary_name": "Xiaomi 14T Pro",
+   "names": [
+    "Xiaomi 14T Pro",
+    "Redmi K70 Ultra"
+   ],
+   "aliases": [
+    "Redmi K70 Ultra"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "goku",
+   "primary_name": "Xiaomi MIX Fold 4",
+   "names": [
+    "Xiaomi MIX Fold 4"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "ruyi",
+   "primary_name": "Xiaomi MIX Flip",
+   "names": [
+    "Xiaomi MIX Flip"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "dada",
+   "primary_name": "Xiaomi 15",
+   "names": [
+    "Xiaomi 15"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "haotian",
+   "primary_name": "Xiaomi 15 Pro",
+   "names": [
+    "Xiaomi 15 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "dijun",
+   "primary_name": "Xiaomi 15S Pro",
+   "names": [
+    "Xiaomi 15S Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "xuanyuan",
+   "primary_name": "Xiaomi 15 Ultra",
+   "names": [
+    "Xiaomi 15 Ultra"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "goya",
+   "primary_name": "Xiaomi 15T",
+   "names": [
+    "Xiaomi 15T"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "klimt",
+   "primary_name": "Xiaomi 15T Pro",
+   "names": [
+    "Xiaomi 15T Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "uke",
+   "primary_name": "Xiaomi Pad 7",
+   "names": [
+    "Xiaomi Pad 7",
+    "POCO Pad X1"
+   ],
+   "aliases": [
+    "POCO Pad X1"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "muyu",
+   "primary_name": "Xiaomi Pad 7 Pro",
+   "names": [
+    "Xiaomi Pad 7 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "violin",
+   "primary_name": "Xiaomi Pad 7S Pro",
+   "names": [
+    "Xiaomi Pad 7S Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "jinghu",
+   "primary_name": "Xiaomi Pad 7 Ultra",
+   "names": [
+    "Xiaomi Pad 7 Ultra"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "luming",
+   "primary_name": "Xiaomi Civi 5 Pro",
+   "names": [
+    "Xiaomi Civi 5 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "bixi",
+   "primary_name": "Xiaomi MIX Flip 2",
+   "names": [
+    "Xiaomi MIX Flip 2"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "dew",
+   "primary_name": "REDMI 15C",
+   "names": [
+    "REDMI 15C",
+    "POCO C85"
+   ],
+   "aliases": [
+    "POCO C85"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "tornado",
+   "primary_name": "REDMI 15C 5G",
+   "names": [
+    "REDMI 15C 5G",
+    "15R 5G",
+    "17C 5G",
+    "R80"
+   ],
+   "aliases": [
+    "15R 5G",
+    "17C 5G",
+    "R80"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "creek",
+   "primary_name": "REDMI 15 4G",
+   "names": [
+    "REDMI 15 4G",
+    "POCO M7 4G"
+   ],
+   "aliases": [
+    "POCO M7 4G"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "konghou",
+   "primary_name": "Xiaomi konghou",
+   "names": [
+    "Xiaomi Yu7 后排移动控制屏"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "spring",
+   "primary_name": "REDMI 15",
+   "names": [
+    "REDMI 15",
+    "Note 15R",
+    "POCO M7 Plus",
+    "POCO M8s"
+   ],
+   "aliases": [
+    "Note 15R",
+    "POCO M7 Plus",
+    "POCO M8s"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "pudding",
+   "primary_name": "Xiaomi 17",
+   "names": [
+    "Xiaomi 17"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "pandora",
+   "primary_name": "Xiaomi 17 Pro",
+   "names": [
+    "Xiaomi 17 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "popsicle",
+   "primary_name": "Xiaomi 17 Pro Max",
+   "names": [
+    "Xiaomi 17 Pro Max"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "nezha",
+   "primary_name": "Xiaomi 17 Ultra",
+   "names": [
+    "Xiaomi 17 Ultra"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "annibale",
+   "primary_name": "REDMI K90",
+   "names": [
+    "REDMI K90",
+    "POCO F8 Pro"
+   ],
+   "aliases": [
+    "POCO F8 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "myron",
+   "primary_name": "REDMI K90 Pro Max",
+   "names": [
+    "REDMI K90 Pro Max",
+    "POCO F8 Ultra"
+   ],
+   "aliases": [
+    "POCO F8 Ultra"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "spinel",
+   "primary_name": "REDMI Note 15 4G",
+   "names": [
+    "REDMI Note 15 4G"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "charoite",
+   "primary_name": "REDMI Note 15 Pro 4G",
+   "names": [
+    "REDMI Note 15 Pro 4G"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "kunzite",
+   "primary_name": "REDMI Note 15",
+   "names": [
+    "REDMI Note 15",
+    "POCO M8"
+   ],
+   "aliases": [
+    "POCO M8"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "lapis",
+   "primary_name": "REDMI Note 15 Pro",
+   "names": [
+    "REDMI Note 15 Pro"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "flourite",
+   "primary_name": "REDMI Note 15 Pro+",
+   "names": [
+    "REDMI Note 15 Pro+",
+    "POCO M8 Pro"
+   ],
+   "aliases": [
+    "POCO M8 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "klee",
+   "primary_name": "REDMI Turbo 5",
+   "names": [
+    "REDMI Turbo 5",
+    "POCO X8 Pro"
+   ],
+   "aliases": [
+    "POCO X8 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "dash",
+   "primary_name": "REDMI Turbo 5 Max",
+   "names": [
+    "REDMI Turbo 5 Max",
+    "POCO X8 Pro Max"
+   ],
+   "aliases": [
+    "POCO X8 Pro Max"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "arctic",
+   "primary_name": "REDMI A7 Pro",
+   "names": [
+    "REDMI A7 Pro",
+    "POCO C81",
+    "C81 Pro"
+   ],
+   "aliases": [
+    "POCO C81",
+    "C81 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "somalia",
+   "primary_name": "REDMI 17 5G",
+   "names": [
+    "REDMI 17 5G",
+    "15A 5G",
+    "A7 Pro 5G",
+    "POCO C85x"
+   ],
+   "aliases": [
+    "15A 5G",
+    "A7 Pro 5G",
+    "POCO C85x"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "prague",
+   "primary_name": "REDMI K90 Max",
+   "names": [
+    "REDMI K90 Max"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "warsaw",
+   "primary_name": "REDMI K90 Ultra",
+   "names": [
+    "REDMI K90 Ultra",
+    "REDMI K100"
+   ],
+   "aliases": [
+    "REDMI K100"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "leedsa",
+   "primary_name": "REDMI 17",
+   "names": [
+    "REDMI 17",
+    "POCO C95 Pro"
+   ],
+   "aliases": [
+    "POCO C95 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "steppe",
+   "primary_name": "REDMI M100",
+   "names": [
+    "REDMI M100",
+    "REDMI 17 5G (Global)",
+    "POCO M8x"
+   ],
+   "aliases": [
+    "REDMI 17 5G (Global)",
+    "POCO M8x"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "zephyr",
+   "primary_name": "REDMI Note 17 4G",
+   "names": [
+    "REDMI Note 17 4G"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "mist",
+   "primary_name": "REDMI Note 17",
+   "names": [
+    "REDMI Note 17",
+    "REDMI Note 18",
+    "POCO M8 Power"
+   ],
+   "aliases": [
+    "REDMI Note 18",
+    "POCO M8 Power"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "iolite",
+   "primary_name": "REDMI Note 17 Pro",
+   "names": [
+    "REDMI Note 17 Pro",
+    "POCO X8"
+   ],
+   "aliases": [
+    "POCO X8"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "brussels",
+   "primary_name": "REDMI Note 17 Pro Max",
+   "names": [
+    "REDMI Note 17 Pro Max",
+    "POCO X8 Power"
+   ],
+   "aliases": [
+    "POCO X8 Power"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "zadar",
+   "primary_name": "REDMI Note 18 Pro",
+   "names": [
+    "REDMI Note 18 Pro",
+    "REDMI Note 17S Pro"
+   ],
+   "aliases": [
+    "REDMI Note 17S Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "canberra",
+   "primary_name": "REDMI Note 18 Pro Max",
+   "names": [
+    "REDMI Note 18 Pro Max"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "athens",
+   "primary_name": "REDMI K100 Pro",
+   "names": [
+    "REDMI K100 Pro",
+    "POCO F9 Pro"
+   ],
+   "aliases": [
+    "POCO F9 Pro"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "songyuan",
+   "primary_name": "REDMI K100 Pro Max",
+   "names": [
+    "REDMI K100 Pro Max",
+    "POCO F9 Ultra"
+   ],
+   "aliases": [
+    "POCO F9 Ultra"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "yili",
+   "primary_name": "REDMI K Pad 2",
+   "names": [
+    "REDMI K Pad 2"
+   ],
+   "aliases": [],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "guitar",
+   "primary_name": "REDMI Pad 2 SE",
+   "names": [
+    "REDMI Pad 2 SE",
+    "REDMI Pad 2 9.7",
+    "POCO Pad C1"
+   ],
+   "aliases": [
+    "REDMI Pad 2 9.7",
+    "POCO Pad C1"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "erhu",
+   "primary_name": "REDMI Pad 2 SE 4G",
+   "names": [
+    "REDMI Pad 2 SE 4G",
+    "REDMI Pad 2 9.7 4G"
+   ],
+   "aliases": [
+    "REDMI Pad 2 9.7 4G"
+   ],
+   "series": "REDMI",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "byron",
+   "primary_name": "Xiaomi 17 Max",
+   "names": [
+    "Xiaomi 17 Max"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "chagall",
+   "primary_name": "Xiaomi 17T",
+   "names": [
+    "Xiaomi 17T"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "warhol",
+   "primary_name": "Xiaomi 17T Pro",
+   "names": [
+    "Xiaomi 17T Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "lhasa",
+   "primary_name": "Xiaomi 18 Fold",
+   "names": [
+    "Xiaomi 18 Fold"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "yupei",
+   "primary_name": "Xiaomi Pad 8",
+   "names": [
+    "Xiaomi Pad 8",
+    "Xiaomi Pad 9"
+   ],
+   "aliases": [
+    "Xiaomi Pad 9"
+   ],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "piano",
+   "primary_name": "Xiaomi Pad 8 Pro",
+   "names": [
+    "Xiaomi Pad 8 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "shuntian",
+   "primary_name": "Xiaomi Pad 9 Pro",
+   "names": [
+    "Xiaomi Pad 9 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "yingtian",
+   "primary_name": "Xiaomi Pad 9 Pro Max",
+   "names": [
+    "Xiaomi Pad 9 Pro Max"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "venice",
+   "primary_name": "Xiaomi 18",
+   "names": [
+    "Xiaomi 18"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "hongkong",
+   "primary_name": "Xiaomi 18 Pro",
+   "names": [
+    "Xiaomi 18 Pro"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "xiaomi",
+   "codename": "madrid",
+   "primary_name": "Xiaomi 18 Pro Max",
+   "names": [
+    "Xiaomi 18 Pro Max"
+   ],
+   "aliases": [],
+   "series": "Xiaomi",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "redmi",
+   "codename": "darwin",
+   "primary_name": "POCO X8s",
+   "names": [
+    "POCO X8s"
+   ],
+   "aliases": [],
+   "series": "POCO",
+   "year": null,
+   "regions": [],
+   "source": "Updater-KMP device-list (Apache-2.0)",
+   "source_url": "https://github.com/YuKongA/Updater-KMP/tree/device-list",
+   "updated_at": "2026-12-28"
+  }
+ ]
+}

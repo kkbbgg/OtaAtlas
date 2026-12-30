@@ -1,0 +1,259 @@
+# OtaAtlas
+
+[![CI](https://github.com/kkbbgg/OtaAtlas/actions/workflows/ci.yml/badge.svg)](https://github.com/kkbbgg/OtaAtlas/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+OtaAtlas 是一个多品牌 Android **官方 OTA 全量包查询、`downloadCheck` 链接解析与下载校验**工具，同时提供命令行程序（`ota`）与 Python 包（`ota_atlas`）。
+
+- **支持品牌**：OPPO、一加（OnePlus）、realme（欧加系）以及小米（Xiaomi，含 Redmi 机型）。
+- **统一入口**：命令行命令为 `ota`（与 `python -m ota_atlas` 等价），提供 `query` / `search`、`resolve`、`download`、`verify`、`parts`、`extract` 等子命令。
+- **合规边界**：仅访问厂商公开 OTA 接口与官方 CDN，仅支持公开稳定版全量包；不包含账号登录、风控绕过或真实设备标识伪造功能。
+
+## 功能特性
+
+| 能力 | OPPO / 一加 / realme（欧加系） | 小米 / Redmi |
+|---|---|---|
+| 在线查询（`query` / `search`） | 公开 `/update/v6` 接口（AES-CTR + RSA-OAEP 加密）；支持 `cn`、`cn_cmcc`、`in`、`global`（`gl`）等区域；`in`、`gl` 可用性较高，`eu`、`sg` 因机型与运营商而异 | `miotaV3` 公开免登录稳定版通道（`s=1`）；支持 `cn`、`global`、`eea`、`in` 等地区；自动从版本串推断 Android 版本，并支持通过 HTTP Range 读取包内元数据补全补丁日期 |
+| 链接解析（`resolve`） | `downloadCheck` 动态链接（`HEAD` 请求携带公开协议头）解析为 302 CDN 直链并读取 `Expires` 有效期；支持 `*.allawnfs.com`、`*.allawnofs.com` 等官方 CDN 直链 | `*.miui.com` 官方 CDN 直链处理；默认主链接 `superota`，备用镜像 `ultimateota`、`cdnorg`；返回 `expires_at=null`（链接中的 `t` 为签名时间戳而非过期时间） |
+| 下载与校验（`download` / `verify`） | 多段并发 + 断点续传；401/403/410 时自动用原始链接重解析；支持 MD5/SHA256 校验（官方仅提供 payload 哈希时 `verified` 为 `null`） | 多段并发 + 断点续传 + 镜像自动切换；官方整包 MD5 校验，不匹配文件自动隔离为 `.bad` 后缀 |
+
+通用能力：
+
+- **内置机型目录**：`data/catalog/` 内置 1,245 条公开机型对照记录（型号代码、中英文市场名称、别名与地区），支持通过 `ota devices` 离线搜索，并可通过 `scripts/build_catalog.py` 离线幂等重建。
+- **友好的文件命名**：默认生成 `英文设备名 (代号)_版本_地区.zip` 格式的文件名（如 `OnePlus Ace 3 Pro (PJX110)_17.0.1.200(CN01)_CN.zip`），在信息缺失、超长或文件冲突时自动安全回退为原始文件名；也可通过 `--original-name` 直接保留原名。
+- **payload 分区查看与按需抽取**：`ota parts` / `ota extract` 支持本地 zip 文件、`--package-id` 或官方链接，通过 HTTP Range 只拉取所需数据块（兼容 ZIP64），并对抽取的分区执行 SHA256 校验。工具仅输出镜像文件，不提供刷机引导。
+- **本地缓存与历史**：查询结果、解析和下载记录保存在本地 SQLite 数据库 `var/ota.db`，日志写入 `logs/ota.log`；写入前自动对 URL 签名参数、`Bearer` Token 等敏感字段脱敏。
+
+## 安装
+
+环境要求 **Python >= 3.11**。
+
+```bash
+git clone https://github.com/kkbbgg/OtaAtlas.git
+cd OtaAtlas
+```
+
+### Windows（PowerShell）
+
+```powershell
+py -3.12 -m venv .venv
+
+# 安装项目与命令行入口（运行依赖）
+.venv\Scripts\python.exe -m pip install -e .
+
+# 如需参与开发或运行测试，可安装开发依赖：
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+
+.venv/bin/python -m pip install -e .
+# 可选：开发 / 测试依赖
+.venv/bin/python -m pip install -e ".[dev]"
+```
+
+依赖声明位于 `pyproject.toml` 与 `requirements.txt`（运行依赖），测试与代码检查依赖单独维护在 `requirements-dev.txt` 及可选依赖组 `dev` 中。安装完成后可通过 `ota --help` 或 `python -m ota_atlas --help` 查看入口。
+
+## 配置
+
+OtaAtlas 默认使用内置配置即可运行，默认路径（`downloads/`、`var/`、`logs/`、`extracted/`）均相对于运行根目录解析。
+
+如需自定义配置，可将模板复制为 `config/config.toml`：
+
+```powershell
+# Windows PowerShell
+Copy-Item config.example.toml config\config.toml
+```
+
+```bash
+# macOS / Linux
+cp config.example.toml config/config.toml
+```
+
+本地配置文件 `config/config.toml` 已被 `.gitignore` 忽略，不会被 Git 跟踪。常用配置项示例（完整字段见 `config.example.toml`）：
+
+```toml
+[http]
+timeout_connect = 10.0
+timeout_read = 40.0
+api_min_interval = 3.0       # 同一主机查询最小间隔（秒）
+resolve_min_interval = 1.0
+max_retries = 3
+http2 = false
+user_agent = "OtaAtlas/0.1"
+
+[query]
+enrich_package_metadata = true   # 通过 HTTP Range 读取包内 metadata 补全安全补丁日期
+
+[download]
+segments = 4                     # 默认并发连接数
+chunk_size = 8388608             # 分段大小：8 MiB
+verify = true
+naming = "friendly"              # friendly 或 original
+naming_template = "{device} ({codename})_{version}_{region}"
+naming_fallback = "original"
+
+[paths]
+downloads_dir = "downloads"
+var_dir = "var"
+logs_dir = "logs"
+config_file = "config/config.toml"
+```
+
+### 环境变量
+
+| 变量 | 作用 | 默认值 |
+|---|---|---|
+| `OTA_ATLAS_HOME` | 覆盖运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 以及 `data/catalog`） | 自动探测（包含 `pyproject.toml` 的项目根目录，否则为当前工作目录） |
+| `OTA_DEBUG` | 设为 `1` 时，CLI 遇到未预期异常会输出完整异常堆栈 | 未设置（默认输出简洁错误信息与提示） |
+| `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` | 网络代理设置（底层 `httpx.Client(trust_env=True)` 自动读取） | 系统环境变量 |
+
+根目录的 `.env.example` 列出了环境变量模板。程序通过 `os.environ` 直接读取环境变量，不自动解析 `.env` 文件；可通过 shell、IDE 或 `direnv` 等工具将变量加载到进程环境中。
+
+## CLI 使用说明
+
+以下示例中的命令均可加 `--json` 输出结构化 JSON，便于脚本或第三方界面集成（JSON 契约详见 `docs/client-contract.md`）。
+
+### 1. 品牌列表与离线机型目录（不访问网络）
+
+```bash
+ota brands
+ota devices --search "Ace 3 Pro"
+ota devices oneplus --search "一加" --limit 10
+```
+
+### 2. 查询官方稳定版全量包
+
+`search` 是 `query` 的等价别名，两者的参数与行为完全一致。
+
+```bash
+# 小米 / Redmi 示例
+ota search --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM
+ota query --brand xiaomi --model houji --region cn --version OS2.0.5.0.VNCCNXM --json
+
+# 欧加系示例（-v / --version 需传入设备内部 OTA 版本串）
+ota search --brand realme --model RMX3706 --region cn --version "RMX3706_11.A.36_0360_202305152136"
+ota search --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45_0450_202503211524" --json
+```
+
+欧加接口的 `-v`（`--version`）参数需要填写**系统内部 OTA 版本串**（对应设备属性 `ro.build.version.ota`，可通过 `adb shell getprop ro.build.version.ota` 获取，格式如 `PJX110_11.A.38_0380_202409241710`）；传入设置界面显示的版本号（如 `14.0.1.790(CN01)`）可能被服务端拒绝并返回 `responseCode=500`。另外，欧加接口按“下一个版本”返回升级包，若需获取跨大版本的特定全量包，可直接使用官方 `downloadCheck` 链接解析或下载。
+
+### 3. 解析 downloadCheck 链接或官方直链（不下载）
+
+```bash
+ota resolve "<downloadCheck 链接或 CDN 直链>"
+ota resolve "<downloadCheck 链接或 CDN 直链>" --json
+```
+
+### 4. 下载与校验
+
+```bash
+# 仅探测文件大小与 Range 支持情况，不下载
+ota download "<官方链接>" --probe
+
+# 使用最近一次查询返回的 package id 下载到 ./downloads
+ota download --package-id <package_id> -o ./downloads
+
+# 指定备用镜像与 MD5 校验下载，保留原始文件名
+ota download "<官方链接>" --mirror "<官方备用镜像直链>" --md5 "<期望MD5>" -o ./downloads --original-name
+
+# 提高并发分段数以适配单连接限速的 CDN
+ota download "<官方链接>" --segments 40 -o ./downloads
+
+# 单独校验本地文件（省略 --md5 / --sha256 时仅计算并输出哈希）
+ota verify "./downloads/example.zip" --md5 "<期望MD5>"
+ota verify "./downloads/example.zip" --sha256 "<期望SHA256>"
+```
+
+下载相关说明：
+
+- `--segments N` 指定并发 TCP 连接数（默认 `4`）。部分 CDN 对单连接限速时，适当提高并发数（如 `16`~`40`）可提升吞吐；若出现连接超时或限流，可降低并发数，重跑相同命令即可断点续传。
+- 布尔开关选项（如 `--json`、`--probe`、`--force`、`--original-name`、`--refresh`、`--all`）均为纯开关参数，直接指定选项名即可生效，无需附加布尔取值。
+
+### 5. 查看与抽取 payload 分区（远程按需拉取，无需下载整包）
+
+```bash
+# 查看分区列表（仅读取远端包元数据与 manifest）
+ota parts "<downloadCheck 链接或 zip 直链>"
+
+# 按需抽取指定分区
+ota extract "<downloadCheck 链接或 zip 直链>" --partitions boot,init_boot -o ./extracted
+
+# 结合最近一次查询的 package id 抽取分区
+ota parts --package-id <package_id>
+ota extract --package-id <package_id> --all -o ./extracted
+```
+
+### 6. 本地状态与环境诊断
+
+```bash
+ota doctor                # 检查运行目录、Python 环境与适配器注册状态
+ota cache                 # 查看查询缓存统计（加 --clear 清空）
+ota history --limit 10    # 查看最近的本地查询与操作记录
+ota config --json         # 输出当前生效的配置与路径
+```
+
+## 开发与测试
+
+```bash
+# 运行离线测试套件（全部使用 mock 数据，不访问真实 OTA 接口）
+python -m pytest
+
+# 代码风格检查
+python -m ruff check src tests scripts
+
+# 离线幂等重建内置机型目录（纯标准库，读取 data/sources 快照）
+python scripts/build_catalog.py
+```
+
+`scripts/live_download_test.py` 是一个**手动联网的大文件下载与断点续传测试脚本**（默认查询小米 `houji` CN 包并测试中断恢复）。该脚本在独立的隔离目录 `var/live_dl_test_*` 下运行并在结束时自动清理临时数据，仅在需要联网验证下载器行为时手动执行。
+
+## 目录结构
+
+```text
+OtaAtlas/
+├─ pyproject.toml              # 包元数据、依赖与命令行入口配置
+├─ requirements.txt            # 运行依赖
+├─ requirements-dev.txt        # 测试 / lint 依赖
+├─ config.example.toml         # 配置模板（复制为 config/config.toml 后生效）
+├─ .env.example                # 环境变量参考模板
+├─ src/
+│  └─ ota_atlas/
+│     ├─ cli/main.py           # Typer CLI（query/search/resolve/download/verify/parts/extract 等）
+│     ├─ core/                 # 数据模型、注册表、机型目录、查询/解析/命名服务
+│     ├─ adapters/             # oplus（OPPO/一加/realme）与 xiaomi（Xiaomi/Redmi）适配器
+│     ├─ download/             # 分段并发下载、断点续传、镜像切换与哈希校验
+│     ├─ infra/                # 配置、HTTP 传输、限速、SQLite 缓存 Store、日志脱敏、远程 zip 读取
+│     └─ payload/              # payload manifest 解析与本地/远程分区抽取
+├─ data/                       # 公开机型目录 JSON 与公开来源快照
+├─ docs/                       # 协议说明与客户端接入契约
+├─ scripts/                    # 目录构建脚本与手动联网测试脚本
+└─ tests/                      # 离线单元测试与合成测试夹具
+```
+
+## 隐私与安全设计
+
+- **不采集真实设备标识**：欧加 `/update/v6` 请求头中的 `deviceId` 为每次请求随机生成的 64 位匿名标识，请求体 `deviceId` 为全零值；不读取或发送 IMEI、序列号、MAC、DUID 等设备标识。
+- **公开协议常量**：代码中的加密公钥与请求常量均来自厂商公开客户端或公开协议实现，用于访问公开免登录接口，不涉及任何用户私密账号凭据（协议细节见 `docs/protocol-notes.md`）。
+- **日志与存储脱敏**：`src/ota_atlas/infra/redact.py` 在写入日志前替换 `sign`、`Signature`、`token`、`s`、`t` 等 URL 参数值与 `Authorization` 请求头；`ota resolve` 的历史记录仅保存脱敏后的 URL。本地 `var/ota.db` 与 `logs/ota.log` 默认保存在运行目录内并已被 Git 忽略；对外分享日志文件前建议先确认内容已脱敏。
+- **测试数据合成**：`tests/fixtures/` 下的测试数据均为合成数据（下载路径、哈希、`TraceId` 与签名字段均为占位符），不包含真实抓包参数。
+
+安全漏洞反馈渠道与详细安全边界说明见 [SECURITY.md](SECURITY.md)。
+
+## 合规与免责声明
+
+1. 本项目仅供学习、协议研究及对个人合法持有设备进行官方系统包查询、下载与校验使用。
+2. 本工具只访问厂商公开 OTA 服务器与公开 CDN，**不破解加密授权、不绕过登录或风控、不抓取内测或受限灰度通道、不分发任何固件本体**。所有固件文件均直接下载自厂商官方服务器并保存在本地运行目录。
+3. 使用者应自行遵守 OPPO、一加、realme、小米等厂商的服务条款、知识产权规则及所在地法律法规。厂商接口策略可能随时调整，本项目不保证所有机型或地区持续可用。
+4. ColorOS、HyperOS / MIUI、Android 及各品牌名称与商标归各自权利人所有，本项目与上述厂商无隶属、授权或官方背书关系。
+5. 本软件按“现状”（AS IS）提供，不附带任何明示或默示担保。因使用或无法使用本工具、自行刷写固件或操作不当导致的设备损坏、数据丢失、保修失效或其他损失，均由使用者自行承担。
+6. 固件再分发限制：下载所得固件包的权利归对应厂商所有。请勿利用本工具从事未经授权的批量抓取或商业分发行为，并遵守各厂商的服务条款。
+
+## 许可证与第三方数据致谢
+
+- 本项目代码采用 **MIT License**（见 [LICENSE](LICENSE)）。
+- `data/` 中的机型目录数据整理自公开社区项目与公开资料（包括 `gatieme/MobileModels`、`Bartixxx32/OnePlus-antirollchecker`、`chlink2025/oplusrom`、`YuKongA/Updater-KMP` 等），相关数据版权与许可证归原项目所有。来源 URL 与快照说明见 [data/sources/README.md](data/sources/README.md) 及目录条目中的 `source` / `source_url` 字段；协议参考说明见 [docs/protocol-notes.md](docs/protocol-notes.md)。

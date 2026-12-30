@@ -1,0 +1,137 @@
+{
+  "_comment": "Sanitized mock fixture for OtaAtlas unit tests. md5, filename signature query, Validate and TraceId are synthetic placeholders, not real captures.",
+  "UserLevel": 9,
+  "LatestRom": {
+    "type": "rom",
+    "device": "houji_global",
+    "name": "2.0.206.0.VNCMIXM",
+    "description": "MIUI升级",
+    "descriptionUrl": "http://update.miui.com/updates/updateinfo/en_default.html",
+    "md5": "fedcba9876543210fedcba9876543210",
+    "codebase": "15.0",
+    "branch": "F",
+    "filename": "houji_global-ota_full-OS2.0.206.0.VNCMIXM-user-15.0-fedcba987654.zip?t=1700000000&s=MOCK_SIGN",
+    "filesize": "6.0G",
+    "version": "OS2.0.206.0.VNCMIXM",
+    "changelog": {
+      "System": [
+        {
+          "txt": "Updated the security patch to November 2025. Increased system security."
+        }
+      ]
+    },
+    "filepath": {
+      "icon": "",
+      "image": "",
+      "video": ""
+    },
+    "Validate": "MOCK_VALIDATE_SIGNATURE_PLACEHOLDER",
+    "Erase": 0,
+    "bigversion": "0",
+    "osbigversion": "2.2",
+    "isBeta": 0,
+    "isGov": 0
+  },
+  "CurrentRom": {
+    "type": "rom",
+    "device": "houji_global",
+    "name": "2.0.4.0.VNCMIXM",
+    "codebase": "15.0",
+    "branch": "F",
+    "version": "OS2.0.4.0.VNCMIXM",
+    "isBeta": 0,
+    "isGov": 0,
+    "vt": 0
+  },
+  "IncrementRom": {
+    "type": "ota",
+    "device": "houji_global",
+    "name": "2.0.206.0.VNCMIXM",
+    "description": "MIUI升级",
+    "descriptionUrl": "http://update.miui.com/updates/updateinfo/en_default.html",
+    "md5": "fedcba9876543210fedcba9876543210",
+    "codebase": "15.0",
+    "branch": "F",
+    "filename": "houji_global-ota_full-OS2.0.206.0.VNCMIXM-user-15.0-fedcba987654.zip?t=1700000000&s=MOCK_SIGN",
+    "filesize": "6.0G",
+    "version": "OS2.0.206.0.VNCMIXM",
+    "versionForApply": "OS2.0.4.0.VNCMIXM",
+    "changelog": {
+      "System": [
+        {
+          "txt": "Updated the security patch to November 2025. Increased system security."
+        }
+      ]
+    },
+    "filepath": {
+      "icon": "",
+      "image": "",
+      "video": ""
+    },
+    "Validate": "MOCK_VALIDATE_SIGNATURE_PLACEHOLDER",
+    "Erase": 0,
+    "bigversion": "0",
+    "osbigversion": "2.2",
+    "isBeta": 0,
+    "isGov": 0
+  },
+  "VersionBoot": "",
+  "MirrorList": [
+    "https://ultimateota.d.miui.com",
+    "https://superota.d.miui.com",
+    "http://superota.d.miui.com"
+  ],
+  "RetryTimes": "0",
+  "FailedThreshold": "-1",
+  "FailedTimes": "0",
+  "FailedInterval": "-1",
+  "SignalMonitor": "0",
+  "DnsType": 0,
+  "FileMirror": {
+    "icon": "https://file.update.miui.com/icon/10/",
+    "image": "http://file.update.miui.com/image/",
+    "video": "http://file.update.miui.com/video/",
+    "headimage": "http://file.update.miui.com/image/headimage/stable/"
+  },
+  "StoreIconMirror": "https://t1.market.xiaomi.com/thumbnail/webp/l459/",
+  "UseGota": 0,
+  "Signup": {
+    "version": "",
+    "total": "",
+    "rank": ""
+  },
+  "AuthResult": 0,
+  "Cta": 0,
+  "Code": {
+    "code": 2000,
+    "message": "success"
+  },
+  "GentleNotice": {
+    "text": "<p>Attention</p> <li>&#160;System updates won't delete any of your data, but it's a good idea to back it up before updating, just in case.</li> <li>&#160;The software update package will be deleted once the update is complete and won't occupy storage space on your device.</li><li>&#160;After the update, the system will perform a series of in-depth optimizations in the background to improve your overall experience. During this time, your device may feel warm or use more battery than usual—this is normal and should go back to usual within 1 to 3 days.</li> <li>&#160;If you run into any issues, you can get help or share your feedback through the \"Service & feedback\" app.</li> <li>&#160;Learn more about Xiaomi HyperOS in Xiaomi Community</li>"
+  },
+  "RConfig": {
+    "focusNotify": 0,
+    "demoForceUpgrade": 0
+  },
+  "TraceId": "00000000000000000000000000000000",
+  "UserCmtLink": {
+    "sw": 0
+  },
+  "CrossRomCode": {
+    "code": 2000,
+    "message": "success"
+  },
+  "LatestRomCode": {
+    "code": 2000,
+    "message": "success"
+  },
+  "xmsUpdateInfo": {
+    "hasXmsUpdate": 0,
+    "pkgCnt": 0,
+    "prio": 0,
+    "gentleNotice": {
+      "text": "<p>Notes</p> <li> If any apps have already been updated to the latest version via other channels, this installation won't affect them.</li> <li> None of your data will be deleted during this system update. However, we still recommend backing up your data before updating.</li> <li> Software update packages will be deleted after the update is complete and won't occupy storage space.</li> <li> After the update, the system will perform a series of deep optimizations in the background to improve user experience. During this process, the device may heat up and consume more power. This is normal, and will resolve on its own within 1 to 3 days.</li> <li> If you encounter any issues, report problems and ask for help in Feedback.</li> <li> For more tips on using Xiaomi HyperOS, join the discussion in Xiaomi Community.</li>"
+    }
+  },
+  "patchInfo": []
+}

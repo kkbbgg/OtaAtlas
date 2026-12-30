@@ -1,0 +1,6463 @@
+{
+ "brand": "realme",
+ "version": 1,
+ "updated_at": "2026-12-28",
+ "source": "Merged public sources (MobileModels, ARB metadata, oplusrom links, curated seeds)",
+ "entries": [
+  {
+   "brand": "realme",
+   "codename": "CPH1859",
+   "primary_name": "realme 1",
+   "names": [
+    "realme 1"
+   ],
+   "aliases": [],
+   "series": "realme",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "CPH1861",
+   "primary_name": "realme 1",
+   "names": [
+    "realme 1"
+   ],
+   "aliases": [],
+   "series": "realme",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2102",
+   "primary_name": "realme Pad",
+   "names": [
+    "realme Pad",
+    "realme Pad LTE"
+   ],
+   "aliases": [
+    "realme Pad LTE"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2103",
+   "primary_name": "realme Pad",
+   "names": [
+    "realme Pad",
+    "realme Pad Wi-Fi"
+   ],
+   "aliases": [
+    "realme Pad Wi-Fi"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2105",
+   "primary_name": "realme Pad mini",
+   "names": [
+    "realme Pad mini",
+    "realme Pad mini LTE"
+   ],
+   "aliases": [
+    "realme Pad mini LTE"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2106",
+   "primary_name": "realme Pad mini",
+   "names": [
+    "realme Pad mini",
+    "realme Pad mini Wi-Fi"
+   ],
+   "aliases": [
+    "realme Pad mini Wi-Fi"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2107",
+   "primary_name": "realme Pad X",
+   "names": [
+    "realme Pad X",
+    "realme Pad X 5G"
+   ],
+   "aliases": [
+    "realme Pad X 5G"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2108",
+   "primary_name": "realme Pad X",
+   "names": [
+    "realme Pad X",
+    "realme Pad X Wi-Fi",
+    "真我平板 X",
+    "realme RMP2108"
+   ],
+   "aliases": [
+    "realme Pad X Wi-Fi",
+    "真我平板 X"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2204",
+   "primary_name": "realme Pad 2",
+   "names": [
+    "realme Pad 2",
+    "realme Pad 2 LTE"
+   ],
+   "aliases": [
+    "realme Pad 2 LTE"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2205",
+   "primary_name": "realme Pad 2",
+   "names": [
+    "realme Pad 2",
+    "realme Pad 2 Wi-Fi"
+   ],
+   "aliases": [
+    "realme Pad 2 Wi-Fi"
+   ],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMP2402",
+   "primary_name": "realme Pad 2 Lite",
+   "names": [
+    "realme Pad 2 Lite"
+   ],
+   "aliases": [],
+   "series": "Pad",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1801",
+   "primary_name": "realme 2 Pro",
+   "names": [
+    "realme 2 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1805",
+   "primary_name": "realme 2",
+   "names": [
+    "realme 2",
+    "realme C1"
+   ],
+   "aliases": [
+    "realme C1"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1821",
+   "primary_name": "realme 3",
+   "names": [
+    "realme 3"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1822",
+   "primary_name": "realme 3",
+   "names": [
+    "realme 3"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1825",
+   "primary_name": "realme 3",
+   "names": [
+    "realme 3"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1827",
+   "primary_name": "realme 3i",
+   "names": [
+    "realme 3i"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1831",
+   "primary_name": "realme U1",
+   "names": [
+    "realme U1"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1833",
+   "primary_name": "realme U1",
+   "names": [
+    "realme U1"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1851",
+   "primary_name": "realme 3 Pro",
+   "names": [
+    "realme 3 Pro",
+    "真我 X 青春版",
+    "realme X Lite"
+   ],
+   "aliases": [
+    "真我 X 青春版"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1853",
+   "primary_name": "realme 3 Pro",
+   "names": [
+    "realme 3 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1901",
+   "primary_name": "realme X",
+   "names": [
+    "realme X",
+    "真我 X"
+   ],
+   "aliases": [
+    "真我 X"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1911",
+   "primary_name": "realme 5",
+   "names": [
+    "realme 5"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1915",
+   "primary_name": "realme 5",
+   "names": [
+    "realme 5"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1919",
+   "primary_name": "realme 5",
+   "names": [
+    "realme 5"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1921",
+   "primary_name": "realme XT",
+   "names": [
+    "realme XT",
+    "realme XT Global"
+   ],
+   "aliases": [
+    "realme XT Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1922",
+   "primary_name": "realme XT",
+   "names": [
+    "realme XT",
+    "realme XT India"
+   ],
+   "aliases": [
+    "realme XT India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1925",
+   "primary_name": "realme 5",
+   "names": [
+    "realme 5",
+    "realme 5s"
+   ],
+   "aliases": [
+    "realme 5s"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1926",
+   "primary_name": "realme 5",
+   "names": [
+    "realme 5"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1927",
+   "primary_name": "realme 5",
+   "names": [
+    "realme 5"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1931",
+   "primary_name": "realme X2 Pro",
+   "names": [
+    "realme X2 Pro",
+    "真我 X2 Pro"
+   ],
+   "aliases": [
+    "samurai",
+    "真我 X2 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1941",
+   "primary_name": "realme C2",
+   "names": [
+    "realme C2"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1942",
+   "primary_name": "realme C2",
+   "names": [
+    "realme C2"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1943",
+   "primary_name": "realme C2",
+   "names": [
+    "realme C2"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1945",
+   "primary_name": "realme C2",
+   "names": [
+    "realme C2"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1946",
+   "primary_name": "realme C2",
+   "names": [
+    "realme C2"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1971",
+   "primary_name": "realme 5 Pro",
+   "names": [
+    "realme 5 Pro",
+    "真我 Q",
+    "realme Q"
+   ],
+   "aliases": [
+    "真我 Q"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1973",
+   "primary_name": "realme 5 Pro",
+   "names": [
+    "realme 5 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1991",
+   "primary_name": "realme X2",
+   "names": [
+    "真我 X2",
+    "realme X2"
+   ],
+   "aliases": [
+    "真我 X2"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1992",
+   "primary_name": "realme X2",
+   "names": [
+    "realme X2",
+    "realme X2 India"
+   ],
+   "aliases": [
+    "realme X2 India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX1993",
+   "primary_name": "realme X2",
+   "names": [
+    "realme X2",
+    "realme X2 Global"
+   ],
+   "aliases": [
+    "realme X2 Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2001",
+   "primary_name": "realme 6",
+   "names": [
+    "realme 6"
+   ],
+   "aliases": [
+    "nemo"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2002",
+   "primary_name": "realme 6s",
+   "names": [
+    "realme 6s",
+    "realme 6s Global",
+    "realme 6i",
+    "realme 6i India",
+    "realme Narzo",
+    "realme Narzo Indonesia"
+   ],
+   "aliases": [
+    "realme 6s Global",
+    "nemo",
+    "realme 6i India",
+    "realme 6i",
+    "realme Narzo Indonesia",
+    "realme Narzo"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2003",
+   "primary_name": "realme 6",
+   "names": [
+    "realme 6"
+   ],
+   "aliases": [
+    "nemo"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2020",
+   "primary_name": "realme C3",
+   "names": [
+    "realme C3",
+    "realme C3 Global",
+    "realme Narzo 10A",
+    "realme Narzo 10A India"
+   ],
+   "aliases": [
+    "realme C3 Global",
+    "monet",
+    "realme Narzo 10A India",
+    "realme Narzo 10A"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2021",
+   "primary_name": "realme C3",
+   "names": [
+    "realme C3",
+    "realme C3 Global"
+   ],
+   "aliases": [
+    "realme C3 Global",
+    "monet"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2022",
+   "primary_name": "realme C3",
+   "names": [
+    "realme C3",
+    "realme C3 Global"
+   ],
+   "aliases": [
+    "realme C3 Global",
+    "monet"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2025",
+   "primary_name": "realme X50",
+   "names": [
+    "真我 X50",
+    "真我 X50 5G 移动版",
+    "realme X50"
+   ],
+   "aliases": [
+    "真我 X50 5G 移动版",
+    "真我 X50"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2027",
+   "primary_name": "realme C3",
+   "names": [
+    "realme C3",
+    "realme C3 India",
+    "realme C3i",
+    "realme C3i Vietnam"
+   ],
+   "aliases": [
+    "realme C3 India",
+    "monet",
+    "realme C3i Vietnam",
+    "realme C3i"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2030",
+   "primary_name": "realme 5i",
+   "names": [
+    "realme 5i"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2031",
+   "primary_name": "realme 5i",
+   "names": [
+    "realme 5i"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2032",
+   "primary_name": "realme 5i",
+   "names": [
+    "realme 5i"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2040",
+   "primary_name": "realme 6i",
+   "names": [
+    "realme 6i",
+    "realme 6i EU",
+    "realme Narzo 10",
+    "realme Narzo 10 India"
+   ],
+   "aliases": [
+    "realme 6i EU",
+    "realme Narzo 10 India",
+    "realme Narzo 10"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2041",
+   "primary_name": "realme 6i",
+   "names": [
+    "realme 6i",
+    "realme 6i Global"
+   ],
+   "aliases": [
+    "realme 6i Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2042",
+   "primary_name": "realme 6i",
+   "names": [
+    "realme 6i",
+    "realme 6i Global"
+   ],
+   "aliases": [
+    "realme 6i Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2050",
+   "primary_name": "realme Narzo 20A",
+   "names": [
+    "realme Narzo 20A"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2051",
+   "primary_name": "realme X50",
+   "names": [
+    "真我 X50",
+    "真我 X50 5G 全网通版",
+    "realme X50"
+   ],
+   "aliases": [
+    "真我 X50 5G 全网通版",
+    "真我 X50"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2052",
+   "primary_name": "realme X50t",
+   "names": [
+    "真我 X50t",
+    "真我 X50t 5G 电信合作版",
+    "realme X50t"
+   ],
+   "aliases": [
+    "真我 X50t 5G 电信合作版",
+    "真我 X50t"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2061",
+   "primary_name": "realme 6 Pro",
+   "names": [
+    "realme 6 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2063",
+   "primary_name": "realme 6 Pro",
+   "names": [
+    "realme 6 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2071",
+   "primary_name": "realme X50 Pro",
+   "names": [
+    "真我 X50 Pro 5G",
+    "realme X50 Pro"
+   ],
+   "aliases": [
+    "真我 X50 Pro 5G",
+    "bladerunner"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2072",
+   "primary_name": "realme X50 Pro Gaming",
+   "names": [
+    "真我 X50 Pro 玩家版",
+    "realme X50 Pro Gaming"
+   ],
+   "aliases": [
+    "真我 X50 Pro 玩家版",
+    "bladerunner_48m"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2075",
+   "primary_name": "realme X50 Pro",
+   "names": [
+    "realme X50 Pro",
+    "realme X50 Pro Global"
+   ],
+   "aliases": [
+    "realme X50 Pro Global",
+    "bladerunner"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2076",
+   "primary_name": "realme X50 Pro",
+   "names": [
+    "realme X50 Pro",
+    "realme X50 Pro India"
+   ],
+   "aliases": [
+    "realme X50 Pro India",
+    "bladerunner"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2081",
+   "primary_name": "realme X3",
+   "names": [
+    "realme X3",
+    "realme X3 India"
+   ],
+   "aliases": [
+    "realme X3 India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2083",
+   "primary_name": "realme X3",
+   "names": [
+    "realme X3",
+    "realme X3 Global"
+   ],
+   "aliases": [
+    "realme X3 Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2085",
+   "primary_name": "realme X3 SuperZoom",
+   "names": [
+    "realme X3 SuperZoom",
+    "realme X3 SuperZoom India"
+   ],
+   "aliases": [
+    "realme X3 SuperZoom India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2086",
+   "primary_name": "realme X3 SuperZoom",
+   "names": [
+    "realme X3 SuperZoom",
+    "realme X3 SuperZoom Global"
+   ],
+   "aliases": [
+    "realme X3 SuperZoom Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2101",
+   "primary_name": "realme C17",
+   "names": [
+    "realme C17"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2103",
+   "primary_name": "realme 7i",
+   "names": [
+    "realme 7i",
+    "realme 7i India"
+   ],
+   "aliases": [
+    "realme 7i India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2104",
+   "primary_name": "realme 7i",
+   "names": [
+    "realme 7i",
+    "realme 7i India"
+   ],
+   "aliases": [
+    "realme 7i India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2111",
+   "primary_name": "realme 7 5G",
+   "names": [
+    "realme 7 5G",
+    "真我 V5",
+    "真我 V5 5G 全网通版",
+    "realme V5"
+   ],
+   "aliases": [
+    "真我 V5 5G 全网通版",
+    "真我 V5"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2112",
+   "primary_name": "realme V5",
+   "names": [
+    "真我 V5",
+    "真我 V5 5G 运营商定制版",
+    "realme V5"
+   ],
+   "aliases": [
+    "真我 V5 5G 运营商定制版",
+    "真我 V5"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2117",
+   "primary_name": "realme Narzo 30 Pro",
+   "names": [
+    "realme Narzo 30 Pro",
+    "realme Narzo 30 Pro 5G",
+    "真我 Q2",
+    "真我 Q2 5G",
+    "realme Q2"
+   ],
+   "aliases": [
+    "realme Narzo 30 Pro 5G",
+    "真我 Q2 5G",
+    "真我 Q2"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2121",
+   "primary_name": "realme X7 Pro",
+   "names": [
+    "realme X7 Pro",
+    "真我 X7 Pro",
+    "真我 X7 Pro 5G"
+   ],
+   "aliases": [
+    "真我 X7 Pro 5G",
+    "真我 X7 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2141",
+   "primary_name": "realme X50m",
+   "names": [
+    "真我 X50m",
+    "真我 X50m 5G",
+    "realme X50m"
+   ],
+   "aliases": [
+    "真我 X50m 5G",
+    "真我 X50m"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2142",
+   "primary_name": "realme X50m",
+   "names": [
+    "真我 X50m",
+    "真我 X50m 5G 运营商定制版",
+    "realme X50m"
+   ],
+   "aliases": [
+    "真我 X50m 5G 运营商定制版",
+    "真我 X50m"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2144",
+   "primary_name": "realme X50",
+   "names": [
+    "realme X50",
+    "realme X50 Global"
+   ],
+   "aliases": [
+    "realme X50 Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2151",
+   "primary_name": "realme 7",
+   "names": [
+    "realme 7",
+    "realme 7 India"
+   ],
+   "aliases": [
+    "realme 7 India",
+    "salaa"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2155",
+   "primary_name": "realme 7",
+   "names": [
+    "realme 7",
+    "realme 7 Global"
+   ],
+   "aliases": [
+    "realme 7 Global",
+    "salaa"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2156",
+   "primary_name": "realme Narzo 30",
+   "names": [
+    "realme Narzo 30"
+   ],
+   "aliases": [
+    "salaa"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2161",
+   "primary_name": "realme Narzo 20 Pro",
+   "names": [
+    "realme Narzo 20 Pro",
+    "realme Narzo 20 Pro India"
+   ],
+   "aliases": [
+    "realme Narzo 20 Pro India",
+    "salaa"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2163",
+   "primary_name": "realme Narzo 20 Pro",
+   "names": [
+    "realme Narzo 20 Pro",
+    "realme Narzo 20 Pro Global"
+   ],
+   "aliases": [
+    "realme Narzo 20 Pro Global",
+    "salaa"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2170",
+   "primary_name": "realme 7 Pro",
+   "names": [
+    "realme 7 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2173",
+   "primary_name": "realme Q2 Pro",
+   "names": [
+    "真我 Q2 Pro",
+    "真我 Q2 Pro 5G",
+    "realme Q2 Pro"
+   ],
+   "aliases": [
+    "真我 Q2 Pro 5G",
+    "真我 Q2 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2176",
+   "primary_name": "realme X7",
+   "names": [
+    "真我 X7",
+    "真我 X7 5G",
+    "realme X7"
+   ],
+   "aliases": [
+    "真我 X7 5G",
+    "真我 X7"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2180",
+   "primary_name": "realme C15",
+   "names": [
+    "realme C15"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2181",
+   "primary_name": "realme C15",
+   "names": [
+    "realme C15"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2183",
+   "primary_name": "realme C15",
+   "names": [
+    "realme C15"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2184",
+   "primary_name": "realme C12",
+   "names": [
+    "realme C12"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2185",
+   "primary_name": "realme C11",
+   "names": [
+    "realme C11"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2186",
+   "primary_name": "realme C11",
+   "names": [
+    "realme C11"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2189",
+   "primary_name": "realme C12",
+   "names": [
+    "realme C12"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2191",
+   "primary_name": "realme Narzo 20",
+   "names": [
+    "realme Narzo 20",
+    "realme Narzo 20 Global"
+   ],
+   "aliases": [
+    "realme Narzo 20 Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2193",
+   "primary_name": "realme 7i",
+   "names": [
+    "realme 7i",
+    "realme 7i Global",
+    "realme Narzo 20",
+    "realme Narzo 20 India"
+   ],
+   "aliases": [
+    "realme 7i Global",
+    "realme Narzo 20 India",
+    "realme Narzo 20"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2195",
+   "primary_name": "realme C15 Qualcomm Edition",
+   "names": [
+    "realme C15 Qualcomm Edition"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2200",
+   "primary_name": "realme Q2i",
+   "names": [
+    "真我 Q2i",
+    "真我 Q2i 5G",
+    "realme Q2i",
+    "真我 V3",
+    "真我 V3 5G 全网通版",
+    "realme V3"
+   ],
+   "aliases": [
+    "真我 Q2i 5G",
+    "真我 Q2i",
+    "真我 V3 5G 全网通版",
+    "真我 V3"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2201",
+   "primary_name": "realme V3",
+   "names": [
+    "真我 V3",
+    "真我 V3 5G 运营商定制版",
+    "realme V3"
+   ],
+   "aliases": [
+    "真我 V3 5G 运营商定制版",
+    "真我 V3"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2202",
+   "primary_name": "realme GT",
+   "names": [
+    "realme GT",
+    "realme GT 5G",
+    "真我 GT",
+    "真我 GT 5G"
+   ],
+   "aliases": [
+    "realme GT 5G",
+    "真我 GT 5G",
+    "真我 GT"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX2205",
+   "primary_name": "realme Q3 Pro",
+   "names": [
+    "真我 Q3 Pro",
+    "真我 Q3 Pro 5G",
+    "realme Q3 Pro"
+   ],
+   "aliases": [
+    "真我 Q3 Pro 5G",
+    "真我 Q3 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3031",
+   "primary_name": "realme X7 Max",
+   "names": [
+    "realme X7 Max",
+    "真我 GT Neo",
+    "真我 GT Neo 5G",
+    "realme GT Neo"
+   ],
+   "aliases": [
+    "真我 GT Neo 5G",
+    "真我 GT Neo"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3041",
+   "primary_name": "realme V13",
+   "names": [
+    "真我 V13",
+    "真我 V13 5G 全网通版",
+    "realme V13"
+   ],
+   "aliases": [
+    "真我 V13 5G 全网通版",
+    "真我 V13"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3042",
+   "primary_name": "realme Q3i",
+   "names": [
+    "真我 Q3i",
+    "真我 Q3i 5G",
+    "realme Q3i"
+   ],
+   "aliases": [
+    "真我 Q3i 5G",
+    "真我 Q3i"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3043",
+   "primary_name": "realme V13",
+   "names": [
+    "真我 V13",
+    "真我 V13 5G 运营商定制版",
+    "realme V13"
+   ],
+   "aliases": [
+    "真我 V13 5G 运营商定制版",
+    "真我 V13"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3061",
+   "primary_name": "realme C20",
+   "names": [
+    "realme C20"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3063",
+   "primary_name": "realme C20",
+   "names": [
+    "realme C20"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3081",
+   "primary_name": "realme 8 Pro",
+   "names": [
+    "realme 8 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3085",
+   "primary_name": "realme 8",
+   "names": [
+    "realme 8"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3092",
+   "primary_name": "realme X7",
+   "names": [
+    "realme X7",
+    "realme X7 India",
+    "真我 V15",
+    "真我 V15 5G 全网通版",
+    "realme V15"
+   ],
+   "aliases": [
+    "realme X7 India",
+    "真我 V15 5G 全网通版",
+    "真我 V15"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3093",
+   "primary_name": "realme V15",
+   "names": [
+    "真我 V15",
+    "真我 V15 5G 运营商定制版",
+    "realme V15"
+   ],
+   "aliases": [
+    "真我 V15 5G 运营商定制版",
+    "真我 V15"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3115",
+   "primary_name": "realme X7 Pro Ultra",
+   "names": [
+    "真我 X7 Pro 至尊版",
+    "真我 X7 Pro 至尊版 5G 全网通版",
+    "realme X7 Pro Ultra"
+   ],
+   "aliases": [
+    "真我 X7 Pro 至尊版 5G 全网通版",
+    "真我 X7 Pro 至尊版"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3116",
+   "primary_name": "realme X7 Pro Ultra",
+   "names": [
+    "真我 X7 Pro 至尊版",
+    "真我 X7 Pro 至尊版 5G 运营商定制版",
+    "realme X7 Pro Ultra"
+   ],
+   "aliases": [
+    "真我 X7 Pro 至尊版 5G 运营商定制版",
+    "真我 X7 Pro 至尊版"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3121",
+   "primary_name": "realme V11",
+   "names": [
+    "真我 V11",
+    "真我 V11 5G 全网通版",
+    "realme V11"
+   ],
+   "aliases": [
+    "真我 V11 5G 全网通版",
+    "真我 V11"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3122",
+   "primary_name": "realme V11",
+   "names": [
+    "真我 V11",
+    "真我 V11 5G 运营商定制版",
+    "realme V11"
+   ],
+   "aliases": [
+    "真我 V11 5G 运营商定制版",
+    "真我 V11"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3125",
+   "primary_name": "realme V11s",
+   "names": [
+    "真我 V11s",
+    "真我 V11s 5G",
+    "realme V11s"
+   ],
+   "aliases": [
+    "真我 V11s 5G",
+    "真我 V11s"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3142",
+   "primary_name": "realme RMX3142",
+   "names": [
+    "真我 Q3 Pro 狂欢版",
+    "realme RMX3142"
+   ],
+   "aliases": [
+    "真我 Q3 Pro 狂欢版"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3151",
+   "primary_name": "realme 8i",
+   "names": [
+    "realme 8i"
+   ],
+   "aliases": [
+    "spaced"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3161",
+   "primary_name": "realme Q3",
+   "names": [
+    "真我 Q3",
+    "真我 Q3 5G",
+    "realme Q3"
+   ],
+   "aliases": [
+    "真我 Q3 5G",
+    "真我 Q3"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3171",
+   "primary_name": "realme Narzo 30A",
+   "names": [
+    "realme Narzo 30A"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3191",
+   "primary_name": "realme C25",
+   "names": [
+    "realme C25"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3193",
+   "primary_name": "realme C25",
+   "names": [
+    "realme C25"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3195",
+   "primary_name": "realme C25s",
+   "names": [
+    "realme C25s"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3197",
+   "primary_name": "realme C25s",
+   "names": [
+    "realme C25s"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3201",
+   "primary_name": "realme C21",
+   "names": [
+    "realme C21"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3202",
+   "primary_name": "realme C21",
+   "names": [
+    "realme C21"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3203",
+   "primary_name": "realme C21",
+   "names": [
+    "realme C21"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3231",
+   "primary_name": "realme C11 2021",
+   "names": [
+    "realme C11 2021",
+    "realme Narzo 50i",
+    "realme Narzo 50i India"
+   ],
+   "aliases": [
+    "realme Narzo 50i India",
+    "realme Narzo 50i"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3235",
+   "primary_name": "realme Narzo 50i",
+   "names": [
+    "realme Narzo 50i",
+    "realme Narzo 50i Global"
+   ],
+   "aliases": [
+    "realme Narzo 50i Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3241",
+   "primary_name": "realme 8 5G",
+   "names": [
+    "realme 8 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3242",
+   "primary_name": "realme Narzo 30 5G",
+   "names": [
+    "realme Narzo 30 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3261",
+   "primary_name": "realme C21Y",
+   "names": [
+    "realme C21Y"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3262",
+   "primary_name": "realme C21Y",
+   "names": [
+    "realme C21Y"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3263",
+   "primary_name": "realme C21Y",
+   "names": [
+    "realme C21Y"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3265",
+   "primary_name": "realme C25Y",
+   "names": [
+    "realme C25Y"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3269",
+   "primary_name": "realme C25Y",
+   "names": [
+    "realme C25Y"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3286",
+   "primary_name": "realme Narzo 50",
+   "names": [
+    "realme Narzo 50"
+   ],
+   "aliases": [
+    "spaced"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3300",
+   "primary_name": "realme GT2 Pro",
+   "names": [
+    "真我 GT2 Pro",
+    "realme GT2 Pro"
+   ],
+   "aliases": [
+    "真我 GT2 Pro",
+    "ferrari"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3301",
+   "primary_name": "realme GT 2 Pro",
+   "names": [
+    "realme GT 2 Pro",
+    "realme GT 2 Pro 5G"
+   ],
+   "aliases": [
+    "realme GT 2 Pro 5G"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3310",
+   "primary_name": "realme GT2",
+   "names": [
+    "真我 GT2",
+    "realme GT2"
+   ],
+   "aliases": [
+    "真我 GT2",
+    "porsche"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3311",
+   "primary_name": "realme GT 2",
+   "names": [
+    "realme GT 2",
+    "realme GT 2 5G"
+   ],
+   "aliases": [
+    "realme GT 2 5G",
+    "porsche"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3312",
+   "primary_name": "realme GT 2",
+   "names": [
+    "realme GT 2",
+    "realme GT 2 5G"
+   ],
+   "aliases": [
+    "realme GT 2 5G",
+    "porsche"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3350",
+   "primary_name": "realme RMX3350",
+   "names": [
+    "真我 GT Neo 闪速版",
+    "realme RMX3350"
+   ],
+   "aliases": [
+    "真我 GT Neo 闪速版"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3357",
+   "primary_name": "realme GT Neo2T",
+   "names": [
+    "真我 GT Neo2T",
+    "realme GT Neo2T"
+   ],
+   "aliases": [
+    "真我 GT Neo2T"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3360",
+   "primary_name": "realme GT Master Edition",
+   "names": [
+    "realme GT Master Edition"
+   ],
+   "aliases": [
+    "lunaa"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3361",
+   "primary_name": "realme GT Master",
+   "names": [
+    "真我 GT 大师版",
+    "realme GT Master"
+   ],
+   "aliases": [
+    "真我 GT 大师版",
+    "lunaa"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3363",
+   "primary_name": "realme GT Master Edition",
+   "names": [
+    "realme GT Master Edition"
+   ],
+   "aliases": [
+    "lunaa"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3366",
+   "primary_name": "realme RMX3366",
+   "names": [
+    "真我 GT 大师探索版",
+    "realme RMX3366"
+   ],
+   "aliases": [
+    "真我 GT 大师探索版",
+    "rivena"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3370",
+   "primary_name": "realme GT NEO 2",
+   "names": [
+    "realme GT NEO 2",
+    "realme GT NEO 2 5G",
+    "真我 GT Neo2",
+    "realme GT Neo2"
+   ],
+   "aliases": [
+    "realme GT NEO 2 5G",
+    "bitra",
+    "真我 GT Neo2"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3371",
+   "primary_name": "realme GT NEO 3T",
+   "names": [
+    "realme GT NEO 3T"
+   ],
+   "aliases": [
+    "spartan"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3372",
+   "primary_name": "realme Q5 Pro",
+   "names": [
+    "真我 Q5 Pro",
+    "realme Q5 Pro"
+   ],
+   "aliases": [
+    "真我 Q5 Pro",
+    "spartan"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3381",
+   "primary_name": "realme 8s 5G",
+   "names": [
+    "realme 8s 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3388",
+   "primary_name": "realme 9 5G",
+   "names": [
+    "realme 9 5G",
+    "realme 9 5G India"
+   ],
+   "aliases": [
+    "realme 9 5G India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3392",
+   "primary_name": "realme 9 Pro+ 5G",
+   "names": [
+    "realme 9 Pro+ 5G",
+    "realme 9 Pro+ 5G India"
+   ],
+   "aliases": [
+    "realme 9 Pro+ 5G India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3393",
+   "primary_name": "realme 9 Pro+ 5G",
+   "names": [
+    "realme 9 Pro+ 5G",
+    "realme 9 Pro+ 5G Global"
+   ],
+   "aliases": [
+    "realme 9 Pro+ 5G Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3395",
+   "primary_name": "realme Narzo 50 Pro",
+   "names": [
+    "realme Narzo 50 Pro",
+    "realme Narzo 50 Pro 5G India"
+   ],
+   "aliases": [
+    "realme Narzo 50 Pro 5G India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3396",
+   "primary_name": "realme Narzo 50 Pro",
+   "names": [
+    "realme Narzo 50 Pro",
+    "realme Narzo 50 Pro 5G Global"
+   ],
+   "aliases": [
+    "realme Narzo 50 Pro 5G Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3430",
+   "primary_name": "realme Narzo 50A",
+   "names": [
+    "realme Narzo 50A"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3461",
+   "primary_name": "realme 9 5G Speed Edition",
+   "names": [
+    "realme 9 5G Speed Edition",
+    "realme 9 5G Speed Edition India",
+    "真我 Q3s",
+    "realme Q3s"
+   ],
+   "aliases": [
+    "realme 9 5G Speed Edition India",
+    "真我 Q3s"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3462",
+   "primary_name": "realme Q3t",
+   "names": [
+    "真我 Q3t",
+    "realme Q3t"
+   ],
+   "aliases": [
+    "真我 Q3t"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3471",
+   "primary_name": "realme 9 Pro 5G",
+   "names": [
+    "realme 9 Pro 5G",
+    "realme 9 Pro 5G India"
+   ],
+   "aliases": [
+    "realme 9 Pro 5G India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3472",
+   "primary_name": "realme 9 Pro 5G",
+   "names": [
+    "realme 9 Pro 5G",
+    "realme 9 Pro 5G Global"
+   ],
+   "aliases": [
+    "realme 9 Pro 5G Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3474",
+   "primary_name": "realme 9 5G",
+   "names": [
+    "realme 9 5G",
+    "realme 9 5G EU"
+   ],
+   "aliases": [
+    "realme 9 5G EU"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3475",
+   "primary_name": "realme V25",
+   "names": [
+    "真我 V25",
+    "realme V25"
+   ],
+   "aliases": [
+    "真我 V25"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3478",
+   "primary_name": "realme Q5",
+   "names": [
+    "真我 Q5",
+    "realme Q5"
+   ],
+   "aliases": [
+    "真我 Q5"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3491",
+   "primary_name": "realme 9i",
+   "names": [
+    "realme 9i",
+    "realme 9i India / Global"
+   ],
+   "aliases": [
+    "realme 9i India / Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3492",
+   "primary_name": "realme 9i",
+   "names": [
+    "realme 9i"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3493",
+   "primary_name": "realme 9i",
+   "names": [
+    "realme 9i",
+    "realme 9i EU"
+   ],
+   "aliases": [
+    "realme 9i EU"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3501",
+   "primary_name": "realme C31",
+   "names": [
+    "realme C31"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3502",
+   "primary_name": "realme C31",
+   "names": [
+    "realme C31"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3503",
+   "primary_name": "realme C31",
+   "names": [
+    "realme C31"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3506",
+   "primary_name": "realme Narzo 50i Prime",
+   "names": [
+    "realme Narzo 50i Prime"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3511",
+   "primary_name": "realme C35",
+   "names": [
+    "realme C35"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3512",
+   "primary_name": "realme C35",
+   "names": [
+    "realme C35"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3513",
+   "primary_name": "realme C35",
+   "names": [
+    "realme C35"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3516",
+   "primary_name": "realme Narzo 50A Prime",
+   "names": [
+    "realme Narzo 50A Prime"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3517",
+   "primary_name": "realme Narzo 50A Prime",
+   "names": [
+    "realme Narzo 50A Prime"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3521",
+   "primary_name": "realme 9",
+   "names": [
+    "realme 9"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3551",
+   "primary_name": "realme RMX3551",
+   "names": [
+    "真我 GT2 大师探索版",
+    "realme RMX3551"
+   ],
+   "aliases": [
+    "真我 GT2 大师探索版",
+    "jennie"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3560",
+   "primary_name": "realme GT Neo3",
+   "names": [
+    "真我 GT Neo3",
+    "真我 GT Neo3 80W",
+    "realme GT Neo3"
+   ],
+   "aliases": [
+    "真我 GT Neo3 80W",
+    "真我 GT Neo3"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3561",
+   "primary_name": "realme GT NEO 3",
+   "names": [
+    "realme GT NEO 3"
+   ],
+   "aliases": [],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3562",
+   "primary_name": "realme GT Neo3",
+   "names": [
+    "真我 GT Neo3",
+    "真我 GT Neo3 150W",
+    "realme GT Neo3"
+   ],
+   "aliases": [
+    "真我 GT Neo3 150W",
+    "真我 GT Neo3"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3563",
+   "primary_name": "realme GT NEO 3",
+   "names": [
+    "realme GT NEO 3",
+    "realme GT NEO 3 150W"
+   ],
+   "aliases": [
+    "realme GT NEO 3 150W"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3571",
+   "primary_name": "realme Narzo 50 5G",
+   "names": [
+    "realme Narzo 50 5G",
+    "realme Narzo 50 5G India",
+    "真我 V23",
+    "realme V23"
+   ],
+   "aliases": [
+    "realme Narzo 50 5G India",
+    "真我 V23"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global",
+    "cn"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md; MobileModels:mm_realme_cn.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3572",
+   "primary_name": "realme Narzo 50 5G",
+   "names": [
+    "realme Narzo 50 5G",
+    "realme Narzo 50 5G Global"
+   ],
+   "aliases": [
+    "realme Narzo 50 5G Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3574",
+   "primary_name": "realme Q5i",
+   "names": [
+    "真我 Q5i",
+    "realme Q5i"
+   ],
+   "aliases": [
+    "真我 Q5i"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3576",
+   "primary_name": "realme V23i",
+   "names": [
+    "真我 V23i",
+    "realme V23i"
+   ],
+   "aliases": [
+    "真我 V23i"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3581",
+   "primary_name": "realme C30",
+   "names": [
+    "realme C30"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3610",
+   "primary_name": "realme V20",
+   "names": [
+    "真我 V20",
+    "realme V20"
+   ],
+   "aliases": [
+    "真我 V20"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3611",
+   "primary_name": "realme V20",
+   "names": [
+    "真我 V20",
+    "realme V20"
+   ],
+   "aliases": [
+    "真我 V20"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3612",
+   "primary_name": "realme 9i",
+   "names": [
+    "realme 9i",
+    "realme 9i 5G",
+    "realme 10T 5G"
+   ],
+   "aliases": [
+    "realme 9i 5G",
+    "realme 10T 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3615",
+   "primary_name": "realme 10",
+   "names": [
+    "真我 10",
+    "realme 10"
+   ],
+   "aliases": [
+    "真我 10"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3616",
+   "primary_name": "realme Q5x",
+   "names": [
+    "真我 Q5x",
+    "realme Q5x"
+   ],
+   "aliases": [
+    "真我 Q5x"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3617",
+   "primary_name": "realme 10s",
+   "names": [
+    "真我 10s",
+    "realme 10s"
+   ],
+   "aliases": [
+    "真我 10s"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3618",
+   "primary_name": "realme V30t",
+   "names": [
+    "真我 V30t",
+    "realme V30t"
+   ],
+   "aliases": [
+    "真我 V30t"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3619",
+   "primary_name": "realme V30",
+   "names": [
+    "真我 V30",
+    "realme V30"
+   ],
+   "aliases": [
+    "真我 V30"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3623",
+   "primary_name": "realme C30",
+   "names": [
+    "realme C30"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3624",
+   "primary_name": "realme C33",
+   "names": [
+    "realme C33"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3627",
+   "primary_name": "realme C33 2023",
+   "names": [
+    "realme C33 2023"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3630",
+   "primary_name": "realme 10",
+   "names": [
+    "realme 10"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3636",
+   "primary_name": "realme 11",
+   "names": [
+    "realme 11"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3660",
+   "primary_name": "realme 10 Pro 5G",
+   "names": [
+    "realme 10 Pro 5G",
+    "realme 10 Pro 5G India"
+   ],
+   "aliases": [
+    "realme 10 Pro 5G India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3661",
+   "primary_name": "realme 10 Pro 5G",
+   "names": [
+    "realme 10 Pro 5G",
+    "realme 10 Pro 5G Global"
+   ],
+   "aliases": [
+    "realme 10 Pro 5G Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3663",
+   "primary_name": "realme 10 Pro",
+   "names": [
+    "真我 10 Pro",
+    "realme 10 Pro"
+   ],
+   "aliases": [
+    "真我 10 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3686",
+   "primary_name": "realme 10 Pro+ 5G",
+   "names": [
+    "realme 10 Pro+ 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3687",
+   "primary_name": "realme 10 Pro+",
+   "names": [
+    "真我 10 Pro+",
+    "realme 10 Pro+"
+   ],
+   "aliases": [
+    "真我 10 Pro+"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3690",
+   "primary_name": "realme C30s",
+   "names": [
+    "realme C30s"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3700",
+   "primary_name": "realme GT Neo5 SE",
+   "names": [
+    "真我 GT Neo5 SE",
+    "realme GT Neo5 SE"
+   ],
+   "aliases": [
+    "真我 GT Neo5 SE",
+    "senna-a"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3706",
+   "primary_name": "realme GT Neo5 150W",
+   "names": [
+    "realme GT Neo5 150W",
+    "真我 GT Neo5 150W",
+    "realme GT Neo5",
+    "真我 GT Neo5"
+   ],
+   "aliases": [
+    "GT Neo5",
+    "真我GTNeo5",
+    "GTNeo5",
+    "真我 GT Neo5 150W",
+    "realme GT Neo5",
+    "真我 GT Neo5",
+    "senna-b"
+   ],
+   "series": "GT",
+   "year": 2023,
+   "regions": [
+    "cn"
+   ],
+   "source": "curated seed; MobileModels:mm_realme_cn.md",
+   "source_url": "",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3708",
+   "primary_name": "realme GT Neo5 240W",
+   "names": [
+    "真我 GT Neo5 240W",
+    "realme GT Neo5 240W"
+   ],
+   "aliases": [
+    "真我 GT Neo5 240W",
+    "senna-c"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3709",
+   "primary_name": "realme GT 3",
+   "names": [
+    "realme GT 3",
+    "realme GT 3 240W"
+   ],
+   "aliases": [
+    "realme GT 3 240W",
+    "senna-c"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3710",
+   "primary_name": "realme C55",
+   "names": [
+    "realme C55",
+    "realme Narzo N55"
+   ],
+   "aliases": [
+    "realme Narzo N55"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3740",
+   "primary_name": "realme 11 Pro+",
+   "names": [
+    "真我 11 Pro+",
+    "realme 11 Pro+"
+   ],
+   "aliases": [
+    "真我 11 Pro+"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3741",
+   "primary_name": "realme 11 Pro+ 5G",
+   "names": [
+    "realme 11 Pro+ 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3750",
+   "primary_name": "realme Narzo 60",
+   "names": [
+    "realme Narzo 60",
+    "realme Narzo 60 5G"
+   ],
+   "aliases": [
+    "realme Narzo 60 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3751",
+   "primary_name": "realme 11",
+   "names": [
+    "真我 11",
+    "realme 11"
+   ],
+   "aliases": [
+    "真我 11"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3760",
+   "primary_name": "realme C53",
+   "names": [
+    "realme C53",
+    "realme C53 Global"
+   ],
+   "aliases": [
+    "realme C53 Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3761",
+   "primary_name": "realme Narzo N53",
+   "names": [
+    "realme Narzo N53"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3762",
+   "primary_name": "realme C53",
+   "names": [
+    "realme C53",
+    "realme C53 India"
+   ],
+   "aliases": [
+    "realme C53 India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3765",
+   "primary_name": "realme C51s",
+   "names": [
+    "realme C51s"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3770",
+   "primary_name": "realme 11 Pro",
+   "names": [
+    "真我 11 Pro",
+    "realme 11 Pro"
+   ],
+   "aliases": [
+    "真我 11 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3771",
+   "primary_name": "realme 11 Pro 5G",
+   "names": [
+    "realme 11 Pro 5G",
+    "realme Narzo 60 Pro",
+    "realme Narzo 60 Pro 5G"
+   ],
+   "aliases": [
+    "realme Narzo 60 Pro 5G",
+    "realme Narzo 60 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3780",
+   "primary_name": "realme 11 5G",
+   "names": [
+    "realme 11 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3781",
+   "primary_name": "realme V50s",
+   "names": [
+    "真我 V50s",
+    "realme V50s"
+   ],
+   "aliases": [
+    "真我 V50s"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3782",
+   "primary_name": "realme C67",
+   "names": [
+    "realme C67",
+    "realme C67 5G",
+    "realme Narzo 60x",
+    "realme Narzo 60x 5G"
+   ],
+   "aliases": [
+    "realme C67 5G",
+    "realme Narzo 60x 5G",
+    "realme Narzo 60x"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3783",
+   "primary_name": "realme V50",
+   "names": [
+    "真我 V50",
+    "realme V50"
+   ],
+   "aliases": [
+    "真我 V50"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3785",
+   "primary_name": "realme 11x 5G",
+   "names": [
+    "realme 11x 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3800",
+   "primary_name": "realme GT6",
+   "names": [
+    "真我 GT6",
+    "realme GT6"
+   ],
+   "aliases": [
+    "真我 GT6",
+    "divo"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3820",
+   "primary_name": "realme GT5 150W",
+   "names": [
+    "真我 GT5 150W",
+    "realme GT5 150W"
+   ],
+   "aliases": [
+    "真我 GT5 150W",
+    "zonda-a"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3823",
+   "primary_name": "realme GT5 240W",
+   "names": [
+    "真我 GT5 240W",
+    "realme GT5 240W"
+   ],
+   "aliases": [
+    "真我 GT5 240W",
+    "zonda-b"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3830",
+   "primary_name": "realme C51",
+   "names": [
+    "realme C51"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3834",
+   "primary_name": "realme C60",
+   "names": [
+    "realme C60",
+    "realme Note 50"
+   ],
+   "aliases": [
+    "realme Note 50"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3840",
+   "primary_name": "realme 12 Pro+ 5G",
+   "names": [
+    "realme 12 Pro+ 5G"
+   ],
+   "aliases": [
+    "coffee"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3841",
+   "primary_name": "realme 12 Pro+",
+   "names": [
+    "真我 12 Pro+",
+    "realme 12 Pro+"
+   ],
+   "aliases": [
+    "真我 12 Pro+",
+    "coffee"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3842",
+   "primary_name": "realme 12 Pro 5G",
+   "names": [
+    "realme 12 Pro 5G"
+   ],
+   "aliases": [
+    "coffee-a"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3843",
+   "primary_name": "realme 12 Pro",
+   "names": [
+    "真我 12 Pro / 真我 12 Pro 至尊版",
+    "realme 12 Pro"
+   ],
+   "aliases": [
+    "真我 12 Pro / 真我 12 Pro 至尊版",
+    "coffee-a"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3844",
+   "primary_name": "realme P1 Pro",
+   "names": [
+    "realme P1 Pro",
+    "realme P1 Pro 5G"
+   ],
+   "aliases": [
+    "realme P1 Pro 5G",
+    "coffee-a"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3850",
+   "primary_name": "realme GT Neo6 SE",
+   "names": [
+    "真我 GT Neo6 SE",
+    "realme GT Neo6 SE"
+   ],
+   "aliases": [
+    "真我 GT Neo6 SE",
+    "bale-a"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3851",
+   "primary_name": "realme GT 6",
+   "names": [
+    "realme GT 6"
+   ],
+   "aliases": [],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3852",
+   "primary_name": "realme RMX3852",
+   "names": [
+    "真我 GT Neo6 / 真我 GT Neo6 《完美世界》动画云曦限定礼盒",
+    "realme RMX3852"
+   ],
+   "aliases": [
+    "真我 GT Neo6 / 真我 GT Neo6 《完美世界》动画云曦限定礼盒",
+    "bale-b"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3853",
+   "primary_name": "realme GT 6T",
+   "names": [
+    "realme GT 6T"
+   ],
+   "aliases": [],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3867",
+   "primary_name": "realme 12+ 5G",
+   "names": [
+    "realme 12+ 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3868",
+   "primary_name": "realme NARZO 70 Pro",
+   "names": [
+    "realme NARZO 70 Pro",
+    "realme NARZO 70 Pro 5G"
+   ],
+   "aliases": [
+    "realme NARZO 70 Pro 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3869",
+   "primary_name": "realme NARZO 70",
+   "names": [
+    "realme NARZO 70",
+    "realme NARZO 70 5G"
+   ],
+   "aliases": [
+    "realme NARZO 70 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3870",
+   "primary_name": "realme P1",
+   "names": [
+    "realme P1",
+    "realme P1 5G"
+   ],
+   "aliases": [
+    "realme P1 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3871",
+   "primary_name": "realme 12",
+   "names": [
+    "realme 12",
+    "realme 12 4G",
+    "realme 13",
+    "realme 13 4G"
+   ],
+   "aliases": [
+    "realme 12 4G",
+    "realme 13 4G",
+    "realme 13"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3888",
+   "primary_name": "realme GT5 Pro",
+   "names": [
+    "真我 GT5 Pro",
+    "realme GT5 Pro"
+   ],
+   "aliases": [
+    "真我 GT5 Pro",
+    "enzo"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3890",
+   "primary_name": "realme C67",
+   "names": [
+    "realme C67"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3910",
+   "primary_name": "realme C65",
+   "names": [
+    "realme C65"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3920",
+   "primary_name": "realme 13 Pro+",
+   "names": [
+    "真我 13 Pro+",
+    "realme 13 Pro+"
+   ],
+   "aliases": [
+    "真我 13 Pro+"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3921",
+   "primary_name": "realme 13 Pro+ 5G",
+   "names": [
+    "realme 13 Pro+ 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3930",
+   "primary_name": "realme C61",
+   "names": [
+    "realme C61",
+    "realme C61 Global"
+   ],
+   "aliases": [
+    "realme C61 Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3933",
+   "primary_name": "realme C61",
+   "names": [
+    "realme C61",
+    "realme C61 India",
+    "realme Note 60",
+    "realme NARZO N61"
+   ],
+   "aliases": [
+    "realme C61 India",
+    "realme Note 60",
+    "realme NARZO N61"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3938",
+   "primary_name": "realme Note 60x",
+   "names": [
+    "realme Note 60x"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3939",
+   "primary_name": "realme C61",
+   "names": [
+    "realme C61",
+    "realme C61 Global",
+    "realme C63",
+    "realme C65s",
+    "realme NARZO N63"
+   ],
+   "aliases": [
+    "realme C61 Global",
+    "realme C63",
+    "realme C65s",
+    "realme NARZO N63"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3940",
+   "primary_name": "realme 14x 5G",
+   "names": [
+    "realme 14x 5G",
+    "realme 14x 5G India"
+   ],
+   "aliases": [
+    "realme 14x 5G India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3941",
+   "primary_name": "realme C75",
+   "names": [
+    "realme C75"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3943",
+   "primary_name": "realme 14x 5G",
+   "names": [
+    "realme 14x 5G",
+    "realme 14x 5G Global",
+    "realme C75",
+    "realme C75 5G India",
+    "realme P3 Lite",
+    "realme P3 Lite 5G"
+   ],
+   "aliases": [
+    "realme 14x 5G Global",
+    "realme C75 5G India",
+    "realme C75",
+    "realme P3 Lite 5G",
+    "realme P3 Lite"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3944",
+   "primary_name": "realme P3x",
+   "names": [
+    "realme P3x",
+    "realme P3x 5G",
+    "realme NARZO 80x",
+    "realme NARZO 80x 5G"
+   ],
+   "aliases": [
+    "realme P3x 5G",
+    "realme NARZO 80x 5G",
+    "realme NARZO 80x"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3945",
+   "primary_name": "realme C73",
+   "names": [
+    "realme C73",
+    "realme C73 5G",
+    "realme NARZO 80 Lite",
+    "realme NARZO 80 Lite 5G"
+   ],
+   "aliases": [
+    "realme C73 5G",
+    "realme NARZO 80 Lite 5G",
+    "realme NARZO 80 Lite"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3946",
+   "primary_name": "realme V70",
+   "names": [
+    "真我 V70",
+    "realme V70"
+   ],
+   "aliases": [
+    "真我 V70"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3948",
+   "primary_name": "realme V70s",
+   "names": [
+    "真我 V70s",
+    "realme V70s"
+   ],
+   "aliases": [
+    "真我 V70s"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3950",
+   "primary_name": "realme C63",
+   "names": [
+    "realme C63",
+    "realme C63 5G"
+   ],
+   "aliases": [
+    "realme C63 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3951",
+   "primary_name": "realme 13 5G",
+   "names": [
+    "realme 13 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3952",
+   "primary_name": "realme 13",
+   "names": [
+    "真我 13",
+    "realme 13"
+   ],
+   "aliases": [
+    "真我 13"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3953",
+   "primary_name": "realme V60 Pro",
+   "names": [
+    "真我 V60 Pro",
+    "realme V60 Pro"
+   ],
+   "aliases": [
+    "真我 V60 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3963",
+   "primary_name": "realme C75",
+   "names": [
+    "realme C75",
+    "realme C75 5G Global"
+   ],
+   "aliases": [
+    "realme C75 5G Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3987",
+   "primary_name": "realme P2 Pro",
+   "names": [
+    "realme P2 Pro",
+    "realme P2 Pro 5G"
+   ],
+   "aliases": [
+    "realme P2 Pro 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3989",
+   "primary_name": "realme 13 Pro Ultra",
+   "names": [
+    "真我 13 Pro 至尊版",
+    "realme 13 Pro Ultra"
+   ],
+   "aliases": [
+    "真我 13 Pro 至尊版"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3990",
+   "primary_name": "realme 13 Pro 5G / realme 14 Pro Lite 5G",
+   "names": [
+    "realme 13 Pro 5G / realme 14 Pro Lite 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3992",
+   "primary_name": "realme 12",
+   "names": [
+    "真我 12",
+    "realme 12"
+   ],
+   "aliases": [
+    "真我 12"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3993",
+   "primary_name": "realme 12x",
+   "names": [
+    "真我 12x",
+    "realme 12x"
+   ],
+   "aliases": [
+    "真我 12x"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3995",
+   "primary_name": "realme V60",
+   "names": [
+    "真我 V60",
+    "realme V60"
+   ],
+   "aliases": [
+    "真我 V60"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3996",
+   "primary_name": "realme V60s",
+   "names": [
+    "真我 V60s",
+    "realme V60s"
+   ],
+   "aliases": [
+    "真我 V60s"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3997",
+   "primary_name": "realme C65",
+   "names": [
+    "realme C65",
+    "realme C65 5G",
+    "realme NARZO N65",
+    "realme NARZO N65 5G"
+   ],
+   "aliases": [
+    "realme C65 5G",
+    "realme NARZO N65 5G",
+    "realme NARZO N65"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3998",
+   "primary_name": "realme 12x 5G",
+   "names": [
+    "realme 12x 5G",
+    "realme NARZO 70x",
+    "realme NARZO 70x 5G"
+   ],
+   "aliases": [
+    "realme NARZO 70x 5G",
+    "realme NARZO 70x"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX3999",
+   "primary_name": "realme 12 5G",
+   "names": [
+    "realme 12 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5000",
+   "primary_name": "realme 13+ 5G",
+   "names": [
+    "realme 13+ 5G",
+    "realme 15 Lite 5G"
+   ],
+   "aliases": [
+    "realme 15 Lite 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5002",
+   "primary_name": "realme 13 Pro",
+   "names": [
+    "真我 13 Pro",
+    "realme 13 Pro"
+   ],
+   "aliases": [
+    "真我 13 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5003",
+   "primary_name": "realme NARZO 70 Turbo",
+   "names": [
+    "realme NARZO 70 Turbo",
+    "realme NARZO 70 Turbo 5G"
+   ],
+   "aliases": [
+    "realme NARZO 70 Turbo 5G"
+   ],
+   "series": "Turbo",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5004",
+   "primary_name": "realme P1 Speed",
+   "names": [
+    "realme P1 Speed",
+    "realme P1 Speed 5G"
+   ],
+   "aliases": [
+    "realme P1 Speed 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5010",
+   "primary_name": "realme GT7 Pro",
+   "names": [
+    "真我 GT7 Pro",
+    "realme GT7 Pro"
+   ],
+   "aliases": [
+    "真我 GT7 Pro",
+    "pista"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5011",
+   "primary_name": "realme GT 7 Pro",
+   "names": [
+    "realme GT 7 Pro"
+   ],
+   "aliases": [],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5020",
+   "primary_name": "realme C75x",
+   "names": [
+    "realme C75x"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5030",
+   "primary_name": "realme P3 Ultra",
+   "names": [
+    "realme P3 Ultra",
+    "realme P3 Ultra 5G"
+   ],
+   "aliases": [
+    "realme P3 Ultra 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5031",
+   "primary_name": "realme P3 Ultra",
+   "names": [
+    "realme P3 Ultra",
+    "realme P3 Ultra 5G"
+   ],
+   "aliases": [
+    "realme P3 Ultra 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5032",
+   "primary_name": "realme P3 Pro",
+   "names": [
+    "realme P3 Pro",
+    "realme P3 Pro 5G"
+   ],
+   "aliases": [
+    "realme P3 Pro 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5033",
+   "primary_name": "realme NARZO 80 Pro",
+   "names": [
+    "realme NARZO 80 Pro",
+    "realme NARZO 80 Pro 5G"
+   ],
+   "aliases": [
+    "realme NARZO 80 Pro 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5050",
+   "primary_name": "realme 14 Pro+",
+   "names": [
+    "真我 14 Pro+",
+    "realme 14 Pro+"
+   ],
+   "aliases": [
+    "真我 14 Pro+",
+    "piaget"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5051",
+   "primary_name": "realme 14 Pro+ 5G",
+   "names": [
+    "realme 14 Pro+ 5G",
+    "realme 14 Pro+ 5G India"
+   ],
+   "aliases": [
+    "realme 14 Pro+ 5G India",
+    "piaget"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5054",
+   "primary_name": "realme 14 Pro+ 5G",
+   "names": [
+    "realme 14 Pro+ 5G",
+    "realme 14 Pro+ 5G Global"
+   ],
+   "aliases": [
+    "realme 14 Pro+ 5G Global",
+    "piaget"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5055",
+   "primary_name": "realme 14 Pro",
+   "names": [
+    "真我 14 Pro",
+    "realme 14 Pro"
+   ],
+   "aliases": [
+    "真我 14 Pro"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5056",
+   "primary_name": "realme 14 Pro 5G",
+   "names": [
+    "realme 14 Pro 5G",
+    "realme 14 Pro 5G India"
+   ],
+   "aliases": [
+    "realme 14 Pro 5G India"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5057",
+   "primary_name": "realme 14 Pro 5G",
+   "names": [
+    "realme 14 Pro 5G",
+    "realme 14 Pro 5G Global"
+   ],
+   "aliases": [
+    "realme 14 Pro 5G Global"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5060",
+   "primary_name": "realme RMX5060",
+   "names": [
+    "真我 Neo7 / 真我 Neo7 《画江湖之不良人》限定礼盒",
+    "realme RMX5060"
+   ],
+   "aliases": [
+    "真我 Neo7 / 真我 Neo7 《画江湖之不良人》限定礼盒",
+    "cayman-a"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5061",
+   "primary_name": "realme GT 7",
+   "names": [
+    "realme GT 7"
+   ],
+   "aliases": [
+    "cayman-b"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5062",
+   "primary_name": "realme Neo7 Turbo",
+   "names": [
+    "真我 Neo7 Turbo",
+    "realme Neo7 Turbo"
+   ],
+   "aliases": [
+    "真我 Neo7 Turbo",
+    "cayman-c"
+   ],
+   "series": "Neo",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5070",
+   "primary_name": "realme 14 5G",
+   "names": [
+    "realme 14 5G",
+    "realme 14 5G Global",
+    "realme P3",
+    "realme P3 5G"
+   ],
+   "aliases": [
+    "realme 14 5G Global",
+    "dongfeng",
+    "realme P3 5G",
+    "realme P3"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5071",
+   "primary_name": "realme Neo7x",
+   "names": [
+    "真我 Neo7x",
+    "realme Neo7x"
+   ],
+   "aliases": [
+    "真我 Neo7x",
+    "dongfeng"
+   ],
+   "series": "Neo",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5074",
+   "primary_name": "realme 14T 5G",
+   "names": [
+    "realme 14T 5G",
+    "realme 14T 5G Global"
+   ],
+   "aliases": [
+    "realme 14T 5G Global",
+    "dongfeng"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5075",
+   "primary_name": "realme 14",
+   "names": [
+    "真我 14",
+    "realme 14"
+   ],
+   "aliases": [
+    "真我 14",
+    "dongfeng"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5078",
+   "primary_name": "realme 14T 5G",
+   "names": [
+    "realme 14T 5G",
+    "realme 14T 5G India"
+   ],
+   "aliases": [
+    "realme 14T 5G India",
+    "dongfeng"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5079",
+   "primary_name": "realme P3",
+   "names": [
+    "realme P3",
+    "realme P3 5G"
+   ],
+   "aliases": [
+    "realme P3 5G",
+    "dongfeng"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5080",
+   "primary_name": "realme Neo7 SE",
+   "names": [
+    "真我 Neo7 SE",
+    "realme Neo7 SE"
+   ],
+   "aliases": [
+    "真我 Neo7 SE",
+    "brz-a"
+   ],
+   "series": "Neo",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5085",
+   "primary_name": "realme GT 7T",
+   "names": [
+    "realme GT 7T"
+   ],
+   "aliases": [
+    "brz-b"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5090",
+   "primary_name": "realme GT7 Pro Racing",
+   "names": [
+    "真我 GT7 Pro 竞速版",
+    "realme GT7 Pro Racing"
+   ],
+   "aliases": [
+    "真我 GT7 Pro 竞速版",
+    "piloti"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5100",
+   "primary_name": "realme 15 Pro",
+   "names": [
+    "真我 15 Pro",
+    "realme 15 Pro"
+   ],
+   "aliases": [
+    "真我 15 Pro",
+    "neutron"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5101",
+   "primary_name": "realme 15 Pro 5G",
+   "names": [
+    "realme 15 Pro 5G"
+   ],
+   "aliases": [
+    "neutron"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5105",
+   "primary_name": "realme 15",
+   "names": [
+    "真我 15",
+    "realme 15"
+   ],
+   "aliases": [
+    "真我 15"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5106",
+   "primary_name": "realme 15 5G",
+   "names": [
+    "realme 15 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5107",
+   "primary_name": "realme P4 Power",
+   "names": [
+    "realme P4 Power",
+    "realme P4 Power 5G"
+   ],
+   "aliases": [
+    "realme P4 Power 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5108",
+   "primary_name": "realme P4x",
+   "names": [
+    "realme P4x",
+    "realme P4x 5G"
+   ],
+   "aliases": [
+    "realme P4x 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5110",
+   "primary_name": "realme P4",
+   "names": [
+    "realme P4",
+    "realme P4 5G"
+   ],
+   "aliases": [
+    "realme P4 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5111",
+   "primary_name": "realme 15T 5G",
+   "names": [
+    "realme 15T 5G",
+    "realme NARZO 90",
+    "realme NARZO 90 5G"
+   ],
+   "aliases": [
+    "chopard",
+    "realme NARZO 90 5G",
+    "realme NARZO 90"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels:mm_realme_global_en.md",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5112",
+   "primary_name": "realme 15T",
+   "names": [
+    "真我 15T",
+    "realme 15T"
+   ],
+   "aliases": [
+    "真我 15T",
+    "chopard"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5116",
+   "primary_name": "realme P4 Pro",
+   "names": [
+    "realme P4 Pro",
+    "realme P4 Pro 5G"
+   ],
+   "aliases": [
+    "realme P4 Pro 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5120",
+   "primary_name": "realme 16 Pro 5G",
+   "names": [
+    "realme 16 Pro 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5131",
+   "primary_name": "realme 16 Pro+ 5G",
+   "names": [
+    "realme 16 Pro+ 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5200",
+   "primary_name": "realme GT8 Pro",
+   "names": [
+    "realme GT8 Pro",
+    "真我 GT8 Pro"
+   ],
+   "aliases": [
+    "GT8 Pro",
+    "真我GT8Pro",
+    "真我 GT8 Pro",
+    "lafa",
+    "RMX5200"
+   ],
+   "series": "GT",
+   "year": 2025,
+   "regions": [
+    "cn"
+   ],
+   "source": "curated seed; MobileModels:mm_realme_cn.md; oplusrom:links",
+   "source_url": "",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5250",
+   "primary_name": "realme 15x 5G",
+   "names": [
+    "realme 15x 5G"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5253",
+   "primary_name": "realme C85",
+   "names": [
+    "realme C85",
+    "realme C85 5G"
+   ],
+   "aliases": [
+    "realme C85 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5264",
+   "primary_name": "realme NARZO 90x",
+   "names": [
+    "realme NARZO 90x",
+    "realme NARZO 90x 5G"
+   ],
+   "aliases": [
+    "realme NARZO 90x 5G"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5303",
+   "primary_name": "realme C71",
+   "names": [
+    "realme C71"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5313",
+   "primary_name": "realme Note 70 / realme Note 70T",
+   "names": [
+    "realme Note 70 / realme Note 70T"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX5555",
+   "primary_name": "realme C85 Pro",
+   "names": [
+    "realme C85 Pro"
+   ],
+   "aliases": [],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "global"
+   ],
+   "source": "MobileModels (mm_realme_global_en.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX6688",
+   "primary_name": "realme RMX6688",
+   "names": [
+    "真我 GT7 / 真我 GT7 阿斯顿马丁 F1 限量版",
+    "realme RMX6688"
+   ],
+   "aliases": [
+    "真我 GT7 / 真我 GT7 阿斯顿马丁 F1 限量版",
+    "targa"
+   ],
+   "series": "Other",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX6699",
+   "primary_name": "realme GT8",
+   "names": [
+    "真我 GT8",
+    "realme GT8"
+   ],
+   "aliases": [
+    "真我 GT8",
+    "amg"
+   ],
+   "series": "GT",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  },
+  {
+   "brand": "realme",
+   "codename": "RMX8899",
+   "primary_name": "realme Neo8",
+   "names": [
+    "真我 Neo8",
+    "realme Neo8"
+   ],
+   "aliases": [
+    "真我 Neo8"
+   ],
+   "series": "Neo",
+   "year": null,
+   "regions": [
+    "cn"
+   ],
+   "source": "MobileModels (mm_realme_cn.md)",
+   "source_url": "https://github.com/gatieme/MobileModels/tree/master/brands",
+   "updated_at": "2026-12-28"
+  }
+ ]
+}

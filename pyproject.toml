@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "OtaAtlas"
+version = "0.1.0"
+description = "OtaAtlas: multi-brand Android official OTA full-package query, downloadCheck direct-link resolver and verified downloader"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx[http2]>=0.27",
+    "cryptography>=42",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "typer>=0.12,<1.0",
+    "rich>=13.7",
+    "loguru>=0.7",
+]
+
+[project.urls]
+Repository = "https://github.com/kkbbgg/OtaAtlas"
+Issues = "https://github.com/kkbbgg/OtaAtlas/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+ota = "ota_atlas.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ota_atlas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: tests that hit official OTA endpoints (opt-in)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

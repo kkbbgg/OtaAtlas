@@ -1,0 +1,61 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Secrets & local config (never commit real values)
+.env
+.env.*
+!.env.example
+config/config.toml
+config/*.local.toml
+*.pem
+*.key
+
+# Logs & runtime state / SQLite cache
+*.log
+var/*
+!var/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Downloads, extracted payloads & temporary files
+downloads/*
+!downloads/.gitkeep
+extracted/*
+!extracted/.gitkeep
+tmp/
+temp/
+*.tmp
+*.temp
+~$*
+*.ozip
+*.tgz
+*.zip
+*.payload.bin
+*.part
+*.part.json
+*.bad
+
+# Editor / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local private notes & offline archives (never pushed)
+/_private/
