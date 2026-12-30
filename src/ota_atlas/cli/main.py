@@ -1473,13 +1473,12 @@ def config_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 
 # ---------------------------------------------------------------------- doctor
 def _env_row(name: str) -> dict[str, Any]:
     value = os.environ.get(name, "")
-    on_d = value.upper().startswith("D:") if value else False
-    return {"name": name, "value": value, "on_d_drive": on_d, "set": bool(value)}
+    return {"name": name, "value": value, "set": bool(value)}
 
 
 @app.command("doctor")
 def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 输出")) -> None:
-    """环境自检：虚拟环境隔离、缓存变量、D 盘路径、适配器状态（只读）。"""
+    """环境自检：Python 虚拟环境、缓存环境变量、运行目录与磁盘空间、适配器状态（只读）。"""
     settings: AppSettings = load_settings()
     env_rows = [_env_row(name) for name in ("TEMP", "TMP", "PIP_CACHE_DIR", "UV_CACHE_DIR")]
     try:
@@ -1528,14 +1527,14 @@ def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 
     table.add_row("Python", escape(f"{report['python']['version']} · {report['python']['executable']}"))
     table.add_row("虚拟环境", ("[green]已启用[/green] " if report["python"]["in_venv"] else "[red]未启用[/red] ") + escape(report["python"]["prefix"]))
     for row in env_rows:
-        status = "[green]D 盘[/green]" if row["on_d_drive"] else ("[red]未生效/非 D 盘[/red]" if row["set"] else "[red]未设置[/red]")
-        table.add_row(row["name"], f"{escape(row['value'] or '(空)')} · {status}")
+        status = "[green]已设置[/green]" if row["set"] else "[dim]未设置（可选）[/dim]"
+        table.add_row(row["name"], f"{escape(row['value'] or '(默认)')} · {status}")
     table.add_row("项目根目录", escape(report["paths"]["root"]))
     table.add_row("配置文件", escape(f"{report['paths']['config']} ({'存在' if report['paths']['config_exists'] else '使用默认值'})"))
     table.add_row("下载目录", escape(report["paths"]["downloads"]))
     table.add_row("数据/日志", escape(f"{report['paths']['var']} · {report['paths']['logs']}"))
     if free is not None:
-        table.add_row("D 盘可用", _fmt_size(free))
+        table.add_row("运行目录磁盘可用空间", _fmt_size(free))
     console.print(table)
     console.print("[dim]doctor 为只读检查，不会修改系统环境变量。[/dim]")
 

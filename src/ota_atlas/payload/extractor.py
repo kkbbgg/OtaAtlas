@@ -312,6 +312,6 @@ class PayloadExtractor:
         if free < need:
             raise InsufficientSpaceError(
                 f"磁盘空间不足：需要约 {need / 1024**3:.2f} GiB，可用 {free / 1024**3:.2f} GiB",
-                hint="更换 --output-dir 或清理 D 盘空间后重试。",
+                hint="更换 --output-dir 或清理磁盘空间后重试。",
                 details={"directory": str(directory), "free_bytes": free, "need_bytes": need},
             )

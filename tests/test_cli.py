@@ -38,6 +38,24 @@ def test_doctor_json_reports_venv_and_paths(monkeypatch, tmp_path):
     assert data["paths"]["root"] == str(tmp_path)
     assert data["paths"]["db"].startswith(str(tmp_path))
     assert {row["name"] for row in data["env"]} == {"TEMP", "TMP", "PIP_CACHE_DIR", "UV_CACHE_DIR"}
+    assert all("on_d_drive" not in row and row["set"] == bool(row["value"]) for row in data["env"])
+
+
+def test_doctor_human_output_is_platform_neutral(monkeypatch, tmp_path):
+    """doctor must not hardcode personal drive-letter preferences for cache directories."""
+    monkeypatch.setenv("OTA_ATLAS_HOME", str(tmp_path))
+    monkeypatch.setenv("TEMP", str(tmp_path / "temp_cache"))
+    monkeypatch.setenv("TMP", str(tmp_path / "tmp_cache"))
+    monkeypatch.delenv("PIP_CACHE_DIR", raising=False)
+    monkeypatch.delenv("UV_CACHE_DIR", raising=False)
+    result = runner.invoke(app, ["doctor"])
+    assert result.exit_code == 0, result.output
+    text = _strip_ansi(result.output)
+    assert "已设置" in text
+    assert "未设置" in text
+    assert "运行目录磁盘可用" in text
+    assert "D 盘" not in text
+    assert "非 D" not in text
 
 
 def test_resolve_rejects_unknown_link_with_json_error(monkeypatch, tmp_path):
