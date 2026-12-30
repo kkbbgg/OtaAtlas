@@ -26,6 +26,43 @@ def default_root() -> Path:
     return Path.cwd()
 
 
+def _contains_readonly_data(data_dir: Path) -> bool:
+    """Return True when ``data_dir`` actually holds bundled read-only datasets."""
+    if not data_dir.is_dir():
+        return False
+    if (data_dir / "xiaomi_devices.json").is_file():
+        return True
+    catalog = data_dir / "catalog"
+    return catalog.is_dir() and any(catalog.glob("*.json"))
+
+
+def default_data_dir() -> Path:
+    """Resolve the read-only ``data/`` directory independently of writable runtime paths.
+
+    Priority:
+    1. ``<OTA_ATLAS_HOME>/data`` when it explicitly contains non-empty datasets
+       (allows callers to override the bundled catalog via their runtime home);
+    2. ``data/`` next to the package checkout root (works even when ``OTA_ATLAS_HOME``
+       points to an empty runtime directory);
+    3. ``<cwd>/data`` when it contains non-empty datasets (e.g. non-editable runs);
+    4. Fallback to the package checkout ``data/`` path when no candidate is populated.
+
+    This function is read-only and never creates directories.
+    """
+    env = os.environ.get("OTA_ATLAS_HOME")
+    if env:
+        home_data = Path(env).expanduser().resolve() / "data"
+        if _contains_readonly_data(home_data):
+            return home_data
+    checkout_data = Path(__file__).resolve().parents[3] / "data"
+    if _contains_readonly_data(checkout_data):
+        return checkout_data
+    cwd_data = Path.cwd() / "data"
+    if _contains_readonly_data(cwd_data):
+        return cwd_data
+    return checkout_data
+
+
 class HttpSettings(BaseModel):
     timeout_connect: float = 10.0
     timeout_read: float = 40.0

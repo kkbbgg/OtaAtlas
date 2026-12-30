@@ -21,7 +21,7 @@ from ...core.models import (
     normalize_android_version,
     utcnow,
 )
-from ...infra.config import default_root
+from ...infra.config import default_data_dir
 from ...infra.range_source import HttpRangeSource
 from ...infra.redact import redact_text
 from ...infra.remote_zip import RemoteZipReader, parse_key_value_lines
@@ -31,7 +31,7 @@ _CODENAME_SUFFIX_RE = re.compile(r"_(?:eea|in|id|ru|tr|tw|jp|kr|mx|cl|gt|za|lm)_
 
 
 def _catalog_path():
-    return default_root() / "data" / "xiaomi_devices.json"
+    return default_data_dir() / "xiaomi_devices.json"
 
 
 def _load_catalog() -> list[DeviceInfo]:

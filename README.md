@@ -108,9 +108,11 @@ config_file = "config/config.toml"
 
 | 变量 | 作用 | 默认值 |
 |---|---|---|
-| `OTA_ATLAS_HOME` | 覆盖运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 以及 `data/catalog`） | 自动探测（包含 `pyproject.toml` 的项目根目录，否则为当前工作目录） |
+| `OTA_ATLAS_HOME` | 覆盖可写运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 等运行时数据；若该目录下显式放置了非空 `data/` 则优先作为机型库数据源） | 自动探测（包含 `pyproject.toml` 的项目根目录，否则为当前工作目录） |
 | `OTA_DEBUG` | 设为 `1` 时，CLI 遇到未预期异常会输出完整异常堆栈 | 未设置（默认输出简洁错误信息与提示） |
 | `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` | 网络代理设置（底层 `httpx.Client(trust_env=True)` 自动读取） | 系统环境变量 |
+
+内置只读机型数据（`data/catalog` 与 `data/xiaomi_devices.json`）默认从项目自带的数据目录读取，与 `OTA_ATLAS_HOME` 指向的可写运行目录解耦；仅当 `OTA_ATLAS_HOME` 下存在包含有效数据的 `data/` 目录时才优先使用其中的覆盖数据。同时程序支持 `OTA_DEBUG`、`HTTP_PROXY` 等通用环境变量。
 
 根目录的 `.env.example` 列出了环境变量模板。程序通过 `os.environ` 直接读取环境变量，不自动解析 `.env` 文件；可通过 shell、IDE 或 `direnv` 等工具将变量加载到进程环境中。
 

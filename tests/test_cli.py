@@ -90,6 +90,27 @@ def test_help_mentions_new_options(monkeypatch, tmp_path):
     assert result.exit_code == 0 and "--package-id" in _strip_ansi(result.output)
 
 
+def test_devices_with_empty_ota_atlas_home_uses_bundled_catalog(monkeypatch, tmp_path):
+    # Do NOT copy data/ into the runtime home: bundled read-only catalog must still load.
+    home = tmp_path / "fresh_runtime_home"
+    monkeypatch.setenv("OTA_ATLAS_HOME", str(home))
+    expected_total = sum(
+        len(json.loads(p.read_text(encoding="utf-8")).get("entries", []))
+        for p in (Path(__file__).resolve().parents[1] / "data" / "catalog").glob("*.json")
+    )
+
+    result = runner.invoke(app, ["devices", "--json"])
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.stdout)
+    assert len(data) == expected_total and expected_total >= 1200
+
+    hit = runner.invoke(app, ["devices", "oneplus", "--search", "Ace 3 Pro", "--json"])
+    assert hit.exit_code == 0, hit.output
+    hits = json.loads(hit.stdout)
+    assert hits and hits[0]["codename"] == "PJX110"
+    assert hits[0]["primary_name"] == "OnePlus Ace 3 Pro"
+
+
 def test_search_alias_and_query_help(monkeypatch, tmp_path):
     monkeypatch.setenv("OTA_ATLAS_HOME", str(tmp_path))
     for cmd in ("query", "search", "resolve", "download"):

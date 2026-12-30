@@ -2,6 +2,13 @@
 
 本项目的所有重要变更记录在此文件中。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Fixed
+
+- 修复设置 `OTA_ATLAS_HOME` 指向未包含 `data/` 的目录时，内置机型目录（`data/catalog`）与小米设备清单（`data/xiaomi_devices.json`）被错误解析到空运行目录，导致 `ota devices` 返回空列表、小米机型映射缺失及下载友好命名退化为原始哈希文件名的问题。只读机型数据现在与可写运行根目录解耦，同时保留在 `OTA_ATLAS_HOME` 下显式部署非空 `data/` 作为覆盖数据源的优先级。
+- 收紧机型目录完整性测试断言（按磁盘 JSON 条目总数精确核对），自动隔离外部环境传入的 `OTA_ATLAS_HOME`，并补充空运行根与显式数据覆盖优先级的离线回归测试。
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

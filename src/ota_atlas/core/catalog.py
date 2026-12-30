@@ -13,13 +13,13 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from ..infra.config import default_root
+from ..infra.config import default_data_dir
 
 _CODENAME_SUFFIX_RE = re.compile(r"_(?:eea|in|id|ru|tr|tw|jp|kr|mx|cl|gt|za|lm)_global$|_global$")
 
 
 def default_catalog_dir() -> Path:
-    return default_root() / "data" / "catalog"
+    return default_data_dir() / "catalog"
 
 
 class CatalogEntry(BaseModel):

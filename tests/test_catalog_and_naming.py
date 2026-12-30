@@ -236,14 +236,18 @@ def test_catalog_large_expansion_quality():
     from ota_atlas.core.catalog import default_catalog_dir
 
     catalog = CatalogService()
+    root = default_catalog_dir()
+    expected_total = sum(
+        len(json.loads(p.read_text(encoding="utf-8")).get("entries", []))
+        for p in root.glob("*.json")
+    )
     counts = catalog.counts()
+    assert sum(counts.values()) == expected_total
+    assert len(catalog.entries) == expected_total
+    assert expected_total >= 1200
     assert counts.get("oppo", 0) >= 200
     assert counts.get("oneplus", 0) >= 100
     assert counts.get("realme", 0) >= 150
-    assert sum(counts.values()) >= 1000
-
-    total_by_brand: dict[str, int] = {}
-    root = default_catalog_dir()
     for brand in ("oppo", "oneplus", "realme", "xiaomi"):
         data = json.loads((root / f"{brand}.json").read_text(encoding="utf-8"))
         codes = [e["codename"] for e in data["entries"]]
@@ -251,7 +255,6 @@ def test_catalog_large_expansion_quality():
         for e in data["entries"]:
             assert e["primary_name"] and e["primary_name"].isascii()
             assert e["source"]
-        total_by_brand[brand] = len(codes)
 
     assert catalog.display_name("oneplus", "CPH2649") == "OnePlus 13"
     assert catalog.display_name("realme", "RMX5010") == "realme GT7 Pro"
@@ -273,3 +276,65 @@ def test_naming_service_non_cn_package_friendly_name(tmp_path):
     plan = service.plan_for_package(pkg)
     assert plan.mode == "friendly" and not plan.fallback
     assert plan.filename == "OnePlus 13 (CPH2649)_15.0.0.821(EX01)_IN.zip"
+
+
+def test_readonly_data_independent_of_empty_ota_atlas_home(monkeypatch, tmp_path):
+    from ota_atlas.adapters.xiaomi.adapter import _load_catalog as load_xiaomi_devices
+    from ota_atlas.core.catalog import default_catalog_dir
+    from ota_atlas.core.runtime import build_runtime
+    from ota_atlas.infra.config import default_data_dir
+
+    repo_root = Path(__file__).resolve().parents[1]
+    bundled_data = repo_root / "data"
+    expected_total = sum(
+        len(json.loads(p.read_text(encoding="utf-8")).get("entries", []))
+        for p in (bundled_data / "catalog").glob("*.json")
+    )
+    expected_xiaomi = len(
+        json.loads((bundled_data / "xiaomi_devices.json").read_text(encoding="utf-8")).get("devices", [])
+    )
+
+    # 1) OTA_ATLAS_HOME points to a directory without data/ at all
+    empty_home = tmp_path / "empty_home"
+    empty_home.mkdir()
+    monkeypatch.setenv("OTA_ATLAS_HOME", str(empty_home))
+    assert default_data_dir() == bundled_data
+    assert default_catalog_dir() == bundled_data / "catalog"
+    assert len(CatalogService().entries) == expected_total
+    assert len(load_xiaomi_devices()) == expected_xiaomi
+
+    rt = build_runtime()
+    try:
+        assert rt.settings.root == empty_home
+        assert len(rt.catalog.entries) == expected_total
+        # Runtime directories belong to OTA_ATLAS_HOME, but it must never fabricate a data/ dir
+        assert rt.settings.db_path.exists()
+        assert not (empty_home / "data").exists()
+    finally:
+        rt.close()
+
+    # 2) OTA_ATLAS_HOME/data exists but is empty (must not be mistaken for an override)
+    (tmp_path / "data" / "catalog").mkdir(parents=True)
+    monkeypatch.setenv("OTA_ATLAS_HOME", str(tmp_path))
+    assert default_data_dir() == bundled_data
+    assert len(CatalogService().entries) == expected_total
+
+
+def test_explicit_data_under_ota_atlas_home_overrides_bundled(monkeypatch, tmp_path):
+    from ota_atlas.infra.config import default_data_dir
+
+    custom_catalog = tmp_path / "data" / "catalog"
+    custom_catalog.mkdir(parents=True)
+    payload = {
+        "entries": [
+            {"brand": "custom", "codename": "cst1", "primary_name": "Custom One"},
+            {"brand": "custom", "codename": "cst2", "primary_name": "Custom Two"},
+        ]
+    }
+    (custom_catalog / "custom.json").write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setenv("OTA_ATLAS_HOME", str(tmp_path))
+
+    assert default_data_dir() == tmp_path / "data"
+    catalog = CatalogService()
+    assert catalog.counts() == {"custom": 2}
+    assert catalog.display_name("custom", "cst1") == "Custom One"

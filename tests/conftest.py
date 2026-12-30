@@ -9,6 +9,16 @@ from loguru import logger
 from ota_atlas.infra.config import AppSettings
 
 FIXTURES = Path(__file__).parent / "fixtures"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(autouse=True)
+def _isolate_ambient_ota_atlas_home(monkeypatch: pytest.MonkeyPatch):
+    """Isolate tests from any ambient OTA_ATLAS_HOME set in the calling shell.
+
+    Individual tests may still override it explicitly via ``monkeypatch.setenv``.
+    """
+    monkeypatch.delenv("OTA_ATLAS_HOME", raising=False)
 
 
 @pytest.fixture(autouse=True)
