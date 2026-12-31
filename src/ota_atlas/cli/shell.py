@@ -78,6 +78,7 @@ def build_session_script() -> str:
     return "\n".join(
         [
             "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)",
+            "$env:PYTHONIOENCODING = 'utf-8'",
             "$env:OTA_ATLAS_SESSION = '1'",
             f"function global:ota {{ if ($args.Count -eq 0) {{ & {invoke_expr} '--help' }} else {{ & {invoke_expr} @args }} }}",
             'function global:prompt { "[OtaAtlas] PS $((Get-Location).Path)> " }',

@@ -24,6 +24,10 @@
 - `ota resolve`、`ota download` 位置链接、`--list-versions --copy` 链路及远程打开 payload 统一接入粘贴内容规范化：自动拼接被终端硬折行成多行的 URL、剥离外层引号与表格竖线边框、从混合命令文本中提取首个合法官方链接，并在非 JSON 模式给出整理提示；域名白名单校验规则不变。
 - 补充发行变更记录归档：将 `v0.1.0` 已包含的 `-v/--version` 必填标注与 `OTA_ATLAS_HOME` 机型目录解耦修复归入 `[0.1.0]` 章节。
 
+### Fixed
+
+- 修复英文等非 GBK 语言区域 Windows（ANSI 代码页为 `cp1252` 等）下，管道或重定向环境执行 `ota --help`、非 JSON 表格输出因中文无法用 `cp1252` 编码而抛出 `UnicodeEncodeError` 崩溃的问题：CLI 入口统一将未显式指定 `PYTHONIOENCODING` 的非 TTY 标准流设为 UTF-8（显式指定的编码保留但强制 `errors="replace"` 防崩），交互会话脚本同步设置 `PYTHONIOENCODING=utf-8` 与 PowerShell UTF-8 解码保持一致。
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

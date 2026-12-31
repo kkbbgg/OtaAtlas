@@ -206,3 +206,73 @@ def test_directory_writable_real_windows_acl_deny(tmp_path):
         assert list(acl_dir.iterdir()) == []
     finally:
         subprocess.run(["icacls", str(acl_dir), "/reset", "/Q"], check=False, capture_output=True)
+
+
+# ------------------------------------------------------- stdio encoding guard
+
+
+def test_configure_stdio_utf8_forces_utf8_on_cp1252_pipe_without_explicit_env(monkeypatch):
+    import io
+
+    from ota_atlas.cli import configure_stdio_utf8
+
+    raw = io.BytesIO()
+    fake_stdout = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+    monkeypatch.delenv("PYTHONIOENCODING", raising=False)
+    monkeypatch.setattr(sys, "stdout", fake_stdout)
+
+    configure_stdio_utf8()
+    sys.stdout.write("离线机型目录：一加 Ace 3 Pro\n")
+    sys.stdout.flush()
+
+    assert fake_stdout.encoding.lower() == "utf-8"
+    assert "一加 Ace 3 Pro" in raw.getvalue().decode("utf-8")
+
+
+def test_configure_stdio_utf8_respects_explicit_env_but_never_crashes(monkeypatch):
+    import io
+
+    from ota_atlas.cli import configure_stdio_utf8
+
+    raw = io.BytesIO()
+    fake_stdout = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
+    monkeypatch.setattr(sys, "stdout", fake_stdout)
+
+    configure_stdio_utf8()
+    sys.stdout.write("离线机型目录\n")
+    sys.stdout.flush()
+
+    # User explicitly requested cp1252: encoding is respected, errors become replace (no exception).
+    assert fake_stdout.encoding.lower() == "cp1252"
+    assert fake_stdout.errors == "replace"
+
+
+def test_cli_help_survives_simulated_cp1252_pipe(tmp_path):
+    import os
+    import subprocess
+
+    wrapper = (
+        "import io, os, sys; "
+        "sys.argv = ['ota', '--help']; "
+        "raw_out = sys.stdout.buffer; raw_err = sys.stderr.buffer; "
+        "sys.stdout = io.TextIOWrapper(raw_out, encoding='cp1252', errors='strict'); "
+        "sys.stderr = io.TextIOWrapper(raw_err, encoding='cp1252', errors='strict'); "
+        "os.environ.pop('PYTHONIOENCODING', None); "
+        "from ota_atlas.cli import configure_stdio_utf8; configure_stdio_utf8(); "
+        "from ota_atlas.cli.main import main; main()"
+    )
+    env = os.environ.copy()
+    env.pop("PYTHONIOENCODING", None)
+    env["OTA_ATLAS_HOME"] = str(tmp_path)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    proc = subprocess.run(
+        [sys.executable, "-X", "utf8=0", "-c", wrapper],
+        capture_output=True,
+        env=env,
+        cwd=str(tmp_path),
+        timeout=60,
+    )
+    assert proc.returncode == 0, proc.stderr.decode("utf-8", errors="replace")
+    out_text = proc.stdout.decode("utf-8")
+    assert "download" in out_text and "全量包" in out_text

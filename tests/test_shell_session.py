@@ -35,6 +35,7 @@ def test_session_script_frozen_uses_exact_archive_file_and_quotes(monkeypatch):
     quoted = special_path.replace(chr(39), chr(39) * 2)
     assert f"if ($args.Count -eq 0) {{ & '{quoted}' '--help' }} else {{ & '{quoted}' @args }}" in script
     assert "$env:OTA_ATLAS_SESSION = '1'" in script
+    assert "$env:PYTHONIOENCODING = 'utf-8'" in script
     assert "function global:prompt" in script
     assert script.rstrip().endswith("ota --help")
     # Auto-help runs after the ota function and prompt are defined, exactly once.
