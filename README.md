@@ -37,28 +37,69 @@ python3 -m venv .venv
 
 ### Windows 免安装版下载与使用
 
-Windows 10 / 11（x64）用户如果不想安装 Python，可以直接从 [Releases 页面](https://github.com/kkbbgg/OtaAtlas/releases/latest) 下载免安装版本。两种发行形态功能完全一致，只是把命令入口从 `ota` 换成 `OtaAtlas.exe`：
+Windows 10 / 11（x64）用户如果不想安装 Python，可以直接从 [Releases 页面](https://github.com/kkbbgg/OtaAtlas/releases/latest) 下载免安装版本。两种发行形态功能完全一致，都支持「双击进入交互终端」和「带参数直接运行」两种用法：
 
 | 形态 | 文件名 | 体积 | 适用场景与特点 |
 |---|---|---|---|
-| 单文件版 | `OtaAtlas-0.1.0-windows-x64.exe` | 约 21.3 MiB | 单文件即拷即用，适合 U 盘携带或临时使用；每次启动需自解压依赖到系统临时目录，冷启动约 1.9 秒 |
-| 目录压缩包版 | `OtaAtlas-0.1.0-windows-x64.zip` | 约 21.2 MiB | 启动更快（约 0.9 秒），适合放在固定文件夹长期使用；**必须完整解压整个压缩包**，保持 `OtaAtlas.exe` 与 `_internal/` 目录在一起，不能单独把 exe 拖出来运行 |
+| 单文件版 | `OtaAtlas-0.1.1-windows-x64.exe` | 约 21.3 MiB | 单文件即拷即用，适合 U 盘携带或临时使用；双击进入交互窗口时只解压一次并持续复用运行库，窗口关闭后自动清理临时文件 |
+| 目录压缩包版 | `OtaAtlas-0.1.1-windows-x64.zip` | 约 21.2 MiB | 运行文件常驻本地、无需向系统临时目录解压，适合放在固定文件夹长期使用；**必须完整解压整个压缩包**，保持 `OtaAtlas.exe` 与 `_internal/` 目录在一起，不能单独把 exe 拖出来运行 |
 
-双击不带参数运行 `OtaAtlas.exe` 会打印帮助信息并等待按回车键退出，不会一闪而过。在 PowerShell 或 CMD 中的常用命令示例（后续章节中的 `ota` 均可直接替换为 `OtaAtlas.exe`）：
+#### 用法一：双击进入交互终端（推荐）
+
+直接双击 `OtaAtlas.exe`（不带任何参数），会自动打开一个 PowerShell 交互窗口并停在 exe 所在目录，**进入后会自动显示一次完整的帮助信息**。窗口内已经配置好了 `ota` 命令，**像使用虚拟环境一样直接输入 `ota <子命令>` 即可，不需要再写 `OtaAtlas.exe`**：
 
 ```powershell
 # 1. 查看运行环境、数据目录与适配器状态
-.\OtaAtlas.exe doctor
+ota doctor
 
 # 2. 离线搜索机型目录
-.\OtaAtlas.exe devices --search "一加Ace3Pro"
+ota devices --search "一加Ace3Pro"
 
 # 3. 只读列出收录的版本与官方链接（不下载 ROM）
-.\OtaAtlas.exe download --device "ace3pro" --list-versions -n 0
+ota download --device "ace3pro" --list-versions -n 0
+
+# 3b. 交互式连续复制版本链接（输入序号回车即复制到剪贴板，q 退出）
+ota download --device "ace5pro" --list-versions --pick
+
+# 3c. 把剪贴板里刚复制的官方链接直接用于探测或解析（无需粘贴，不怕折行）
+ota download -c --probe
+ota resolve -c --copy
 
 # 4. 远程提取最新包中的 boot.img（仅下载所需数据块，不下整包）
-.\OtaAtlas.exe extract --device "一加 Ace 3 Pro" -p boot
+ota extract --device "一加 Ace 3 Pro" -p boot
 ```
+
+- **查看帮助（help）**：除了进入窗口时自动显示的那次帮助外，在窗口里随时**直接输入 `ota` 再按回车**，就会立即输出完整的帮助信息（全部命令列表与参数说明，效果同 `ota --help`，正常退出不报错）。不需要输入 `help` 或记 `--help` 参数。
+- **窗口生命周期**：提示符显示为 `[OtaAtlas] PS <当前目录>>`。只要你不输入 `exit` 也不手动关闭窗口，它就会一直开着，不会跑完一条命令就闪退；输入 `exit` 或点击窗口右上角关闭按钮结束会话时，本次使用的临时解压目录会被自动清理（若遇强制结束进程等异常退出导致临时文件残留，可用系统磁盘清理或手动删除 `%TEMP%` 下的 `_MEI*` 目录）。
+- **单文件版会话内提速**：单文件版双击进入交互窗口时只把运行库解压到系统临时目录一次，之后窗口里的每条 `ota` 命令都直接复用这份已解压的运行库，不再重复解压（本机实测会话内连续执行 `doctor` 平均约 1.0 秒/条，而每次单独启动一次单文件版需重新自解压、约 2 秒左右）。下载的分区镜像、日志与数据库保存在下面的持久数据目录里，**不会**随临时目录一起被清理。
+- **会话环境说明**：
+  - 交互会话使用 Windows 自带的 `powershell.exe`，以 `-NoProfile` 启动（不加载个人 PowerShell 配置文件，保证启动快且行为一致），并将管道输出编码设为 UTF-8（在会话里执行 `ota doctor --json | ConvertFrom-Json` 也能正确解析中文）。
+  - 不修改系统 PowerShell 执行策略；交互窗口里的 `ota` 只是指向当前这个 exe 的 PowerShell 函数，退出窗口后不会在你电脑上残留全局配置。
+  - 在交互窗口里输入不带参数的 `ota`（回车）即可直接查看完整帮助；输入不带参数的 `OtaAtlas.exe` 同理只打印帮助信息并退出，不会层层嵌套打开新窗口。
+  - 请在交互窗口内**前台**运行 `ota` 命令（下载中可按 Ctrl+C 中断当前命令回到提示符，窗口不会关闭）。不要在交互窗口里用 `Start-Process` 或后台 Job 把 `ota` 挂到脱离窗口的后台后立刻关窗，否则外层会话退出回收临时目录会影响还在运行的后台进程；如确需启动脱离窗口继续运行的独立实例，可在启动它之前设置 `$env:PYINSTALLER_RESET_ENVIRONMENT=1`（仅对这一次启动生效）。
+
+#### 用法二：在已有 PowerShell 或 CMD 中带参数运行
+
+如果你不想进入交互会话，也可以在 PowerShell / CMD 里直接带参数调用（后续章节中的所有 `ota` 命令均可替换为 `OtaAtlas.exe`）：
+
+```powershell
+# 单次执行指定命令后自动结束
+.\OtaAtlas.exe doctor
+.\OtaAtlas.exe devices --search "一加Ace3Pro"
+```
+
+如果你已经打开了一个 PowerShell 窗口，希望直接在这个窗口里敲 `ota`（而不是另开新窗口），可以运行：
+
+```powershell
+# 在当前 PowerShell 窗口内进入带 ota 命令的子会话，输入 exit 即回到原来的提示符
+# （进入后会自动打印一次完整帮助；会话内直接输入 ota 回车也可随时再次查看帮助）
+.\OtaAtlas.exe shell
+
+# 也可以指定初始工作目录
+.\OtaAtlas.exe shell --cwd "D:\ROMs"
+```
+
+`ota shell` 对通过 pip 源码安装的 `ota` 命令同样可用。交互会话仅在 Windows 上提供；在脚本或管道等非交互环境里执行 `OtaAtlas.exe shell` 会直接报错退出，不会挂起等待输入。
 
 - **默认数据落盘位置**：所有运行数据默认生成在 **`OtaAtlas.exe` 所在目录**（而不是当前终端路径）：
   - `downloads/`：整包下载保存目录；
@@ -67,12 +108,13 @@ Windows 10 / 11（x64）用户如果不想安装 Python，可以直接从 [Relea
   - `logs/`：本地运行日志；
   - `config/config.toml`：可选自定义配置文件（不存在时自动使用默认配置）。
   - 若 `OtaAtlas.exe` 所在目录没有写入权限（例如放在受系统保护的目录中），会自动回退到 `%LOCALAPPDATA%\OtaAtlas`；也可以通过环境变量 `OTA_ATLAS_HOME` 指定任意目录。
+  - 在交互窗口里执行 `cd` 后，默认的 `downloads/`、`extracted/` 等目录仍按上述数据根目录生成；但如果你手动给 `-o` 传相对路径或给本地 zip 传相对路径，这些相对路径会按窗口当前 `cd` 的目录解析（可用 `pwd` 查看当前位置，用 `ota config` 查看默认数据目录）。
 - **卸载与彻底清理**：免安装版为纯绿色软件，不写注册表。不再需要时，直接删除整个软件文件夹（包含解压出的 `_internal/` 以及生成的 `downloads/`、`extracted/`、`var/`、`logs/`）即可；如果曾因目录不可写触发过回退，再一并删除 `%LOCALAPPDATA%\OtaAtlas`。若下载的 ROM 放在了自定义目录，请单独清理对应的大体积文件。
 - **SmartScreen 提示与哈希校验**：本软件未购买商业代码签名证书，首次运行若弹出「Windows 已保护你的电脑」，点击「更多信息」→「仍要运行」即可。建议下载后对照 Release 页面的 `SHA256SUMS.txt` 核验文件完整性：
 
   ```powershell
-  Get-FileHash .\OtaAtlas-0.1.0-windows-x64.exe -Algorithm SHA256
-  Get-FileHash .\OtaAtlas-0.1.0-windows-x64.zip -Algorithm SHA256
+  Get-FileHash .\OtaAtlas-0.1.1-windows-x64.exe -Algorithm SHA256
+  Get-FileHash .\OtaAtlas-0.1.1-windows-x64.zip -Algorithm SHA256
   ```
 
 - **交互确认与脚本调用**：在交互式终端里使用 `--device` 模糊匹配机型时，程序会列出候选并等待你确认；在批处理脚本或非交互环境中，确认首选候选后请加 `--yes`（只读的 `--list-versions` 始终免确认）。
@@ -128,13 +170,15 @@ ota download --device "一加 Ace 3 Pro"
 | 分区操作 | [`ota parts`](#ota-parts-查看分区列表) | 列出包内 payload 分区的大小、哈希与是否可抽取 | `ota parts "<链接>"` |
 | 分区操作 | [`ota extract`](#ota-extract-提取分区镜像) | 从远程链接或本地 zip 中按需提取指定分区镜像 | `ota extract "<链接>" -p boot,init_boot` |
 | 本地状态 | [`其他辅助命令`](#其他辅助命令) | `brands` / `doctor` / `cache` / `history` / `config` | `ota history -n 10` |
+| 交互终端 | [`ota shell`](#其他辅助命令) | 在已有 PowerShell 窗口内进入带 `ota` 命令的交互会话，`exit` 返回原终端 | `ota shell` |
 
 ### 通用参数与规则
 
-- **包来源三选一（互斥）**：`download`、`parts`、`extract` 的数据来源均支持三种方式，每次只传其中一种：
+- **包来源互斥规则**：`download`、`parts`、`extract` 的数据来源支持以下几种方式，每次只传其中一种：
   1. 位置参数（`target` 或 `source`）：官方 `downloadCheck` 链接、官方 CDN `.zip` 直链，或 `parts`/`extract` 支持的本地 `.zip` 文件路径；
   2. `--device` / `-d`：机型名称、型号代码或代号（走自动定位流程）；
-  3. `--package-id`：最近一次 `ota query` 返回结果中的 `package id`（免去复制长链接）。
+  3. `--package-id`：最近一次 `ota query` 返回结果中的 `package id`（免去复制长链接）；
+  4. `--clipboard` / `-c`（仅 `download`）：直接读取系统剪贴板中的链接作为目标，与以上三种来源及 `--list-versions` 互斥。`resolve` 同样支持 `-c` 或位置参数 `link` 二选一。
 - **`--json`**：输出结构化 JSON，便于脚本与第三方界面集成（JSON 字段契约详见 `docs/client-contract.md`）。传入 `--json` 后命令不会进入交互式提问。
 - **`--region` / `--brand` 的地区与品牌过滤**：
   - `--region` 均支持短参数 `-r`；在 `--device` 定位类命令（`download` / `parts` / `extract`）中，未指定 `--region` 时**默认国行优先，若该机型未收录国行目录条目则自动采用目录标注的地区**（如 `global`），品牌过滤均为 `--brand` / `-b`。
@@ -154,8 +198,9 @@ ota download --device "一加 Ace 3 Pro"
 | 你的需求 | 推荐入口 |
 |---|---|
 | 只知道手机叫什么（如“一加 Ace 3 Pro”），想下最新包或提取最新镜像 | `ota download/extract/parts --device "机型名"` |
-| 想知道某机型收录过哪些版本，并拿到官方链接去下历史旧包 | `ota download --device "机型名" --list-versions`（配合 `-n 0 --save-links`） |
+| 想知道某机型收录过哪些版本，并拿到官方链接去下历史旧包 | 连续挑选复制：`ota download -d "机型名" --list-versions --pick`；指定单条：`--list-versions --copy 序号`；导出留档：`-n 0 --save-links` |
 | 手上已经有官方 `downloadCheck` 链接或 CDN 直链 | 直接 `ota download "<链接>"` 或 `ota extract "<链接>" -p ...` |
+| 剪贴板里已经有官方链接（或从网页复制的链接带了换行） | `ota download -c --probe`（探测）/ `ota download -c`（下载）/ `ota resolve -c --copy`（解析并复制直链） |
 | 手机已有一个明确的系统内部版本串，想知道下一跳推送什么包或查海外通道 | `ota query --brand ... --model ... --version ...` |
 
 ## 常用组合场景
@@ -181,13 +226,39 @@ ota extract --device "一加Ace3Pro" -p boot,init_boot -o ./extracted
 
 ### 场景二：挑选历史收录版本并下载提取
 
-**目标**：最新版不喜欢，想下某个旧版本并提取其中的分区。
+**目标**：最新版不喜欢，想下某个旧版本并提取其中的分区。全程无需用鼠标框选长链接，不会触发 PowerShell「粘贴多行文本」警告。
+
+**方法一：交互式连续挑选复制（最方便，适合逐个看版本）**
+
+```bash
+# 1. 开启连续复制模式：版本列表只联网拉取一次，随后进入输入循环
+ota download --device "ace3pro" --list-versions -n 0 --pick
+# 提示后输入序号回车 -> 该版本完整链接立即写入剪贴板（不带任何换行）
+# 直接按回车 -> 复制推荐版本链接
+# 可以接着输入另一个序号回车继续复制下一条；输入 q 回车退出循环
+
+# 2. 退出循环（或另开一个终端窗口）后，直接用剪贴板里的链接操作，完全不用粘贴：
+ota download -c --probe
+ota download -c -o ./downloads --extract boot
+```
+
+**方法二：非交互指定序号一键复制（适合脚本或已知序号）**
+
+```bash
+# 复制表格里序号第 3 的版本链接到剪贴板，命令执行完即退出、不提问
+ota download -d "ace3pro" --list-versions -n 0 --copy 3
+
+# 紧接着免粘贴下载（若剪贴板里是 downloadCheck 链接会自动解析直链）
+ota download -c
+```
+
+**方法三：导出文件留档（适合把全部版本链接保存发给别人或长期备份）**
 
 ```bash
 # 1. 列出全部收录版本，同时导出一份干净的链接清单到 links.txt（只读操作）
 ota download --device "ace3pro" --list-versions -n 0 --save-links links.txt
 
-# 2. 用文本编辑器打开 links.txt，复制目标版本的官方链接（每个链接独占一行）
+# 2. 用文本编辑器打开 links.txt，复制目标版本那一行链接（即使多复制了换行或说明文字也没关系，程序会自动还原）
 # 3. 可选：先探测一下链接是否有效、文件多大、是否支持断点续传
 ota download "<目标版本链接>" --probe
 
@@ -381,16 +452,28 @@ ota query --brand oneplus --model CPH2649 --region in --version "CPH2649_11.A.45
 
 ### ota resolve 解析链接
 
-将官方 `downloadCheck` 动态链接解析为 CDN 下载直链并读取有效期，**只发探测请求，绝不下载文件内容**。仅支持参数 `link`（位置参数，必填）与通用开关 `--json`。
+将官方 `downloadCheck` 动态链接解析为 CDN 下载直链并读取有效期，**只发探测请求，绝不下载文件内容**。链接可通过位置参数 `link` 传入，或用 `--clipboard`（`-c`）直接从剪贴板读取（两者二选一）。
 
 ```bash
+# 常规解析
 ota resolve "<downloadCheck 链接或官方 CDN 直链>"
 ota resolve "<downloadCheck 链接或官方 CDN 直链>" --json
+
+# 从剪贴板读链接解析，并把解析出的 CDN 直链写回剪贴板（随后可直接 Ctrl+V 到下载工具，单行不换行）
+ota resolve -c --copy
 ```
+
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `link`（位置参数，可选） | — | 官方 `downloadCheck` 链接或官方 CDN 直链（与 `-c` 二选一，不能都不传或同时传） |
+| `--clipboard`（短参数 `-c`） | 关 | 从系统剪贴板读取链接作为输入，免手动粘贴；剪贴板为空时报 `invalid_query` |
+| `--copy` | 关 | 解析成功后把 CDN 直链写入系统剪贴板（纯开关，不加 `--copy` 不会改动你的剪贴板） |
+| `--json` | 关 | 以 JSON 输出；指定 `--copy` 时结果中会附带 `"clipboard_copied": true` |
 
 - **欧加系**：对 `downloadCheck` 链接执行携带公开协议头的请求，跟随 302 跳转获取 CDN 直链并解析 `Expires` 有效期；对 `*.allawnfs.com`、`*.allawnofs.com` 等官方 CDN 直链直接处理。
 - **小米 / Redmi**：处理 `*.miui.com` 官方直链，返回主链接 `superota` 与备用镜像 `ultimateota`、`cdnorg`；其链接中的 `t` 参数为签名时间戳而非过期时间，因此返回 `expires_at: null`。
 - 未知域名或非官方链接会被拒绝并返回退出码 `1`（错误码 `invalid_query`）。
+- **手动粘贴断行自愈**：如果你手动复制时链接被终端按窗口宽度折成了多行、夹带了表格竖线 `│`、外层引号，或者混在 `ota resolve "..."` 命令文字里，程序会自动识别并拼接还原成完整单行 URL（非 JSON 模式打印一行黄色整理提示），域名白名单安全校验保持不变。未加 `--copy` 时打印的直链也使用软折行输出，不会因硬插入换行符而断链。
 
 ### ota download 整包下载与版本列表
 
@@ -400,19 +483,22 @@ ota resolve "<downloadCheck 链接或官方 CDN 直链>" --json
 
 | 参数 | 默认值 | 说明 |
 |---|---|---|
-| `target`（位置参数，可选） | — | 官方 `downloadCheck` 链接或 CDN `.zip` 直链（与 `--device`、`--package-id` 三选一） |
+| `target`（位置参数，可选） | — | 官方 `downloadCheck` 链接或 CDN `.zip` 直链（与 `--device`、`--package-id`、`-c` 互斥） |
+| `--clipboard`<br>`-c` | 关 | 从系统剪贴板读取链接作为下载/探测目标（免粘贴，与 `target`、`--device`、`--package-id`、`--list-versions` 互斥） |
 | `--package-id` | — | 使用最近一次 `ota query` 返回的 package id |
-| `--device` / `-d` | — | 按机型名称自动定位最新全量包（详见 [`--device` 专节](#机型名参数-device-使用详解)） |
-| `--brand` / `-b` | — | 配合 `--device` 时的候选品牌过滤（仅限五品牌；非法品牌或与精确机型品牌冲突时报错） |
-| `--region` / `-r` | 国行优先（海外专属自动回退） | 地区过滤（配合 `--device` / `--list-versions`；显式指定后严格匹配） |
-| `--yes` / `-y` | 关 | 自动确认 `--device` 模糊匹配的首选机型，不交互询问 |
+| `--device`<br>`-d` | — | 按机型名称自动定位最新全量包（详见 [`--device` 专节](#机型名参数-device-使用详解)） |
+| `--brand`<br>`-b` | — | 配合 `--device` 时的候选品牌过滤（仅限五品牌；非法品牌或与精确机型品牌冲突时报错） |
+| `--region`<br>`-r` | 国行优先（海外专属自动回退） | 地区过滤（配合 `--device` / `--list-versions`；显式指定后严格匹配） |
+| `--yes`<br>`-y` | 关 | 自动确认 `--device` 模糊匹配的首选机型，不交互询问 |
 | `--no-index` | 关 | 跳过实时社区索引，直接使用快照与官方接口补查 |
 | `--no-official-refresh` | 关 | 快照兜底时不向官方 OTA 接口自动补查更新版 |
 | `--list-versions` | 关 | **只读模式**：只列出该机型收录的版本与官方链接后退出，不下载文件 |
-| `--limit` / `-n` | `20` | **仅配合 `--list-versions`**：最多列出多少个版本；传 `0` 表示全部列出（负数报错） |
+| `--limit`<br>`-n` | `20` | **仅配合 `--list-versions`**：最多列出多少个版本；传 `0` 表示全部列出（负数报错） |
 | `--save-links` | — | **仅配合 `--list-versions`**：将全部版本号与完整未折行链接导出到指定文本文件 |
+| `--copy 序号` | — | **仅配合 `--list-versions`**：把表格「序号」列对应那一条官方链接直接复制到系统剪贴板后退出（序号从 1 开始，对应列表全部列出项，不受屏幕预览前 5 条限制） |
+| `--pick` | 关 | **仅配合 `--list-versions`**：进入连续复制交互循环——列表只拉取一次，输入序号回车复制该条、直接回车复制推荐版本、输入 `q` 退出（可与 `-n 0` 搭配列出全部） |
 | `--extract` | — | 整包下载完成后从本地 zip 顺便提取指定分区（逗号分隔，如 `boot,init_boot`），输出到默认提取目录 `extracted/`（或配置 `[extract].output_dir`），不额外消耗网络流量 |
-| `--output-dir` / `-o` | `downloads/` | 整包下载保存目录（默认取配置 `[paths].downloads_dir`） |
+| `--output-dir`<br>`-o` | `downloads/` | 整包下载保存目录（默认取配置 `[paths].downloads_dir`） |
 | `--md5` | — | 期望的整包 MD5，下载后自动比对 |
 | `--sha256` | — | 期望的整包 SHA256，下载后自动比对 |
 | `--segments` | 配置默认 `4` | 并发下载分段数（部分 CDN 单连接限速时可调至 `16`~`40`） |
@@ -428,6 +514,16 @@ ota resolve "<downloadCheck 链接或官方 CDN 直链>" --json
 - **收录不等于厂商全部历史**：厂商官方 OTA 接口本身不提供“列出全部历史版本”的接口。欧加系列出的数量取决于社区索引（如 `oplusrom`）与内置快照收录了多少个版本文件；未被收录的早期版本不会凭空出现。
 - **小米/Redmi 列表特点**：实时社区索引 `miui-updates-tracker` 的 `latest.yml` 按设计仅收录各区域**当前最新版**，因此小米机型的 `--list-versions` 通常只返回最新一条（命令备注中会明确提示这一点）。
 - **导出文件格式**：`--save-links` 生成的 UTF-8 文本以 `#` 开头写说明注释，每个条目以 `序号. 版本号` 标识，下一行紧跟完整 URL（条目之间空行分隔），方便直接阅读与复制。
+
+#### 为什么推荐用 `--pick` / `--copy` 一键复制，而不是鼠标框选链接？
+
+Windows 终端对长文本的复制行为直接影响 `ota resolve` / `ota download`：
+
+1. **普通打印的长链接会被按窗口宽度插入真实换行符**：如果直接把 200 多字符的 URL 按窗口宽度硬折行打印，用鼠标复制时剪贴板里就已经带着换行符，粘贴到 PowerShell 时 PSReadLine 必然弹出「多行文本粘贴确认」警告，粘贴结果也是断成几段的无效命令。因此 `--list-versions` 的链接预览和 `resolve` 结果中的直链都改成了**视觉软折行**（终端显示折行、文本流本身不插换行）。
+2. **不同终端对跨屏鼠标框选的处理不一致**：Windows 11 新版 Windows Terminal 拖选软折行文本通常能复制成单行，但 Windows 10 经典控制台窗口跨屏框选仍可能补入回车换行。
+3. **程序直接写剪贴板最可靠**：`--copy 序号` 与 `--pick` 由程序把完整 URL 直接写入 Windows 系统剪贴板（`CF_UNICODETEXT`），**剪贴板内容从头到尾只有一行、不含任何 `\r` 或 `\n`**，粘贴到任何位置都不会触发多行警告。命令结束后剪贴板由系统持有，退出 `ota` 或退出交互会话后剪贴板内容依然有效。
+4. **如果习惯鼠标复制也不用担心**：万一你从表格、网页或记事本里复制了折行成多段的链接、带 `│` 边框的文字或整句 `ota resolve "..."` 命令，直接粘贴给 `ota resolve`、`ota download` 或先复制再用 `-c` 读入，程序都会自动清洗拼接还原成完整链接（非 JSON 模式会提示已自动整理）。域名白名单校验照常执行，非官方链接不会被放行。
+5. **剪贴板不可用时（如部分无图形界面的 Linux/macOS 环境未安装 `pbcopy` / `xclip` / `xsel`）**：程序会返回明确错误提示（退出码 `1`，错误码 `clipboard_error`），提示你改用 `--save-links` 导出文件或直接传位置参数链接，不会静默丢失链接。
 
 ### ota verify 校验文件哈希
 
@@ -490,6 +586,7 @@ ota extract "./downloads/example.zip" --all -o ./extracted
 | `ota cache` | 查看查询缓存统计 | `ota cache`；清空缓存加 `--clear` |
 | `ota history` | 查看或清空本地 SQLite（`var/ota.db`）中的查询/解析/下载历史（仅保存脱敏后 URL） | `ota history -n 10`；`--kind query/resolve/download` 过滤类型；`--clear` 清空 |
 | `ota config` | 打印当前生效的配置（默认值 + `config/config.toml`）与解析后的路径 | `ota config --json` |
+| `ota shell` | 进入带 `ota` 命令的持久 PowerShell 交互会话（仅 Windows；输入 `exit` 或关闭窗口退出，临时运行文件自动清理） | `ota shell`；指定初始目录加 `--cwd "<目录>"` |
 
 ## 配置与运行数据
 
@@ -504,7 +601,7 @@ OtaAtlas **零配置即可运行**。默认的可写目录与文件如下（均�
 
 ### 运行根目录与自定义配置文件
 
-运行根目录默认自动探测（优先包含 `pyproject.toml` 的项目根目录，否则为当前工作目录），也可通过环境变量 `OTA_ATLAS_HOME` 指向任意目录（适合多实例隔离或便携部署）。
+运行根目录默认自动探测（源码安装时优先取包含 `pyproject.toml` 的项目根目录，否则取当前工作目录；免安装版默认取 `OtaAtlas.exe` 所在目录，目录不可写时回退 `%LOCALAPPDATA%/OtaAtlas`），也可通过环境变量 `OTA_ATLAS_HOME` 指向任意目录（适合多实例隔离或便携部署）。
 
 如需修改超时、并发数、限速间隔、命名模板等高级配置，可将模板复制为 `config/config.toml`（该文件已被 `.gitignore` 忽略，不会进入 Git）：
 
@@ -575,8 +672,9 @@ config_file = "config/config.toml"
 
 | 变量 | 作用 | 默认值 |
 |---|---|---|
-| `OTA_ATLAS_HOME` | 指定可写运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 等运行时数据；若该目录下放置了包含有效数据的 `data/` 目录，则优先作为机型库与快照数据源） | 自动探测（项目根目录或当前工作目录） |
+| `OTA_ATLAS_HOME` | 指定可写运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 等运行时数据；若该目录下放置了包含有效数据的 `data/` 目录，则优先作为机型库与快照数据源） | 自动探测（源码运行为项目根目录或当前工作目录；免安装版为 exe 所在目录） |
 | `OTA_DEBUG` | 设为 `1` 时，CLI 遇到未预期异常会输出完整异常堆栈（默认仅输出简洁错误与提示） | 未设置 |
+| `PYINSTALLER_RESET_ENVIRONMENT` | PyInstaller 保留开关：设为 `1` 时该次启动强制作为全新独立实例重新解压运行库，不共享当前交互会话的临时目录（用于从交互窗口派生脱离会话独立运行的子进程） | 未设置 |
 | `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` | 网络代理设置（底层 `httpx.Client(trust_env=True)` 自动读取） | 系统环境变量 |
 | `OTA_ATLAS_OPLUS_INDEX_REPO` / `OTA_ATLAS_OPLUS_INDEX_BRANCH` | `--device` 欧加实时社区索引的 GitHub 仓库与分支（社区原仓库迁移或维护镜像分叉时可指向新地址） | `chlink2025/oplusrom` / `main` |
 | `OTA_ATLAS_XIAOMI_INDEX_REPO` / `OTA_ATLAS_XIAOMI_INDEX_BRANCH` | `--device` 小米实时社区索引的 GitHub 仓库与分支 | `XiaomiFirmwareUpdater/miui-updates-tracker` / `master` |

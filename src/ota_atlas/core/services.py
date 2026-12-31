@@ -17,6 +17,7 @@ from ..infra.remote_zip import RemoteZipReader, parse_key_value_lines
 from .adapter import AdapterContext, ParsedLink
 from .catalog import CatalogService
 from .errors import InvalidQueryError, NotFoundError
+from .link_input import normalize_link_input
 from .models import (
     Brand,
     DeviceQuery,
@@ -149,7 +150,8 @@ class ResolveService:
         self.http = http
 
     def resolve_text(self, text: str) -> ResolveResult:
-        found = self.registry.find_link(text.strip())
+        cleaned_text, _ = normalize_link_input(text)
+        found = self.registry.find_link(cleaned_text)
         if found is None:
             raise InvalidQueryError(
                 "无法识别的链接：仅支持官方 OTA 域名",

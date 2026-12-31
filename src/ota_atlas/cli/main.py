@@ -31,16 +31,19 @@ from rich.table import Table
 from .. import __version__
 from ..adapters import build_default_registry
 from ..core.errors import DownloadError, InvalidQueryError, OtaError, UnsupportedCapabilityError
-from ..core.latest import LatestLookupError, LatestPackageResolver, LocatedPackage, version_sort_key
+from ..core.latest import LatestLookupError, LatestPackageResolver, LocatedPackage, VersionListItem, version_sort_key
+from ..core.link_input import normalize_link_input
 from ..core.models import Capability, DeviceQuery, OtaPackage, brand_label
 from ..core.naming import humanize_fallback_reason
 from ..core.runtime import Runtime, build_runtime
 from ..download.downloader import Downloader, filename_from_url
 from ..download.verify import verify_file
+from ..infra.clipboard import ClipboardError, read_clipboard_text, set_clipboard_text
 from ..infra.config import AppSettings, load_settings
 from ..infra.logging import setup_logging
 from ..infra.redact import redact_url, url_for_log
 from ..payload.source import OpenedPayload, open_payload_from_local, open_payload_from_remote
+from .shell import launch_interactive_shell, shell_support_error
 
 console = Console()
 err_console = Console(stderr=True)
@@ -132,6 +135,26 @@ def _short(text: str | None, width: int = 64) -> str:
     if not text:
         return "-"
     return text if len(text) <= width else text[: width - 1] + "…"
+
+
+def _read_clipboard_link() -> str:
+    """Read system clipboard text and clean it into a link candidate string."""
+    raw = read_clipboard_text()
+    cleaned, _ = normalize_link_input(raw)
+    if not cleaned:
+        raise InvalidQueryError(
+            "剪贴板为空或不含文本内容",
+            hint="请先在浏览器、聊天窗口或其它地方复制官方链接到剪贴板，或在命令行直接传入链接参数。",
+        )
+    return cleaned
+
+
+def _clean_cli_link(raw: str, *, json_output: bool) -> str:
+    """Normalize pasted link formatting and print a dim note when line wraps were fixed."""
+    cleaned, changed = normalize_link_input(raw)
+    if changed and not json_output:
+        console.print("[dim]提示：已自动整理粘贴内容中的换行/多余字符，还原为完整链接。[/dim]")
+    return cleaned
 
 
 def _package_table(packages: list[OtaPackage]) -> Table:
@@ -368,14 +391,26 @@ def _run_query(
 # --------------------------------------------------------------------- resolve
 @app.command("resolve")
 def resolve_cmd(
-    link: str = typer.Argument(..., help="官方 OTA 动态链接或直链（downloadCheck / gauss / 小米 CDN）"),
+    link: Optional[str] = typer.Argument(None, help="官方 OTA 动态链接或直链（downloadCheck / gauss / 小米 CDN）；使用 --clipboard 时省略"),
+    use_clipboard: bool = typer.Option(False, "--clipboard", "-c", help="从系统剪贴板读取官方链接进行解析（无需手动粘贴，与位置参数 LINK 二选一）"),
+    copy_result: bool = typer.Option(False, "--copy", help="解析成功后自动把 CDN 直链写入系统剪贴板（完整单行、无换行符）"),
     json_output: bool = typer.Option(False, "--json", help="以 JSON 输出"),
 ) -> None:
-    """解析官方动态链接为 CDN 下载直链（不下载）。"""
+    """解析官方动态链接为 CDN 下载直链（不下载），支持剪贴板读取与直链一键复制。"""
     with _guard(json_output):
+        if bool(link) == use_clipboard:
+            raise typer.BadParameter("请提供 LINK 链接，或使用 --clipboard (-c) 从剪贴板读取（二选一，不能同时提供或都不提供）")
+        if use_clipboard:
+            source_link = _read_clipboard_link()
+            if not json_output:
+                console.print(f"[dim]已从剪贴板读取链接（{len(source_link)} 字符）。[/dim]")
+        else:
+            assert link is not None
+            source_link = _clean_cli_link(link, json_output=json_output)
+
         rt = _runtime()
         try:
-            result = rt.resolver.resolve_text(link)
+            result = rt.resolver.resolve_text(source_link)
             resolved = result.resolved
             rt.store.add_history(
                 kind="resolve",
@@ -389,8 +424,21 @@ def resolve_cmd(
                     "url": redact_url(resolved.url),
                 },
             )
+            copied_ok = False
+            if copy_result:
+                set_clipboard_text(resolved.url)
+                copied_ok = True
             if json_output:
-                _print_json(result)
+                if copied_ok:
+                    payload = (
+                        result.model_dump(mode="json")
+                        if hasattr(result, "model_dump")
+                        else json.loads(json.dumps(result, default=lambda o: vars(o) if hasattr(o, "__dict__") else str(o)))
+                    )
+                    payload["clipboard_copied"] = True
+                    _print_json(payload)
+                else:
+                    _print_json(result)
                 return
             table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan", show_header=False)
             table.add_column("字段", style="bold", no_wrap=True)
@@ -403,6 +451,11 @@ def resolve_cmd(
             table.add_row("剩余有效期", f"{resolved.ttl_seconds} 秒" if resolved.ttl_seconds is not None else "-")
             table.add_row("所需请求头", escape(json.dumps(resolved.required_headers, ensure_ascii=False) if resolved.required_headers else "-"))
             console.print(table)
+            if copied_ok:
+                console.print("[bold green]直链已复制到剪贴板[/bold green]（完整单行、不含任何换行符），直接在目标窗口按 Ctrl+V 粘贴即可：")
+            else:
+                console.print("[dim]单行直链（Windows Terminal 中可直接拖选复制；追加 --copy 可自动写入剪贴板）：[/dim]")
+            console.print(resolved.url, soft_wrap=True)
             if resolved.ttl_seconds is not None and resolved.ttl_seconds <= 0:
                 console.print("[yellow]注意：该直链已过期，请重新获取官方动态链接后再解析。[/yellow]")
         finally:
@@ -442,8 +495,10 @@ def _open_payload(
     local = Path(source)
     if local.exists() and local.is_file():
         return open_payload_from_local(local, progress=progress), str(local)
-    if not source.lower().startswith(("http://", "https://")):
+    cleaned_source = normalize_link_input(source)[0]
+    if not cleaned_source.lower().startswith(("http://", "https://")):
         raise InvalidQueryError(f"文件不存在，且不是官方链接：{source}")
+    source = cleaned_source
 
     resolved_result = rt.resolver.resolve_text(source)
     resolved = resolved_result.resolved
@@ -710,6 +765,59 @@ def _write_versions_links_file(
     except OSError as exc:
         raise typer.BadParameter(f"无法写入链接文件 {path}：{exc}") from exc
     return path.resolve()
+
+
+def _validate_copy_index(index: int, count: int) -> None:
+    if index < 1 or index > count:
+        raise InvalidQueryError(
+            f"--copy 序号 {index} 超出范围：当前共列出 {count} 个版本（有效序号 1~{count}）",
+            hint="序号对应表格「序号」列、从 1 开始；如需更多条目可加 -n 0 全部列出或调大 -n 上限。",
+        )
+
+
+def _pick_versions_loop(items: list[VersionListItem]) -> None:
+    """Interactive consecutive-copy loop over an already fetched ``items`` list (no re-querying)."""
+    if not items:
+        console.print("[yellow]当前没有可复制的版本条目，已结束连续复制模式。[/yellow]")
+        return
+    default_idx = next((i for i, it in enumerate(items, start=1) if it.recommended), 1)
+    console.print(
+        f"[bold]连续复制模式[/bold]：输入表格序号（1~{len(items)}）后回车，立即把该条官方链接写入剪贴板；"
+        f"直接回车默认复制推荐项（序号 {default_idx}）；输入 q 退出。"
+        "列表仅上面这一次拉取，后续复制不再联网。"
+    )
+    while True:
+        try:
+            raw = typer.prompt("序号", default="", show_default=False)
+        except (typer.Abort, EOFError, KeyboardInterrupt):
+            console.print("\n[dim]已退出连续复制模式。[/dim]")
+            break
+        text = (raw or "").strip().lower()
+        if text in ("q", "quit", "exit"):
+            console.print("[dim]已退出连续复制模式。[/dim]")
+            break
+        if not text:
+            idx = default_idx
+        elif text.isdigit():
+            idx = int(text)
+        else:
+            console.print(f"[yellow]请输入 1~{len(items)} 的数字序号（直接回车复制推荐项，输入 q 退出）[/yellow]")
+            continue
+        if not (1 <= idx <= len(items)):
+            console.print(f"[yellow]序号 {idx} 超出范围，请输入 1~{len(items)} 之间的数字（输入 q 退出）[/yellow]")
+            continue
+        it = items[idx - 1]
+        try:
+            set_clipboard_text(it.url)
+        except ClipboardError as exc:
+            console.print(f"[red]复制失败：{escape(exc.message)}[/red]")
+            if exc.hint:
+                console.print(f"[yellow]提示：{escape(exc.hint)}[/yellow]")
+            continue
+        console.print(
+            f"[bold green]已复制序号 {idx}[/bold green]（{escape(it.version_label)}）的官方链接到剪贴板，"
+            "完整单行无换行，可直接 Ctrl+V 粘贴。"
+        )
 
 
 def _print_located_summary(
@@ -1078,6 +1186,9 @@ def download_cmd(
     list_versions: bool = typer.Option(False, "--list-versions", help="只读列出该机型收录的版本与官方链接后退出（不下载）"),
     version_limit: Optional[int] = typer.Option(None, "--limit", "-n", help="配合 --list-versions：最多列出多少个版本（默认 20；传 0 表示全部列出）"),
     save_links: Optional[Path] = typer.Option(None, "--save-links", help="配合 --list-versions：将全部版本号与完整未折行官方链接导出到指定文本文件"),
+    copy_index: Optional[int] = typer.Option(None, "--copy", help="配合 --list-versions：将指定序号（对应表格序号列，从 1 开始）的官方链接写入剪贴板（单行无换行）"),
+    pick_links: bool = typer.Option(False, "--pick", help="配合 --list-versions：进入序号连续复制循环（输入序号回车复制，回车默认推荐项，q 退出），列表只拉取一次"),
+    use_clipboard: bool = typer.Option(False, "--clipboard", "-c", help="从系统剪贴板读取官方链接作为下载目标（无需手动粘贴，与位置参数 TARGET、--device、--package-id 互斥）"),
     extract_after: Optional[str] = typer.Option(None, "--extract", help="整包下载完成后顺便从本地 zip 提取指定分区（逗号分隔，如 boot,init_boot；不额外消耗网络流量）"),
     output_dir: Optional[Path] = typer.Option(None, "--output-dir", "-o", help="下载目录（默认 config 中的 downloads）"),
     md5: Optional[str] = typer.Option(None, "--md5", help="期望的整包 MD5（可选）"),
@@ -1090,16 +1201,26 @@ def download_cmd(
 ) -> None:
     """解析（如需要）并下载全量包，支持断点续传与整包哈希校验，以及 --device 机型名直达最新版。"""
     with _guard(json_output):
-        if (version_limit is not None or save_links is not None) and not list_versions:
-            raise typer.BadParameter("--limit 与 --save-links 仅在配合 --list-versions 使用时有效")
+        if (version_limit is not None or save_links is not None or copy_index is not None or pick_links) and not list_versions:
+            raise typer.BadParameter("--limit、--save-links、--copy 与 --pick 仅在配合 --list-versions 使用时有效")
         if version_limit is not None and version_limit < 0:
             raise typer.BadParameter("--limit 不能为负数（传 0 表示全部列出）")
+        if copy_index is not None and copy_index < 1:
+            raise typer.BadParameter("--copy 序号必须大于等于 1（对应表格「序号」列）")
+        if copy_index is not None and pick_links:
+            raise typer.BadParameter("--copy 与 --pick 不能同时使用，请选择单条复制或连续挑选模式")
+        if pick_links and json_output:
+            raise typer.BadParameter("--pick 为交互选择模式，不能与 --json 同时使用")
+        if use_clipboard and list_versions:
+            raise typer.BadParameter("--clipboard 与 --list-versions 互斥，请只选择一种方式")
+        if use_clipboard and (target or package_id or device):
+            raise typer.BadParameter("--clipboard 与位置参数链接、--device、--package-id 互斥，请只提供一种来源")
         if list_versions:
             if not device:
                 raise typer.BadParameter("--list-versions 需要与 --device 一起使用")
             if target or package_id:
                 raise typer.BadParameter("--list-versions 为只读查询，请只传 --device，不要传链接或 --package-id")
-        if not device and bool(target) == bool(package_id):
+        if not device and not use_clipboard and bool(target) == bool(package_id):
             raise typer.BadParameter("请提供 TARGET 链接，或使用 --package-id（二选一）")
         if device and (target or package_id):
             raise typer.BadParameter("--device 与位置参数链接、--package-id 互斥，请只提供一种来源")
@@ -1109,6 +1230,10 @@ def download_cmd(
         located: LocatedPackage | None = None
         latest_resolver: LatestPackageResolver | None = None
         try:
+            if use_clipboard:
+                target = _read_clipboard_link()
+                if not json_output:
+                    console.print(f"[dim]已从剪贴板读取下载链接（{len(target)} 字符）。[/dim]")
             if device:
                 b_label, adapter, mcode, eff_region, disp_name, zh = _select_catalog_device(
                     rt,
@@ -1143,6 +1268,9 @@ def download_cmd(
                             region=eff_region,
                         )
                     if json_output:
+                        if copy_index is not None:
+                            _validate_copy_index(copy_index, len(items))
+                            set_clipboard_text(items[copy_index - 1].url)
                         payload: dict[str, Any] = {
                             "ok": True,
                             "device": {
@@ -1159,6 +1287,10 @@ def download_cmd(
                         }
                         if saved_links_path is not None:
                             payload["saved_links_file"] = str(saved_links_path)
+                        if copy_index is not None:
+                            payload["copied_index"] = copy_index
+                            payload["copied_version"] = items[copy_index - 1].version_label
+                            payload["copied_url"] = items[copy_index - 1].url
                         _print_json(payload)
                         return
                     console.print(
@@ -1194,11 +1326,27 @@ def download_cmd(
                         console.print(
                             f"[bold green]已导出全部 {len(items)} 个版本的完整链接到文件[/bold green]：{escape(str(saved_links_path))}"
                         )
-                    console.print("[dim]官方链接（可直接复制给 ota download <链接> 或 ota extract <链接>；终端预览前 5 条，完整未折行清单可用 --save-links <文件> 导出或加 --json 查看）：[/dim]")
+                    if copy_index is not None:
+                        _validate_copy_index(copy_index, len(items))
+                        chosen_item = items[copy_index - 1]
+                        set_clipboard_text(chosen_item.url)
+                        console.print(
+                            f"[bold green]已复制序号 {copy_index} 的官方链接到剪贴板[/bold green]（{escape(chosen_item.version_label)}），"
+                            "完整单行、不含换行符，直接 Ctrl+V 粘贴即可。"
+                        )
+                        console.print("[dim]下一步免粘贴：ota resolve -c --copy（读剪贴板解析并把直链放回剪贴板）或 ota download -c --probe（只探测不下载）[/dim]")
+                        return
+                    if pick_links:
+                        _pick_versions_loop(items)
+                        return
+                    console.print("[dim]官方链接预览（前 5 条，已取消硬折行；完整未折行清单可用 --save-links <文件> 导出或加 --json 查看）：[/dim]")
                     for idx, it in enumerate(items[:5], start=1):
                         console.print(f"  {idx}. {escape(it.version_label)}")
-                        console.print(f"     {it.url}")
-                    console.print("[dim]下载历史版本请复制上方对应官方链接传给 ota download <链接>；本工具不提供按历史版本名自动搜索下载。[/dim]")
+                        console.print(f"     {escape(it.url)}", soft_wrap=True)
+                    console.print(
+                        f"[dim]防折行一键复制：ota download -d \"{escape(mcode)}\" --list-versions --copy <序号>（单条复制）"
+                        "或 --pick（连续挑选复制，输入 q 退出）；也可将链接传给 ota download / ota extract。[/dim]"
+                    )
                     return
 
                 located = latest_resolver.resolve_latest(
@@ -1231,6 +1379,7 @@ def download_cmd(
                 plan = rt.naming.plan_original(original_filename) if original_name else rt.naming.plan_for_package(package)
             else:
                 assert target is not None
+                target = _clean_cli_link(target, json_output=json_output)
                 resolved_result = rt.resolver.resolve_text(target)
                 resolved = resolved_result.resolved
                 expected_md5 = md5
@@ -1609,6 +1758,27 @@ def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 
         table.add_row("运行目录磁盘可用空间", _fmt_size(free))
     console.print(table)
     console.print("[dim]doctor 为只读检查，不会修改系统环境变量。[/dim]")
+
+
+# ----------------------------------------------------------------------- shell
+@app.command("shell")
+def shell_cmd(
+    cwd: Optional[str] = typer.Option(
+        None,
+        "--cwd",
+        help="交互会话初始工作目录（默认取当前目录；双击 OtaAtlas.exe 时取 exe 所在目录）",
+    ),
+) -> None:
+    """进入带 ota 命令的交互会话（自动显示帮助；会话内输入 ota 回车查帮助）。"""
+    err = shell_support_error(require_tty=True)
+    if err:
+        err_console.print(f"[bold red]无法进入交互终端：[/bold red]{escape(err)}")
+        raise typer.Exit(code=1)
+    work_dir = Path(cwd).expanduser().resolve() if cwd else Path.cwd()
+    if not work_dir.is_dir():
+        err_console.print(f"[bold red]初始目录不存在：[/bold red]{escape(str(work_dir))}")
+        raise typer.Exit(code=2)
+    raise typer.Exit(code=launch_interactive_shell(cwd=work_dir))
 
 
 def main() -> None:  # pragma: no cover

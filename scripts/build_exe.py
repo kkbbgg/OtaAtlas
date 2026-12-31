@@ -34,28 +34,11 @@ LAUNCHER_TEMPLATE = '''"""PyInstaller launcher entry point for OtaAtlas."""
 
 from __future__ import annotations
 
-import sys
-
-from ota_atlas.cli.main import main
-
-
-def run() -> None:
-    if getattr(sys, "frozen", False) and len(sys.argv) <= 1:
-        sys.argv.append("--help")
-        try:
-            main()
-        except SystemExit:
-            pass
-        try:
-            input("\\n按回车键退出... (Press Enter to exit)")
-        except (EOFError, KeyboardInterrupt):
-            pass
-        return
-    main()
+from ota_atlas.cli.shell import run_frozen_entry
 
 
 if __name__ == "__main__":
-    run()
+    run_frozen_entry()
 '''
 
 
