@@ -101,3 +101,8 @@ class ChecksumMismatchError(OtaError):
 
 class RangeNotSupportedError(DownloadError):
     code = "range_not_supported"
+
+
+class ConcurrentDownloadError(OtaError):
+    code = "concurrent_download"
+    default_hint = "另一个窗口/进程正在下载同一目标文件；请等待其完成、关闭该窗口，或改用其他输出目录。"

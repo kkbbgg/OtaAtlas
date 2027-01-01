@@ -19,7 +19,7 @@ user_agent = "OtaAtlas/0.1"
 [cache]
 query_ttl_seconds = 21600   # 6 hours
 negative_ttl_seconds = 300
-history_retention_days = 90
+history_retention_days = 90 # automatically pruned on cache/history writes
 
 [query]
 # Enrich security_patch / publish_time by reading zip metadata over HTTP Range
@@ -27,9 +27,9 @@ enrich_package_metadata = true
 
 [download]
 segments = 4
-chunk_size = 8388608        # 8 MiB per segment
+chunk_size = 8388608        # 8 MiB per segment (overridable via --chunk-size 64K..256M; changing it invalidates old parallel resume state)
 retries = 3
-verify = true
+verify = true               # auto-verify hashes bundled with packages unless --md5/--sha256 given; links without hashes skip hashing unless --hash
 # friendly = English device name + region; original = keep the source filename
 naming = "friendly"
 naming_template = "{device} ({codename})_{version}_{region}"

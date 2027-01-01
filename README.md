@@ -33,7 +33,7 @@ python3 -m venv .venv
 
 安装完成后命令行入口为 `ota`（与 `python -m ota_atlas` 等价；未激活虚拟环境时也可使用 `.venv/Scripts/python -m ota_atlas` 或 `.venv/bin/python -m ota_atlas`）。如需参与开发或运行测试，追加安装开发依赖：`pip install -e ".[dev]"`（或 `pip install -r requirements-dev.txt`）。
 
-**默认配置开箱即用**，不需要创建任何配置文件即可运行。执行 `ota doctor` 可查看当前 Python 虚拟环境、运行目录、缓存环境变量与适配器状态（只读检查）。
+**默认配置开箱即用**，不需要创建任何配置文件即可运行。执行 `ota doctor` 可查看当前运行模式（虚拟环境或免安装内置运行时）、内置机型目录与官方快照完整性、缓存环境变量、运行与配置目录及适配器状态（严格只读检查，不修改本地数据库与日志）。
 
 ### Windows 免安装版下载与使用
 
@@ -41,8 +41,8 @@ Windows 10 / 11（x64）用户如果不想安装 Python，可以直接从 [Relea
 
 | 形态 | 文件名 | 体积 | 适用场景与特点 |
 |---|---|---|---|
-| 单文件版 | `OtaAtlas-0.1.1-windows-x64.exe` | 约 21.3 MiB | 单文件即拷即用，适合 U 盘携带或临时使用；双击进入交互窗口时只解压一次并持续复用运行库，窗口关闭后自动清理临时文件 |
-| 目录压缩包版 | `OtaAtlas-0.1.1-windows-x64.zip` | 约 21.2 MiB | 运行文件常驻本地、无需向系统临时目录解压，适合放在固定文件夹长期使用；**必须完整解压整个压缩包**，保持 `OtaAtlas.exe` 与 `_internal/` 目录在一起，不能单独把 exe 拖出来运行 |
+| 单文件版 | `OtaAtlas-0.1.2-windows-x64.exe` | 约 21.4 MiB | 单文件即拷即用，适合 U 盘携带或临时使用；双击进入交互窗口时只解压一次并持续复用运行库，窗口关闭后自动清理临时文件 |
+| 目录压缩包版 | `OtaAtlas-0.1.2-windows-x64.zip` | 约 21.3 MiB | 运行文件常驻本地、无需向系统临时目录解压，适合放在固定文件夹长期使用；**必须完整解压整个压缩包**，保持 `OtaAtlas.exe` 与 `_internal/` 目录在一起，不能单独把 exe 拖出来运行 |
 
 #### 用法一：双击进入交互终端（推荐）
 
@@ -113,8 +113,8 @@ ota extract --device "一加 Ace 3 Pro" -p boot
 - **SmartScreen 提示与哈希校验**：本软件未购买商业代码签名证书，首次运行若弹出「Windows 已保护你的电脑」，点击「更多信息」→「仍要运行」即可。建议下载后对照 Release 页面的 `SHA256SUMS.txt` 核验文件完整性：
 
   ```powershell
-  Get-FileHash .\OtaAtlas-0.1.1-windows-x64.exe -Algorithm SHA256
-  Get-FileHash .\OtaAtlas-0.1.1-windows-x64.zip -Algorithm SHA256
+  Get-FileHash .\OtaAtlas-0.1.2-windows-x64.exe -Algorithm SHA256
+  Get-FileHash .\OtaAtlas-0.1.2-windows-x64.zip -Algorithm SHA256
   ```
 
 - **交互确认与脚本调用**：在交互式终端里使用 `--device` 模糊匹配机型时，程序会列出候选并等待你确认；在批处理脚本或非交互环境中，确认首选候选后请加 `--yes`（只读的 `--list-versions` 始终免确认）。
@@ -162,10 +162,10 @@ ota download --device "一加 Ace 3 Pro"
 |---|---|---|---|
 | 找机型与找包 | [`ota devices`](#ota-devices-离线机型目录) | 离线搜索内置机型目录（代号、型号、中英文别名） | `ota devices -s "Ace 3 Pro"` |
 | 找机型与找包 | [`--device` 参数](#机型名参数-device-使用详解) | 在 `download` / `parts` / `extract` 中按模糊机型名定位最新包 | `ota extract -d "红米K90" -p boot` |
-| 找机型与找包 | [`--list-versions` 参数](#ota-download-整包下载与版本列表) | 只读列出该机型在索引与快照中收录的版本和官方链接 | `ota download -d "ace3pro" --list-versions` |
+| 找机型与找包 | [`--list-versions` 参数](#ota-download-整包下载与版本列表) | 只读列出机型收录版本与官方链接（索引与快照均为空时自动直查官方接口兜底） | `ota download -d "ace3pro" --list-versions` |
 | 找机型与找包 | [`ota query`](#ota-query-查询升级全量包) | 给定品牌、型号与当前内部版本串，查询下一跳官方推送的全量包 | `ota query -b xiaomi -m houji -v OS2.0.5.0.VNCCNXM` |
 | 解析与下载 | [`ota resolve`](#ota-resolve-解析链接) | 将 `downloadCheck` 动态链接解析为 CDN 直链并读取有效期（不下载） | `ota resolve "<链接>"` |
-| 解析与下载 | [`ota download`](#ota-download-整包下载与版本列表) | 多段并发下载整包、断点续传、镜像切换与哈希校验 | `ota download "<链接>" -o ./downloads` |
+| 解析与下载 | [`ota download`](#ota-download-整包下载与版本列表) | 多段并发下载整包、断点续传、按需哈希校验与镜像切换 | `ota download "<链接>" -o ./downloads` |
 | 解析与下载 | [`ota verify`](#ota-verify-校验文件哈希) | 计算本地文件 MD5 / SHA256 并与期望值比对 | `ota verify ./a.zip --sha256 "<SHA256>"` |
 | 分区操作 | [`ota parts`](#ota-parts-查看分区列表) | 列出包内 payload 分区的大小、哈希与是否可抽取 | `ota parts "<链接>"` |
 | 分区操作 | [`ota extract`](#ota-extract-提取分区镜像) | 从远程链接或本地 zip 中按需提取指定分区镜像 | `ota extract "<链接>" -p boot,init_boot` |
@@ -291,6 +291,7 @@ ota verify "./downloads/<文件名>.zip" --sha256 "<期望SHA256>"
 **搭配要点**：
 - **日常下载不必手动先跑 `resolve`**：`download` / `extract` / `parts` 内部会自动解析 `downloadCheck`，遇到 `401/403/410` 链接过期时还会自动重新解析换链。单独使用 `ota resolve` 主要用于提前查看有效期、排查链接或把直链交给外部下载器。
 - 中断或限流后**重跑同一条 `ota download` 命令即可断点续传**；若并发过高导致超时，可适当调低 `--segments`。
+- **单连接也能续传，且不怕“假 200”**：并行分段遇到服务端忽略 `Range`（返回 `200` 全量流）时自动回退单连接重写；单连接续传前会核对 `Content-Range` 起始偏移，若服务端实际不支持断点（返回 `200`），先清空旧文件并更新进度记录再从 0 重下，绝不会把两段数据错误拼在一起。
 
 ### 场景四：追踪指定版本升级并接力下载提取
 
@@ -499,13 +500,55 @@ ota resolve -c --copy
 | `--pick` | 关 | **仅配合 `--list-versions`**：进入连续复制交互循环——列表只拉取一次，输入序号回车复制该条、直接回车复制推荐版本、输入 `q` 退出（可与 `-n 0` 搭配列出全部） |
 | `--extract` | — | 整包下载完成后从本地 zip 顺便提取指定分区（逗号分隔，如 `boot,init_boot`），输出到默认提取目录 `extracted/`（或配置 `[extract].output_dir`），不额外消耗网络流量 |
 | `--output-dir`<br>`-o` | `downloads/` | 整包下载保存目录（默认取配置 `[paths].downloads_dir`） |
-| `--md5` | — | 期望的整包 MD5，下载后自动比对 |
-| `--sha256` | — | 期望的整包 SHA256，下载后自动比对 |
-| `--segments` | 配置默认 `4` | 并发下载分段数（部分 CDN 单连接限速时可调至 `16`~`40`） |
+| `--md5` | — | 期望的整包 MD5（指定后必校验，优先级高于配置 `[download].verify`；不能与 `--skip-verify` 同传） |
+| `--sha256` | — | 期望的整包 SHA256（指定后必校验，规则同 `--md5`） |
+| `--segments` | 配置默认 `4` | 并发下载分段数（范围 `1`~`256`；**一加/OPPO/realme 单流基本不限速，默认 `4` 即可跑满百兆网**；**小米 CDN 实测单连接限速约 1 MiB/s，默认 `4` 在百兆网只能跑到约 34 Mbps，建议小米包显式加 `--segments 16`（百兆网）或 `32` 及以上（更高带宽）**；连接池容量随并发自动扩大） |
+| `--chunk-size` | 配置默认 `8388608`（8M） | 分段块大小：支持纯字节整数或带单位写法（如 `4M`、`512K`、`16MiB`），允许范围 `64K`~`256M`；缩小可减少末尾慢尾巴，变更后旧分块进度会提示作废重下 |
+| `--hash` | 关 | 强制计算并显示整包 MD5 与 SHA256（即使无期望值比对；若同时有期望值仍正常比对） |
+| `--skip-verify` | 关 | 跳过整包期望哈希比对（不能与 `--md5` / `--sha256` 同时使用；若同时开启 `--hash` 仍计算双哈希仅展示） |
+| `--no-proxy` | 关 | 本次强制直连，忽略系统代理与环境变量代理（对代理软件的 TUN 虚拟网卡模式不保证生效；不能与 `--proxy` 同用） |
+| `--proxy` | — | 指定本次使用的代理地址（如 `http://127.0.0.1:7890`，仅写 `IP:端口` 会自动补 `http://`；与 `--no-proxy` 互斥） |
 | `--probe` | 关 | 只解析并探测文件大小与断点续传支持情况，不下载（配合 `--device` 且加 `--json` 时，结果同样附带 `located` 机型与版本定位信息） |
 | `--original-name` | 关 | 保留源文件名（不使用默认友好命名 `英文设备名 (代号)_版本_地区.zip`） |
 | `--mirror` | — | 备用镜像 URL，**可重复指定多次**，主链接失败时自动切换 |
 | `--json` | 关 | 以 JSON 格式输出结果 |
+
+#### 整包哈希策略、分块与代理规则
+
+**1. 什么时候会计算整包哈希（下完不会再“卡在 100% 不动”）**
+
+大 ROM 包动辄数 GB，下完后还要额外全盘读一遍算哈希。现在下载器按以下优先级按需计算，并在真正开始哈希时显示「正在本地计算/校验哈希…」与实时哈希进度条；`--json` 模式下输出保持纯净 JSON，不混入提示文本：
+
+| 场景 | 行为 | `verified` 字段 |
+|---|---|---|
+| 显式传了 `--md5` 或 `--sha256` | **一定校验**（只算你给了期望值的那种哈希） | `true` / `false` |
+| 加 `--skip-verify` | 跳过期望哈希；若同时加了 `--hash`，仍计算双哈希仅展示 | 跳过校验为 `null`（`--hash` 同时开启时也仅展示） |
+| 未显式传哈希，但来源包或 `--device` 定位结果自带官方 MD5（如小米索引包）且配置 `[download].verify = true`（默认） | 用官方 MD5 自动校验 | `true` / `false` |
+| 直接给链接 / `--device` 且未带期望哈希（或 `download.verify = false`） | **默认不读盘算哈希**（直接输出下载文件，大幅省时）；加 `--hash` 可强制算双哈希展示 | `null` |
+
+> 独立复核已有文件的完整哈希仍可使用 `ota verify "<本地文件>" --md5 ... --sha256 ...`，该命令不受上述按需策略影响，始终完整计算 MD5 与 SHA256。
+
+**2. 分块大小与长任务稳定性**
+
+- 多线程并行按 `--chunk-size`（默认取配置 `8 MiB`，范围 `64 KiB` ~ `256 MiB`）切分下载块，`--segments` 控制同时下载的线程数。各线程在**独立的段级锁**下并行写盘（写盘不再被全局大锁串行卡住），配合无缓冲直接落盘，强杀进程或关窗后断点进度与实际已写文件字节一致。在下载进入收尾阶段、只有个别连接拉得慢时，内置的**末尾动态细分**会把未完成的慢段剩余部分再切分给空闲线程并行下载，减少最后几十 MB 的单流拖尾。连接中途断流会自动从已落盘偏移重连续传，且只要重连后有字节推进就清零连续失败计数，长任务偶发掉线不会累计误判失败；个别 CDN 边缘节点握手超时或临时 5xx 只会把该分段的剩余部分退回队列换连接/换线程重试，**不会误杀其它健康下载连接**，只有全局持续多轮完全拿不到任何字节时才会放弃当前链接并切换备用镜像。
+- 断点续传文件（`.part` 与 `.part.json`）记录的是 `chunk_size` 划分的分段表。**修改 `--chunk-size` 后，旧的并行进度无法按新块边界安全复用**：程序会打印醒目的作废提示后自动清掉旧进度重新下载（不会弹交互卡住脚本），下次保持相同的 `--chunk-size` 即可正常续传。只改 `--segments` 不影响续传复用。
+- 下载中途遇到直链过期（`401/403/410`）会自动重解析换链：**同一代际内多个线程同时撞 403 只合并触发一次重新解析请求**，换链间隔最少 5 秒；只要每次换链后能拉到新字节，长任务持续换链多少次都不会被累计上限中断。只有连续 **5 次**换链后都没有任何新字节写入（被判定为死链/持续拒绝），才会报错退出，已下载的 `.part` 进度仍会保留。
+- 部分 CDN 在 HEAD 响应里省略 `Accept-Ranges` 头，但真实 GET 其实支持断点续传。现在遇到 HEAD 未声明 `Accept-Ranges` 时会自动发一个 `bytes=0-0`（仅 1 字节）的轻量请求补验，确认支持 `206` 后照常使用多线程分段下载，不会因为少了响应头就退回单线程慢速下载。
+- **跨进程 `.part` 互斥锁保护**：同一个目标 `.part` 文件同时只允许一个 OtaAtlas 进程下载。如果你已经开了一个窗口在下载某个包，又在另一个窗口对同一目标路径执行下载，后启动的进程会立即以退出码 `1` 报 `concurrent_download` 并提示你先关闭另一个下载进程，而**不会**让两个进程互抢写坏文件（也不会徒劳地切换镜像重试）。锁文件统一放在系统临时目录的 `OtaAtlas/locks/` 下，不会在下载目录留下 `.lock` 垃圾文件，进程退出后锁自动释放（即使强杀进程，操作系统也会自动回收文件锁）。
+- **进度状态文件并发隔离与自动清理**：`.part.json` 进度文件的临时写入文件按进程 ID + 线程 ID 隔离命名，多进程同时写不同下载任务互不干扰；每次进入下载任务会自动清理上次被强杀遗留的孤儿 `*.tmp` 状态文件，下载目录更干净。
+- **单流下载断流同样按字节推进清零重试计数**：`--segments 1`（或服务器不支持 Range 退回单流）时，只要本次连接拉到了新数据再断流，就会清零连续失败计数并接着已落盘位置续传，不会因为偶发断流次数多就被误判放弃。
+- HEAD 探测与 `bytes=0-0` 补验请求遇到偶发 `ConnectTimeout` 等网络异常时会自动短退避重试（最多尝试 3 次），减少 CDN 多 IP 下首次握手命中慢节点导致的探测假失败；若 `--device` 定位结果携带官方 MD5，在默认 `download.verify = true` 下也会自动用于整包 MD5 比对（无需再手动抄哈希）。
+- 各品牌 CDN 单连接策略差异很大（以下为百兆宽带下对同一包 `Range` 拉流的稳态实测参考）：一加/OPPO 直链（`allawnfs.com`）单连接即可跑到约 `90 Mbps`（`10.7 MiB/s`），4 连接约 `93.7 Mbps`，默认 `--segments 4` 已足够跑满；小米 `cdnorg.d.miui.com` 单连接仅约 `8.6 Mbps`（`1.02 MiB/s`），4 连接约 `34.0 Mbps`、8 连接约 `65.4 Mbps`、16 连接约 `95.6 Mbps`（跑满百兆）、32 连接约 `94.0 Mbps`。因此**下载小米 ROM 时建议显式指定 `--segments 16`~`32`（或更高）**以避开单流限速，享受满带宽下载；同时小米 CDN DNS 返回的多个边缘 IP 中偶发个别 IP 存在 TLS 握手超时（本轮实测 16 个 IP 中有 2 个超时），多连接并发下个别慢 IP 只会影响对应线程的重连节奏，不再影响整包完成。
+
+**3. 代理与网络路径选择**
+
+下载器默认**跟随系统代理与环境变量代理**（`trust_env=True`），开始下载前（以及 `--probe` 非 JSON 输出中）会打印当前的「网络路径」，方便确认流量走向（显示代理地址时会剔除账号密码）：
+
+- **规则分流模式（推荐日常开代理的用法）**：代理软件对国内域名走直连、海外域名走节点时，`ota download` 下载国内 CDN ROM 包自然走国内直连，访问 GitHub 索引或海外 OTA 接口时自动走代理加速，**一般不需要额外加参数**。
+- **全局代理模式**：代理软件将所有流量发往代理节点时，下载国内 ROM 包也会经海外节点绕一圈（可能导致速度变慢或消耗机场流量）。可在下载时临时加 `--no-proxy` 强制直连绕过 HTTP 代理；或直接在代理软件里给国内 CDN 加直连规则。
+- **TUN / 虚拟网卡模式边界**：TUN 是在操作系统网络层接管 IP 流量，**`--no-proxy` 和 `NO_PROXY` 只作用于应用层 HTTP 代理，对 TUN 模式不保证生效**。使用 TUN 时请依靠代理软件自身的分流规则放行国内 CDN 直连。
+- **手动指定代理**：临时想走某个特定本地或局域网代理，用 `--proxy http://127.0.0.1:7890`（不能与 `--no-proxy` 同时使用）。
+- **对外访问的域名并不全是国内**：欧加 `eu`（法国）/`in`（印度）/`sg`（新加坡）等区域接口、小米海外 `update.intl.miui.com`（海外节点）与部分镜像域名位于海外，`--device` 实时版本索引默认请求 GitHub 相关域名。因此默认保留跟随代理（不强制全局绕过系统代理）反而更合理。
 
 #### 关于 `--list-versions` 的收录范围说明
 
@@ -513,6 +556,7 @@ ota resolve -c --copy
 
 - **收录不等于厂商全部历史**：厂商官方 OTA 接口本身不提供“列出全部历史版本”的接口。欧加系列出的数量取决于社区索引（如 `oplusrom`）与内置快照收录了多少个版本文件；未被收录的早期版本不会凭空出现。
 - **小米/Redmi 列表特点**：实时社区索引 `miui-updates-tracker` 的 `latest.yml` 按设计仅收录各区域**当前最新版**，因此小米机型的 `--list-versions` 通常只返回最新一条（命令备注中会明确提示这一点）。
+- **官方接口直查兜底（索引与快照均为空时自动触发）**：如果实时社区索引与内置官方快照里都没有该机型（或该区域的匹配版本）记录，`--list-versions` 会自动调用该品牌**官方公开 OTA 接口**做一次只读直查，尽量给出当前官方通道返回的版本信息（列表备注中标注「官方 OTA 接口直查」）。这次兜底查询**不会写入 `ota history` 查询历史，也不会覆盖 `last_query` 上下文**（因此不会干扰随后使用 `--package-id` 引用之前查询到的包）；若官方接口也未收录或暂时请求失败，会在备注中说明原因并返回空列表（退出码 `0`），不会直接抛错崩溃。
 - **导出文件格式**：`--save-links` 生成的 UTF-8 文本以 `#` 开头写说明注释，每个条目以 `序号. 版本号` 标识，下一行紧跟完整 URL（条目之间空行分隔），方便直接阅读与复制。
 
 #### 为什么推荐用 `--pick` / `--copy` 一键复制，而不是鼠标框选链接？
@@ -582,7 +626,7 @@ ota extract "./downloads/example.zip" --all -o ./extracted
 | 命令 | 作用 | 常用选项与示例 |
 |---|---|---|
 | `ota brands` | 列出已注册的品牌适配器与能力（`--json` 输出详情） | `ota brands` |
-| `ota doctor` | 环境自检：Python 虚拟环境、缓存相关环境变量、运行与配置目录、磁盘剩余空间、适配器注册状态（只读） | `ota doctor` / `ota doctor --json` |
+| `ota doctor` | 环境自检：运行模式（Python 虚拟环境或免安装版内置运行时，免安装版不再误报未启用 venv）、内置机型目录与官方快照完整性、缓存环境变量、运行与配置目录、磁盘剩余空间、适配器注册状态（只读，不改数据库与日志） | `ota doctor` / `ota doctor --json` |
 | `ota cache` | 查看查询缓存统计 | `ota cache`；清空缓存加 `--clear` |
 | `ota history` | 查看或清空本地 SQLite（`var/ota.db`）中的查询/解析/下载历史（仅保存脱敏后 URL） | `ota history -n 10`；`--kind query/resolve/download` 过滤类型；`--clear` 清空 |
 | `ota config` | 打印当前生效的配置（默认值 + `config/config.toml`）与解析后的路径 | `ota config --json` |
@@ -637,16 +681,16 @@ user_agent = "OtaAtlas/0.1"
 [cache]
 query_ttl_seconds = 21600     # 查询缓存有效期（6 小时）
 negative_ttl_seconds = 300    # 无更新结果的缓存时间
-history_retention_days = 90
+history_retention_days = 90     # 查询历史保留天数（写入缓存/历史时自动清理超期记录）
 
 [query]
 enrich_package_metadata = true  # 通过 HTTP Range 读取 zip metadata 补全补丁日期
 
 [download]
 segments = 4
-chunk_size = 8388608          # 分段大小（8 MiB）
+chunk_size = 8388608          # 分段块大小（默认 8 MiB，可被 --chunk-size 覆盖；改变会使旧并行进度作废重下）
 retries = 3
-verify = true
+verify = true                 # 未显式传 --md5/--sha256 时，是否自动用包自带官方哈希校验（直接链接无哈希默认跳过，--hash 强制计算）
 naming = "friendly"           # friendly 或 original
 naming_template = "{device} ({codename})_{version}_{region}"
 naming_fallback = "original"  # 命名信息缺失、超长或冲突时回退为原始文件名
@@ -675,7 +719,7 @@ config_file = "config/config.toml"
 | `OTA_ATLAS_HOME` | 指定可写运行根目录（用于定位 `var/`、`logs/`、`downloads/`、`extracted/` 等运行时数据；若该目录下放置了包含有效数据的 `data/` 目录，则优先作为机型库与快照数据源） | 自动探测（源码运行为项目根目录或当前工作目录；免安装版为 exe 所在目录） |
 | `OTA_DEBUG` | 设为 `1` 时，CLI 遇到未预期异常会输出完整异常堆栈（默认仅输出简洁错误与提示） | 未设置 |
 | `PYINSTALLER_RESET_ENVIRONMENT` | PyInstaller 保留开关：设为 `1` 时该次启动强制作为全新独立实例重新解压运行库，不共享当前交互会话的临时目录（用于从交互窗口派生脱离会话独立运行的子进程） | 未设置 |
-| `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` | 网络代理设置（底层 `httpx.Client(trust_env=True)` 自动读取） | 系统环境变量 |
+| `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` | 网络代理设置（下载、索引请求等底层 `httpx.Client(trust_env=True)` 默认自动读取；下载时可用 `--proxy` 指定代理或 `--no-proxy` 强制忽略系统/环境 HTTP 代理） | 系统环境变量 |
 | `OTA_ATLAS_OPLUS_INDEX_REPO` / `OTA_ATLAS_OPLUS_INDEX_BRANCH` | `--device` 欧加实时社区索引的 GitHub 仓库与分支（社区原仓库迁移或维护镜像分叉时可指向新地址） | `chlink2025/oplusrom` / `main` |
 | `OTA_ATLAS_XIAOMI_INDEX_REPO` / `OTA_ATLAS_XIAOMI_INDEX_BRANCH` | `--device` 小米实时社区索引的 GitHub 仓库与分支 | `XiaomiFirmwareUpdater/miui-updates-tracker` / `master` |
 

@@ -147,8 +147,8 @@ class ResolvedLink(BaseModel):
 class VerifyResult(BaseModel):
     path: str
     size_bytes: int
-    md5: str
-    sha256: str
+    md5: str | None = None
+    sha256: str | None = None
     expected_md5: str | None = None
     expected_sha256: str | None = None
     ok: bool | None = None

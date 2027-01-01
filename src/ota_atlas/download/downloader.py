@@ -7,23 +7,31 @@ import os
 import random
 import re
 import shutil
+import tempfile
 import threading
 import time
+import urllib.request
+from collections import deque
+from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
+from typing import Any, BinaryIO, Callable
 
 import httpx
 from loguru import logger
 
 from ..core.errors import (
     ChecksumMismatchError,
+    ConcurrentDownloadError,
     DownloadError,
     InsufficientSpaceError,
     LinkExpiredError,
+    NetworkError,
     OtaError,
     RangeNotSupportedError,
+    RateLimitedError,
+    UpstreamError,
 )
 from ..core.models import DownloadResult, ResolvedLink, VerifyResult, utcnow
 from ..core.naming import (
@@ -38,14 +46,169 @@ from .verify import verify_file
 
 ProgressCallback = Callable[[int, int, float], None]
 ReResolveCallback = Callable[[], ResolvedLink]
+StatusCallback = Callable[[str], None]
+VerifyProgressCallback = Callable[[int, int], None]
+
+__all__ = [
+    "Downloader",
+    "filename_from_url",
+    "normalize_proxy_url",
+    "sanitize_filename",
+    "MIN_CHUNK_SIZE",
+    "MAX_CHUNK_SIZE",
+]
 
 _IO_CHUNK = 256 * 1024
+MIN_CHUNK_SIZE = 64 * 1024
+MAX_CHUNK_SIZE = 256 * 1024 * 1024
+
+# Re-resolution policy: unlimited refreshes as long as data keeps flowing, but
+# abort after this many consecutive refreshes that delivered zero new bytes.
+_REFRESH_COOLDOWN_SECONDS = 5.0
+_MAX_REFRESH_STALLS = 5
 
 
 def filename_from_url(url: str) -> str | None:
     path = httpx.URL(url).path
     name = path.rsplit("/", 1)[-1]
     return name or None
+
+
+def _safe_proxy_label(proxy_url: str) -> str:
+    """Render a proxy URL without credentials (user/password stripped)."""
+    try:
+        u = httpx.URL(proxy_url)
+        port = f":{u.port}" if u.port else ""
+        return f"{u.scheme}://{u.host}{port}"
+    except Exception:  # pragma: no cover - defensive formatting
+        return proxy_url.split("@")[-1]
+
+
+def normalize_proxy_url(proxy: str | None) -> str | None:
+    value = (proxy or "").strip()
+    if not value:
+        return None
+    if "://" not in value:
+        value = f"http://{value}"
+    try:
+        u = httpx.URL(value)
+    except Exception as exc:
+        raise ValueError(f"非法代理地址：{proxy!r}") from exc
+    if u.scheme not in ("http", "https", "socks5", "socks5h") or not u.host:
+        raise ValueError(f"非法代理地址：{proxy!r}（请使用 http://主机:端口 形式）")
+    return value
+
+
+class _RefreshController:
+    """Coordinate link re-resolution across probe, parallel workers and single stream.
+
+    - Single-flight: concurrent 401/403/410 responses share one ``re_resolve()``
+      call via a mutex and a generation counter.
+    - Cooldown: consecutive refreshes are spaced out to protect vendor endpoints.
+    - Stall-based budget: ``re_resolve`` can run any number of times during a long
+      download as long as bytes keep flowing. Only refreshes that yield zero new
+      bytes since the previous refresh increment ``stalls``; after
+      ``_MAX_REFRESH_STALLS`` consecutive stalls, raise ``LinkExpiredError``.
+    """
+
+    def __init__(
+        self,
+        url: str,
+        headers: dict[str, str],
+        sleep: Callable[[float], None],
+        retries: int = 3,
+    ) -> None:
+        self._sleep = sleep
+        self._retries = max(1, int(retries or 3))
+        self._mutex = threading.Lock()  # single-flight re_resolve execution
+        self._lock = threading.Lock()  # protects fields below (lock order: mutex -> lock)
+        self.base_headers = dict(headers)
+        self.url = url
+        self.headers = dict(headers)
+        self.generation = 0
+        self.bytes_read = 0
+        self.stalls = 0
+        self.last_refresh_at = 0.0
+        self.last_progress_snapshot: int | None = None
+
+    def note_bytes(self, count: int) -> None:
+        with self._lock:
+            self.bytes_read += count
+
+    def current(self) -> tuple[str, dict[str, str], int]:
+        with self._lock:
+            return self.url, dict(self.headers), self.generation
+
+    def _call_re_resolve(self, re_resolve: ReResolveCallback) -> ResolvedLink:
+        last_exc: Exception | None = None
+        transient_types = (httpx.TransportError, NetworkError, RateLimitedError, UpstreamError)
+        for attempt in range(1, self._retries + 1):
+            try:
+                refreshed = re_resolve()
+                if not refreshed or not getattr(refreshed, "url", None):
+                    raise LinkExpiredError("重新解析未返回有效下载链接")
+                return refreshed
+            except transient_types as exc:
+                last_exc = exc
+                if attempt >= self._retries:
+                    raise
+                self._sleep(min(15.0, 1.5 ** attempt + random.uniform(0.0, 0.5)))
+            except OtaError:
+                raise
+            except Exception as exc:  # pragma: no cover - unexpected callback error
+                last_exc = exc
+                raise
+        raise last_exc or LinkExpiredError("重新解析下载直链失败")
+
+    def refresh(
+        self,
+        *,
+        re_resolve: ReResolveCallback | None,
+        generation_seen: int | None = None,
+        reason: str = "",
+    ) -> tuple[str, dict[str, str], int]:
+        if re_resolve is None:
+            raise LinkExpiredError(
+                "下载直链已过期或不可用，且当前任务没有可用的重新解析来源",
+                hint="如使用动态入口链接（如 downloadCheck）可自动重解析；也可重新获取直链后重试。",
+            )
+        with self._mutex:
+            with self._lock:
+                if generation_seen is not None and self.generation != generation_seen:
+                    # Another worker already refreshed the link; reuse it.
+                    return self.url, dict(self.headers), self.generation
+                if self.last_progress_snapshot is not None and self.bytes_read == self.last_progress_snapshot:
+                    self.stalls += 1
+                else:
+                    self.stalls = 0
+                if self.stalls >= _MAX_REFRESH_STALLS:
+                    raise LinkExpiredError(
+                        f"直链连续 {self.stalls} 次重新解析后仍未拉到任何数据，已停止下载",
+                        hint="进度已保留在 .part 文件中；可稍后重跑同一命令续传，或检查来源链接是否仍然有效。",
+                        details={"consecutive_stalls": self.stalls},
+                    )
+                now = time.monotonic()
+                cooldown_wait = (
+                    max(0.0, _REFRESH_COOLDOWN_SECONDS - (now - self.last_refresh_at))
+                    if self.last_refresh_at > 0
+                    else 0.0
+                )
+                logger.info(
+                    "re-resolving download URL (reason={}, consecutive stalls {}/{})",
+                    reason or "rejected",
+                    self.stalls,
+                    _MAX_REFRESH_STALLS,
+                )
+            if cooldown_wait > 0:
+                self._sleep(cooldown_wait)
+            refreshed = self._call_re_resolve(re_resolve)
+            with self._lock:
+                self.url = refreshed.url
+                self.headers = {**self.base_headers, **(refreshed.required_headers or {})}
+                self.generation += 1
+                self.last_refresh_at = time.monotonic()
+                self.last_progress_snapshot = self.bytes_read
+                return self.url, dict(self.headers), self.generation
 
 
 @dataclass
@@ -63,6 +226,7 @@ class _Segment:
     start: int
     end: int  # inclusive
     done: int = 0
+    write_lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     @property
     def length(self) -> int:
@@ -72,6 +236,91 @@ class _Segment:
         return {"start": self.start, "end": self.end, "done": self.done}
 
 
+def _write_all(fh: BinaryIO, data: bytes) -> None:
+    """Write all bytes to an unbuffered binary file handle."""
+    view = memoryview(data)
+    written = 0
+    while written < len(view):
+        n = fh.write(view[written:])
+        if not n:
+            raise OSError("disk write returned zero bytes")
+        written += n
+
+
+@contextmanager
+def _part_file_lock(part_path: Path):
+    """Cross-process exclusive lock guarding one ``.part`` file and its state JSON.
+
+    Uses an advisory byte-range lock (``msvcrt.locking`` on Windows, ``flock`` elsewhere)
+    on a lock file kept under the system temp directory keyed by the resolved target path
+    hash. Keeping lock files out of the download folder avoids leaving ``*.part*`` clutter
+    behind after completion, and keying by resolved target path makes separate processes
+    (even with different ``OTA_ATLAS_HOME`` settings) contend on the exact same lock.
+    Lock files are intentionally never unlinked: removing a lock file while another
+    process is opening it would let two processes lock different inodes.
+    """
+    import hashlib
+
+    resolved_key = str(part_path.resolve())
+    digest = hashlib.sha256(resolved_key.encode("utf-8", errors="replace")).hexdigest()[:24]
+    lock_dir = Path(tempfile.gettempdir()) / "OtaAtlas" / "locks"
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = lock_dir / f"part-{digest}.lock"
+    fh = open(lock_path, "a+b")
+    acquired = False
+    try:
+        if fh.seek(0, os.SEEK_END) == 0:
+            fh.write(b"\0")
+            fh.flush()
+        fh.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            acquired = True
+        except OSError as exc:
+            raise ConcurrentDownloadError(
+                f"目标文件正在被另一个下载任务写入：{part_path.name}",
+                details={"part_file": str(part_path), "lock_file": str(lock_path)},
+            ) from exc
+        yield
+    finally:
+        if acquired:
+            try:
+                fh.seek(0)
+                if os.name == "nt":
+                    import msvcrt
+
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl
+
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        fh.close()
+
+
+def _cleanup_orphan_state_tmps(state_path: Path) -> None:
+    """Remove temporary state files left behind by interrupted processes.
+
+    Only called while holding the exclusive ``.part`` lock, so no active local
+    download for this target can be writing these temp files.
+    """
+    candidates = list(state_path.parent.glob(state_path.name + ".*.tmp"))
+    candidates.append(state_path.with_name(state_path.name + ".tmp"))
+    for tmp in candidates:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
 class Downloader:
     def __init__(
         self,
@@ -79,16 +328,98 @@ class Downloader:
         *,
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        trust_env: bool = True,
+        proxy: str | None = None,
+        max_workers: int | None = None,
     ) -> None:
         self.settings = settings
         self._sleep = sleep
         self._owns_client = client is None
-        self._client = client or httpx.Client(
-            follow_redirects=True,
-            timeout=httpx.Timeout(20.0, connect=10.0),
-            headers={"User-Agent": settings.http.user_agent},
-            trust_env=True,
+        self._trust_env = bool(trust_env)
+        self._proxy = normalize_proxy_url(proxy)
+        self._max_workers = max_workers
+        self._client = client or self._build_client()
+
+    def _build_client(self) -> httpx.Client:
+        pool_size = max(128, int(self.settings.download.segments or 4), int(self._max_workers or 0))
+        timeout = httpx.Timeout(
+            self.settings.http.timeout_read,
+            connect=self.settings.http.timeout_connect,
+            pool=max(60.0, self.settings.http.timeout_read),
         )
+        kwargs: dict[str, Any] = {
+            "follow_redirects": True,
+            "timeout": timeout,
+            "headers": {"User-Agent": self.settings.http.user_agent},
+            "limits": httpx.Limits(
+                max_connections=pool_size,
+                max_keepalive_connections=pool_size,
+                keepalive_expiry=15.0,
+            ),
+        }
+        if self._proxy:
+            kwargs["proxy"] = self._proxy
+            kwargs["trust_env"] = False
+        else:
+            kwargs["trust_env"] = self._trust_env
+        return httpx.Client(**kwargs)
+
+    def configure_proxy(
+        self,
+        *,
+        trust_env: bool = True,
+        proxy: str | None = None,
+        max_workers: int | None = None,
+    ) -> None:
+        """Configure proxy routing and connection pool sizing (rebuilds owned client if changed)."""
+        new_proxy = normalize_proxy_url(proxy)
+        new_trust = bool(trust_env)
+        changed = (
+            new_proxy != self._proxy
+            or new_trust != self._trust_env
+            or max_workers != self._max_workers
+        )
+        self._proxy = new_proxy
+        self._trust_env = new_trust
+        self._max_workers = max_workers
+        if self._owns_client and changed:
+            old_client = self._client
+            self._client = self._build_client()
+            old_client.close()
+
+    def describe_proxy_path(self, url: str | None = None) -> str:
+        """Human-readable summary of how requests to ``url`` are routed."""
+        if self._proxy:
+            return f"指定代理 {_safe_proxy_label(self._proxy)}（本次 --proxy 生效）"
+        if not self._trust_env:
+            return "直连（已忽略系统代理与环境变量代理；对 TUN 虚拟网卡模式不保证生效）"
+        try:
+            parsed = httpx.URL(url) if url else None
+            scheme = (parsed.scheme if parsed else "https").lower()
+            host = (parsed.host if parsed else "") or ""
+        except Exception:  # pragma: no cover
+            scheme, host = "https", ""
+        try:
+            if host and urllib.request.proxy_bypass(host):
+                return "直连（目标主机命中系统代理绕过规则 NO_PROXY / ProxyOverride）"
+        except Exception:  # pragma: no cover
+            pass
+        try:
+            proxies = urllib.request.getproxies()
+        except Exception:  # pragma: no cover
+            proxies = {}
+        proxy = (
+            proxies.get(scheme)
+            or proxies.get("all")
+            or proxies.get("http")
+            or proxies.get("https")
+        )
+        if proxy:
+            return (
+                f"经系统/环境代理 {_safe_proxy_label(proxy)}"
+                "（若代理软件处于全局模式，国内包也会经代理节点转发；可加 --no-proxy 强制直连）"
+            )
+        return "直连（未检测到系统代理）"
 
     def close(self) -> None:
         if self._owns_client:
@@ -135,6 +466,9 @@ class Downloader:
         chunk_size: int | None = None,
         max_attempts: int = 2,
         naming_plan: NamingPlan | None = None,
+        compute_hash: bool = False,
+        verify_progress: VerifyProgressCallback | None = None,
+        status_cb: StatusCallback | None = None,
     ) -> DownloadResult:
         dl = self.settings.download
         dest_dir = Path(dest_dir) if dest_dir else self.settings.downloads_path
@@ -165,14 +499,20 @@ class Downloader:
                     dest_dir=dest_dir,
                     re_resolve=re_resolve,
                     progress=progress,
-                    segment_count=max(1, int(segments or dl.segments)),
-                    chunk_size=max(64 * 1024, int(chunk_size or dl.chunk_size)),
+                    segment_count=max(1, min(256, int(segments or dl.segments))),
+                    chunk_size=max(MIN_CHUNK_SIZE, min(MAX_CHUNK_SIZE, int(chunk_size or dl.chunk_size))),
                     max_attempts=max_attempts,
                     plan=plan,
+                    compute_hash=compute_hash,
+                    verify_progress=verify_progress,
+                    status_cb=status_cb,
                 )
             except (DownloadError, ChecksumMismatchError, LinkExpiredError) as exc:
                 last_error = exc
                 if index < len(candidates) - 1:
+                    msg = f"主源或当前镜像失败（{exc.message}），切换到备用镜像（{index + 2}/{len(candidates)}）"
+                    if status_cb:
+                        status_cb(msg)
                     logger.warning(
                         "source {} failed ({}); falling back to next mirror ({}/{})",
                         url_for_log(candidate_url),
@@ -198,71 +538,85 @@ class Downloader:
         chunk_size: int,
         max_attempts: int,
         plan: NamingPlan,
+        compute_hash: bool = False,
+        verify_progress: VerifyProgressCallback | None = None,
+        status_cb: StatusCallback | None = None,
     ) -> DownloadResult:
-        safe_name = plan.filename
-        part_path = dest_dir / f"{safe_name}.part"
-        state_path = dest_dir / f"{safe_name}.part.json"
+        part_path = dest_dir / f"{plan.filename}.part"
+        state_path = dest_dir / f"{plan.filename}.part.json"
         started = time.monotonic()
         last_checksum_error: ChecksumMismatchError | None = None
 
-        for attempt in range(1, max(1, max_attempts) + 1):
-            part_path, resumed, total = self._download_once(
-                url=url,
-                headers=headers,
-                part_path=part_path,
-                state_path=state_path,
-                segment_count=segment_count,
-                chunk_size=chunk_size,
-                re_resolve=re_resolve,
-                progress=progress,
-            )
-            verification = verify_file(part_path, md5=expected_md5, sha256=expected_sha256)
-            if verification.ok is False:
-                bad = (dest_dir / plan.filename).with_suffix((dest_dir / plan.filename).suffix + ".bad")
-                try:
-                    os.replace(part_path, bad)
-                except OSError:
-                    pass
-                self._remove(state_path)
-                last_checksum_error = ChecksumMismatchError(
-                    "整包哈希校验失败",
-                    hint="文件可能下载损坏或上游内容已变化；已隔离为 .bad 文件。",
-                    details={
-                        "expected_md5": expected_md5,
-                        "expected_sha256": expected_sha256,
-                        "actual_md5": verification.md5,
-                        "actual_sha256": verification.sha256,
-                        "mismatches": verification.mismatches,
-                        "quarantined": str(bad),
-                    },
+        with _part_file_lock(part_path):
+            _cleanup_orphan_state_tmps(state_path)
+            for attempt in range(1, max(1, max_attempts) + 1):
+                part_path, resumed, total = self._download_once(
+                    url=url,
+                    headers=headers,
+                    part_path=part_path,
+                    state_path=state_path,
+                    segment_count=segment_count,
+                    chunk_size=chunk_size,
+                    re_resolve=re_resolve,
+                    progress=progress,
+                    status_cb=status_cb,
                 )
-                logger.warning("checksum mismatch ({}), attempt {}/{}", ",".join(verification.mismatches), attempt, max_attempts)
-                if attempt < max_attempts:
-                    continue
-                raise last_checksum_error
+                verification = verify_file(
+                    part_path,
+                    md5=expected_md5,
+                    sha256=expected_sha256,
+                    on_demand=True,
+                    compute_all=compute_hash,
+                    progress=verify_progress,
+                )
+                if verification.ok is False:
+                    bad = (dest_dir / plan.filename).with_suffix((dest_dir / plan.filename).suffix + ".bad")
+                    try:
+                        os.replace(part_path, bad)
+                    except OSError:
+                        pass
+                    self._remove(state_path)
+                    last_checksum_error = ChecksumMismatchError(
+                        "整包哈希校验失败",
+                        hint="文件可能下载损坏或上游内容已变化；已隔离为 .bad 文件。",
+                        details={
+                            "expected_md5": expected_md5,
+                            "expected_sha256": expected_sha256,
+                            "actual_md5": verification.md5,
+                            "actual_sha256": verification.sha256,
+                            "mismatches": verification.mismatches,
+                            "quarantined": str(bad),
+                        },
+                    )
+                    logger.warning("checksum mismatch ({}), attempt {}/{}", ",".join(verification.mismatches), attempt, max_attempts)
+                    if attempt < max_attempts:
+                        if status_cb:
+                            status_cb("整包哈希校验未通过，正在重新下载以重试…")
+                        continue
+                    raise last_checksum_error
 
-            dest = self._finalize_target(plan, dest_dir, part_path, expected_md5, expected_sha256)
-            self._remove(state_path)
-            elapsed = round(time.monotonic() - started, 2)
-            return DownloadResult(
-                path=str(dest),
-                filename=plan.filename,
-                bytes_downloaded=verification.size_bytes,
-                total_bytes=total or verification.size_bytes,
-                md5=verification.md5,
-                sha256=verification.sha256,
-                verified=verification.ok,
-                resumed=resumed,
-                attempts=attempt,
-                elapsed_seconds=elapsed,
-                url=redact_url(url),
-                original_filename=plan.original_filename,
-                requested_filename=plan.requested_filename,
-                naming_mode=plan.mode,
-                naming_fallback=plan.fallback,
-                naming_fallback_reason=plan.reason,
-                downloaded_from_host=httpx.URL(url).host,
-            )
+                dest = self._finalize_target(plan, dest_dir, part_path, expected_md5, expected_sha256)
+                self._remove(state_path)
+                elapsed = round(time.monotonic() - started, 2)
+                return DownloadResult(
+                    path=str(dest),
+                    filename=plan.filename,
+                    bytes_downloaded=verification.size_bytes,
+                    total_bytes=total or verification.size_bytes,
+                    md5=verification.md5,
+                    sha256=verification.sha256,
+                    verified=verification.ok,
+                    resumed=resumed,
+                    attempts=attempt,
+                    elapsed_seconds=elapsed,
+                    url=redact_url(url),
+                    original_filename=plan.original_filename,
+                    requested_filename=plan.requested_filename,
+                    naming_mode=plan.mode,
+                    naming_fallback=plan.fallback,
+                    naming_fallback_reason=plan.reason,
+                    downloaded_from_host=httpx.URL(url).host,
+                )
 
         raise last_checksum_error or DownloadError("下载失败")
 
@@ -313,7 +667,7 @@ class Downloader:
 
         if candidate.exists() and candidate.stat().st_size > 0:
             if legacy:
-                existing = verify_file(candidate, md5=expected_md5, sha256=expected_sha256)
+                existing = verify_file(candidate, md5=expected_md5, sha256=expected_sha256, on_demand=True)
                 if existing.ok is not False:
                     return self._existing_result(candidate, existing, plan, url)
                 bad = candidate.with_suffix(candidate.suffix + ".bad")
@@ -322,7 +676,7 @@ class Downloader:
                 return None
 
             if has_expected:
-                existing = verify_file(candidate, md5=expected_md5, sha256=expected_sha256)
+                existing = verify_file(candidate, md5=expected_md5, sha256=expected_sha256, on_demand=True)
                 if existing.ok is True:
                     return self._existing_result(candidate, existing, plan, url)
 
@@ -339,7 +693,7 @@ class Downloader:
             if not original_path.exists() or original_path.stat().st_size == 0:
                 return None
             if has_expected:
-                existing = verify_file(original_path, md5=expected_md5, sha256=expected_sha256)
+                existing = verify_file(original_path, md5=expected_md5, sha256=expected_sha256, on_demand=True)
                 if existing.ok is True:
                     return self._existing_result(original_path, existing, plan, url)
 
@@ -369,7 +723,7 @@ class Downloader:
         target = dest_dir / plan.filename
         if target.exists() and target.stat().st_size > 0:
             if has_expected:
-                existing = verify_file(target, md5=expected_md5, sha256=expected_sha256)
+                existing = verify_file(target, md5=expected_md5, sha256=expected_sha256, on_demand=True)
                 if existing.ok is True:
                     self._remove(part_path)
                     return target
@@ -434,23 +788,51 @@ class Downloader:
         chunk_size: int,
         re_resolve: ReResolveCallback | None,
         progress: ProgressCallback | None,
+        status_cb: StatusCallback | None = None,
     ) -> tuple[Path, bool, int | None]:
-        probe, url, headers = self._probe_with_refresh(url, headers, re_resolve)
+        controller = _RefreshController(url, headers, self._sleep, self.settings.download.retries)
+        probe, url, headers = self._probe_with_refresh(url, headers, re_resolve, controller)
         total = probe.total_size
         if total is not None and total <= 0:
             raise DownloadError("下载地址返回了空文件", details={"host": url_for_log(url)})
 
         use_parallel = bool(probe.accept_ranges and total and total > chunk_size and segment_count > 1)
         if not use_parallel:
-            self._remove(state_path)
-            downloaded = self._download_single(
-                url=url, headers=headers, part_path=part_path, total=total, re_resolve=re_resolve, progress=progress
+            # Never delete single-stream resume state here; _download_single validates it.
+            # Only discard stale parallel state so it cannot confuse later runs.
+            if state_path.exists() and not self._is_single_state(state_path):
+                self._remove(state_path)
+            if (
+                not probe.accept_ranges
+                and segment_count > 1
+                and total
+                and total > 0
+            ):
+                msg = "服务端不支持 Range 分段，已使用单连接下载（单流内部支持断点续传）"
+                logger.info(msg)
+                if status_cb:
+                    status_cb(msg)
+            downloaded, resumed_single = self._download_single(
+                url=url,
+                headers=headers,
+                part_path=part_path,
+                state_path=state_path,
+                total=total,
+                etag=probe.etag,
+                re_resolve=re_resolve,
+                controller=controller,
+                progress=progress,
             )
-            return part_path, False, total or downloaded
+            return part_path, resumed_single, total or downloaded
 
         seg_list = self._load_state(state_path, probe, chunk_size)
         resumed = False
         if seg_list is None:
+            if state_path.exists() and self._state_chunk_size_mismatch(state_path, chunk_size):
+                msg = "分块大小（--chunk-size）已变更，旧的续传进度无法沿用，已作废并将重新下载"
+                logger.warning(msg)
+                if status_cb:
+                    status_cb(msg)
             self._remove(part_path)
             self._remove(state_path)
             seg_list = self._make_segments(total, chunk_size)
@@ -477,15 +859,49 @@ class Downloader:
                 segment_count=segment_count,
                 re_resolve=re_resolve,
                 progress=progress,
+                controller=controller,
             )
         except RangeNotSupportedError:
-            logger.warning("server ignored Range requests, falling back to single stream")
+            msg = "服务端忽略 Range 分段请求，已回退为单连接下载"
+            logger.warning(msg)
+            if status_cb:
+                status_cb(msg)
+            # Parallel .part may contain preallocated holes; reset before single flow.
             self._remove(state_path)
-            downloaded = self._download_single(
-                url=url, headers=headers, part_path=part_path, total=total, re_resolve=re_resolve, progress=progress
+            downloaded, _ = self._download_single(
+                url=url,
+                headers=headers,
+                part_path=part_path,
+                state_path=state_path,
+                total=total,
+                etag=probe.etag,
+                re_resolve=re_resolve,
+                controller=controller,
+                progress=progress,
             )
             return part_path, False, total or downloaded
         return part_path, resumed, total
+
+    @staticmethod
+    def _is_single_state(state_path: Path) -> bool:
+        try:
+            data = json.loads(state_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return False
+        return isinstance(data, dict) and data.get("mode") == "single"
+
+    @staticmethod
+    def _state_chunk_size_mismatch(state_path: Path, chunk_size: int) -> bool:
+        try:
+            data = json.loads(state_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return False
+        return (
+            isinstance(data, dict)
+            and isinstance(data.get("segments"), list)
+            and "chunk_size" in data
+            and data.get("chunk_size") != chunk_size
+        )
 
     @staticmethod
     def _make_segments(total: int, chunk_size: int) -> list[_Segment]:
@@ -504,6 +920,8 @@ class Downloader:
         try:
             data = json.loads(state_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
+            return None
+        if not isinstance(data, dict) or data.get("mode") == "single":
             return None
         if data.get("version") != 1 or data.get("total_size") != probe.total_size:
             return None
@@ -547,75 +965,112 @@ class Downloader:
             pass
 
     # ------------------------------------------------------------------ probe
+    def _range_probe_get(self, url: str, headers: dict[str, str]) -> _Probe:
+        """Probe with a streaming 1-byte GET (Range: bytes=0-0)."""
+        max_tries = 3
+        last_exc: httpx.TransportError | None = None
+        for attempt in range(max_tries):
+            try:
+                with self._client.stream(
+                    "GET", url, headers={**headers, "Range": "bytes=0-0"}, follow_redirects=True
+                ) as probe_resp:
+                    status = probe_resp.status_code
+                    total: int | None = None
+                    content_range = probe_resp.headers.get("content-range") or ""
+                    match = re.search(r"/(\d+)\s*$", content_range)
+                    if match:
+                        total = int(match.group(1))
+                    elif (probe_resp.headers.get("content-length") or "").isdigit() and status != 206:
+                        total = int(probe_resp.headers["content-length"])
+                    accept = status == 206
+                    return _Probe(
+                        status=status,
+                        url=str(probe_resp.url),
+                        total_size=total,
+                        accept_ranges=accept,
+                        etag=probe_resp.headers.get("etag"),
+                        last_modified=probe_resp.headers.get("last-modified"),
+                    )
+            except httpx.TransportError as exc:
+                last_exc = exc
+                if attempt < max_tries - 1:
+                    self._sleep(0.5 * (attempt + 1))
+        raise DownloadError(f"探测下载地址失败（{type(last_exc).__name__ if last_exc else 'TransportError'}）") from last_exc
+
     def _probe(self, url: str, headers: dict[str, str]) -> _Probe:
-        try:
-            resp = self._client.head(url, headers=headers, follow_redirects=True)
-        except httpx.TransportError as exc:
-            raise DownloadError(f"探测下载地址失败（{type(exc).__name__}）") from exc
+        max_tries = 3
+        resp: httpx.Response | None = None
+        last_exc: httpx.TransportError | None = None
+        for attempt in range(max_tries):
+            try:
+                resp = self._client.head(url, headers=headers, follow_redirects=True)
+                break
+            except httpx.TransportError as exc:
+                last_exc = exc
+                if attempt < max_tries - 1:
+                    self._sleep(0.5 * (attempt + 1))
+        if resp is None:
+            raise DownloadError(f"探测下载地址失败（{type(last_exc).__name__ if last_exc else 'TransportError'}）") from last_exc
 
         length = resp.headers.get("content-length")
         if resp.status_code < 400 and length and length.isdigit():
+            total_size = int(length)
+            accept_ranges = "bytes" in (resp.headers.get("accept-ranges") or "").lower()
+            etag = resp.headers.get("etag")
+            last_modified = resp.headers.get("last-modified")
+            if not accept_ranges:
+                # Some CDNs omit Accept-Ranges on HEAD even though GET honors Range.
+                # Verify with a tiny 1-byte ranged GET before deciding single-stream.
+                try:
+                    gp = self._range_probe_get(url, headers)
+                    if gp.status == 206 and gp.total_size is not None and gp.total_size == total_size:
+                        accept_ranges = True
+                        if not etag and gp.etag:
+                            etag = gp.etag
+                except DownloadError:
+                    logger.debug("HEAD missing Accept-Ranges and range GET verification failed; use single stream")
             return _Probe(
                 status=resp.status_code,
                 url=str(resp.url),
-                total_size=int(length),
-                accept_ranges="bytes" in (resp.headers.get("accept-ranges") or "").lower(),
-                etag=resp.headers.get("etag"),
-                last_modified=resp.headers.get("last-modified"),
+                total_size=total_size,
+                accept_ranges=accept_ranges,
+                etag=etag,
+                last_modified=last_modified,
             )
         if resp.status_code >= 400 and resp.status_code not in (405, 501):
             return _Probe(resp.status_code, str(resp.url), None, False, None, None)
 
         # HEAD unsupported or no Content-Length: probe with a 1-byte ranged GET.
-        try:
-            with self._client.stream(
-                "GET", url, headers={**headers, "Range": "bytes=0-0"}, follow_redirects=True
-            ) as probe_resp:
-                status = probe_resp.status_code
-                total: int | None = None
-                content_range = probe_resp.headers.get("content-range") or ""
-                match = re.search(r"/(\d+)\s*$", content_range)
-                if match:
-                    total = int(match.group(1))
-                elif (probe_resp.headers.get("content-length") or "").isdigit():
-                    total = int(probe_resp.headers["content-length"])
-                accept = status == 206 or "bytes" in (probe_resp.headers.get("accept-ranges") or "").lower()
-                return _Probe(
-                    status=status,
-                    url=str(probe_resp.url),
-                    total_size=total,
-                    accept_ranges=accept,
-                    etag=probe_resp.headers.get("etag"),
-                    last_modified=probe_resp.headers.get("last-modified"),
-                )
-        except httpx.TransportError as exc:
-            raise DownloadError(f"探测下载地址失败（{type(exc).__name__}）") from exc
+        return self._range_probe_get(url, headers)
 
     def _probe_with_refresh(
-        self, url: str, headers: dict[str, str], re_resolve: ReResolveCallback | None
+        self,
+        url: str,
+        headers: dict[str, str],
+        re_resolve: ReResolveCallback | None,
+        controller: _RefreshController | None = None,
     ) -> tuple[_Probe, str, dict[str, str]]:
-        refreshes = 0
+        ctrl = controller or _RefreshController(url, headers, self._sleep, self.settings.download.retries)
         while True:
-            probe = self._probe(url, headers)
+            cur_url, cur_headers, _ = ctrl.current()
+            probe = self._probe(cur_url, cur_headers)
             if probe.status in (401, 403, 410):
-                if re_resolve is not None and refreshes < 2:
-                    refreshes += 1
-                    logger.info("download link rejected (HTTP {}), re-resolving ({}/2)", probe.status, refreshes)
-                    refreshed = re_resolve()
-                    url = refreshed.url
-                    headers = {**headers, **(refreshed.required_headers or {})}
+                if re_resolve is not None:
+                    logger.info("download link rejected (HTTP {}), re-resolving", probe.status)
+                    ctrl.refresh(re_resolve=re_resolve, reason=f"probe HTTP {probe.status}")
                     continue
                 raise LinkExpiredError(
                     f"下载直链不可用（HTTP {probe.status}）",
                     hint="直链可能已过期；请重新执行解析，或使用 downloadCheck 原始链接以便自动重解析。",
-                    details={"host": url_for_log(url)},
+                    details={"host": url_for_log(cur_url)},
                 )
             if probe.status >= 400:
                 raise DownloadError(
                     f"无法访问下载地址（HTTP {probe.status}）",
-                    details={"host": url_for_log(url)},
+                    details={"host": url_for_log(cur_url)},
                 )
-            return probe, url, headers
+            # Ensure controller holds the latest headers/url (incl. any redirects handled by httpx).
+            return probe, cur_url, cur_headers
 
     # --------------------------------------------------------------- parallel
     def _download_parallel(
@@ -632,12 +1087,16 @@ class Downloader:
         segment_count: int,
         re_resolve: ReResolveCallback | None,
         progress: ProgressCallback | None,
+        controller: _RefreshController | None = None,
     ) -> None:
-        lock = threading.Lock()
-        refresh_lock = threading.Lock()
+        ctrl = controller or _RefreshController(url, headers, self._sleep, self.settings.download.retries)
+        cond = threading.Condition(threading.Lock())
+        state_lock = threading.Lock()
         stop = threading.Event()
         errors: list[BaseException] = []
-        url_holder: dict = {"url": url, "headers": dict(headers), "generation": 0, "refreshes": 0}
+        pending: deque[int] = deque(i for i, s in enumerate(seg_list) if s.done < s.length)
+        in_flight: set[int] = set()
+        handles: dict[int, BinaryIO] = {}
         counters = {
             "done": sum(s.done for s in seg_list),
             "initial": sum(s.done for s in seg_list),
@@ -646,8 +1105,14 @@ class Downloader:
             "last_save": 0.0,
         }
         max_failures = max(1, self.settings.download.retries)
+        # Global zero-byte failure budget: per-segment hiccups are requeued so one bad CDN edge IP
+        # never kills other healthy workers; only sustained GLOBAL failure (nothing downloaded at all
+        # across budget consecutive failure rounds) aborts the current URL to allow mirror failover.
+        global_fail_guard = {"count": 0}
+        global_failure_budget = max(12, max_failures * 6)
 
         def emit(force: bool = False) -> None:
+            # Caller must hold cond.
             if progress is None:
                 return
             now = time.monotonic()
@@ -656,149 +1121,350 @@ class Downloader:
             counters["last_cb"] = now
             elapsed = max(now - counters["started"], 1e-6)
             speed = max(0.0, (counters["done"] - counters["initial"]) / elapsed)
+            done_now = counters["done"]
             try:
-                progress(counters["done"], total, speed)
+                progress(done_now, total, speed)
             except Exception:  # pragma: no cover - UI callbacks must never break downloads
                 pass
 
         def save_state(force: bool = False) -> None:
-            now = time.monotonic()
-            if not force and now - counters["last_save"] < 1.0:
-                return
-            counters["last_save"] = now
-            payload = {
-                "version": 1,
-                "total_size": total,
-                "etag": probe.etag,
-                "chunk_size": chunk_size,
-                "segments": [seg.to_dict() for seg in seg_list],
-                "updated_at": utcnow().isoformat(timespec="seconds"),
-            }
-            tmp = state_path.with_name(state_path.name + ".tmp")
+            # Snapshot metadata under cond (brief, no disk I/O), then serialize writes via state_lock.
+            # Never holds state_lock while acquiring cond or vice versa.
+            with cond:
+                snapshot = [seg.to_dict() for seg in seg_list]
+            if force:
+                state_lock.acquire()
+            else:
+                if not state_lock.acquire(blocking=False):
+                    return
             try:
-                tmp.write_text(json.dumps(payload), encoding="utf-8")
-                os.replace(tmp, state_path)
+                now = time.monotonic()
+                if not force and now - counters["last_save"] < 1.0:
+                    return
+                payload = {
+                    "version": 1,
+                    "mode": "parallel",
+                    "total_size": total,
+                    "etag": probe.etag,
+                    "chunk_size": chunk_size,
+                    "segments": snapshot,
+                    "updated_at": utcnow().isoformat(timespec="seconds"),
+                }
+                tmp = state_path.with_name(state_path.name + f".{os.getpid()}.{threading.get_ident()}.tmp")
+                try:
+                    tmp.write_text(json.dumps(payload), encoding="utf-8")
+                    os.replace(tmp, state_path)
+                finally:
+                    if tmp.exists():
+                        try:
+                            tmp.unlink(missing_ok=True)
+                        except OSError:
+                            pass
+                counters["last_save"] = time.monotonic()
             except OSError as exc:  # pragma: no cover - disk errors surface later
                 logger.warning("failed to persist resume state: {}", type(exc).__name__)
+            finally:
+                state_lock.release()
 
-        def refresh_url(generation_seen: int) -> None:
-            with refresh_lock:
-                if url_holder["generation"] != generation_seen:
-                    return
-                if re_resolve is None:
-                    raise LinkExpiredError("下载直链已过期，且当前任务没有可用的重新解析来源")
-                if url_holder["refreshes"] >= 2:
-                    raise LinkExpiredError("直链多次重新解析后仍被拒绝，已停止下载")
-                logger.info("segment hit an expired link, re-resolving")
-                refreshed = re_resolve()
-                url_holder["url"] = refreshed.url
-                url_holder["headers"] = {**headers, **(refreshed.required_headers or {})}
-                url_holder["generation"] += 1
-                url_holder["refreshes"] += 1
+        def get_handle() -> BinaryIO:
+            # Per-worker-thread dedicated unbuffered fd: independent OS file pointer and immediate WriteFile
+            # calls (no Python 8KB userspace buffer lagging behind recorded `done` if process is killed).
+            tid = threading.get_ident()
+            fh = handles.get(tid)
+            if fh is None or fh.closed:
+                fh = open(part_path, "r+b", buffering=0)
+                handles[tid] = fh
+            return fh
 
-        def worker(index: int) -> None:
+        def abort_with(exc: BaseException) -> None:
+            with cond:
+                errors.append(exc)
+                stop.set()
+                cond.notify_all()
+
+        def requeue_or_abort(index: int, reason: str) -> bool:
+            """Return True if the segment was requeued (caller should stop working on it and return)."""
+            should_requeue = False
+            with cond:
+                in_flight.discard(index)
+                if not stop.is_set():
+                    global_fail_guard["count"] += 1
+                    if global_fail_guard["count"] <= global_failure_budget:
+                        seg_ref = seg_list[index]
+                        if seg_ref.done < seg_ref.length and index not in pending:
+                            pending.append(index)
+                        cond.notify_all()
+                        should_requeue = True
+                    else:
+                        errors.append(DownloadError(reason))
+                        stop.set()
+                        cond.notify_all()
+            return should_requeue
+
+        def process_segment(index: int) -> None:
             seg = seg_list[index]
             failures = 0
-            while seg.done < seg.length:
+            while True:
                 if stop.is_set():
                     return
-                with lock:
-                    current_url = url_holder["url"]
-                    current_headers = dict(url_holder["headers"])
-                    generation = url_holder["generation"]
-                offset = seg.start + seg.done
-                request_headers = {**current_headers, "Range": f"bytes={offset}-{seg.end}"}
+                with seg.write_lock:
+                    if seg.done >= seg.length:
+                        return
+                    offset = seg.start + seg.done
+                    seg_start = seg.start
+                    req_end = seg.end
+                    done_at_start = seg.done
+                with cond:
+                    seg_count_now = len(seg_list)
+                current_url, current_headers, generation = ctrl.current()
+                request_headers = {**current_headers, "Range": f"bytes={offset}-{req_end}"}
                 try:
                     with self._client.stream("GET", current_url, headers=request_headers, follow_redirects=True) as resp:
                         status = resp.status_code
                         if status in (401, 403, 410):
-                            refresh_url(generation)
+                            ctrl.refresh(re_resolve=re_resolve, generation_seen=generation, reason=f"segment HTTP {status}")
                             continue
                         if status == 416:
                             raise DownloadError("服务器返回 416（Range 不被接受）", details={"offset": offset})
                         if status in (429, 500, 502, 503, 504):
                             failures += 1
                             if failures > max_failures:
-                                raise DownloadError(f"CDN 连续返回 HTTP {status}，已放弃")
+                                if requeue_or_abort(index, f"分段下载网络失败（HTTP {status}）"):
+                                    return
+                                return
                             self._sleep(min(20.0, 1.5 ** failures + random.uniform(0.0, 0.4)))
                             continue
                         if status >= 400:
                             raise DownloadError(f"CDN 返回 HTTP {status}")
-                        if status == 200 and (offset > 0 or seg.start > 0 or len(seg_list) > 1):
+                        if status == 200 and (offset > 0 or seg_start > 0 or seg_count_now > 1):
                             raise RangeNotSupportedError("CDN 未按 Range 返回分段内容")
                         if status not in (200, 206):
                             raise DownloadError(f"CDN 返回了意外的状态码 {status}")
 
-                        with open(part_path, "r+b") as fh:
-                            fh.seek(offset)
-                            for chunk in resp.iter_bytes(_IO_CHUNK):
+                        fh = get_handle()
+                        seg_finished = False
+                        for chunk in resp.iter_bytes(_IO_CHUNK):
+                            if not chunk:
+                                continue
+                            n = 0
+                            with seg.write_lock:
                                 if stop.is_set():
                                     return
-                                remaining = seg.length - seg.done
+                                # Re-evaluate end under per-segment lock: tail splitting may have shrunk it.
+                                remaining = (seg.end - seg.start + 1) - seg.done
                                 if remaining <= 0:
+                                    seg_finished = True
                                     break
                                 if len(chunk) > remaining:
                                     chunk = chunk[:remaining]
-                                if not chunk:
-                                    continue
-                                fh.write(chunk)
-                                with lock:
-                                    seg.done += len(chunk)
-                                    counters["done"] += len(chunk)
-                                    emit()
-                                    save_state()
+                                fh.seek(seg.start + seg.done)
+                                _write_all(fh, chunk)
+                                n = len(chunk)
+                                seg.done += n
                                 if seg.done >= seg.length:
-                                    break
-                            fh.flush()
-                    failures = 0
+                                    seg_finished = True
+                            # Update shared counters outside write_lock to allow cross-segment parallel disk I/O.
+                            ctrl.note_bytes(n)
+                            with cond:
+                                counters["done"] += n
+                                global_fail_guard["count"] = 0
+                                emit()
+                            save_state()
+                            if seg_finished:
+                                break
+                        if seg_finished:
+                            failures = 0
+                            return
+                        # Stream ended before segment finished: treat as transient failure and resume.
+                        raise httpx.ReadError("segment response ended before expected byte count")
                 except RangeNotSupportedError as exc:
-                    with lock:
-                        errors.append(exc)
-                    stop.set()
+                    abort_with(exc)
                     return
                 except httpx.TransportError as exc:
-                    failures += 1
-                    if failures > max_failures:
-                        with lock:
-                            errors.append(DownloadError(f"分段下载网络失败（{type(exc).__name__}）"))
-                        stop.set()
+                    with seg.write_lock:
+                        made_progress = seg.done > done_at_start
+                    requeue_now = False
+                    with cond:
+                        # Reset consecutive failure counter whenever bytes were transferred
+                        # on this attempt (range resume handles transient drops cleanly).
+                        failures = 0 if made_progress else failures + 1
+                        requeue_now = failures > max_failures
+                    if requeue_now:
+                        if requeue_or_abort(index, f"分段下载网络失败（{type(exc).__name__}）"):
+                            return
                         return
-                    self._sleep(min(20.0, 1.5 ** failures + random.uniform(0.0, 0.4)))
+                    self._sleep(min(20.0, 1.5 ** max(1, failures) + random.uniform(0.0, 0.4)))
                     continue
                 except OtaError as exc:
-                    with lock:
-                        errors.append(exc)
-                    stop.set()
+                    abort_with(exc)
                     return
                 except OSError as exc:
-                    with lock:
-                        errors.append(DownloadError(f"写入下载文件失败：{type(exc).__name__}: {exc}"))
-                    stop.set()
+                    abort_with(DownloadError(f"写入下载文件失败：{type(exc).__name__}: {exc}"))
                     return
                 except Exception as exc:  # pragma: no cover - defensive
-                    with lock:
-                        errors.append(DownloadError(f"分段下载异常：{type(exc).__name__}: {exc}"))
-                    stop.set()
+                    abort_with(DownloadError(f"分段下载异常：{type(exc).__name__}: {exc}"))
                     return
 
-        workers = min(segment_count, len(seg_list))
-        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="ota-dl") as pool:
-            futures = [pool.submit(worker, i) for i in range(len(seg_list))]
-            for future in futures:
-                future.result()
+        def worker() -> None:
+            while not stop.is_set():
+                with cond:
+                    while not pending and not stop.is_set():
+                        if not in_flight:
+                            stop.set()
+                            cond.notify_all()
+                            return
+                        cond.wait(timeout=0.2)
+                    if stop.is_set():
+                        return
+                    index = pending.popleft()
+                    in_flight.add(index)
+                try:
+                    process_segment(index)
+                finally:
+                    with cond:
+                        in_flight.discard(index)
+                        cond.notify_all()
+
+        def split_tail_locked(idle_count: int) -> None:
+            # Called with cond held. Never blocks on seg.write_lock (non-blocking acquire),
+            # and workers never acquire cond while holding write_lock -> one-way lock order.
+            piece = max(64 * 1024, min(2 * 1024 * 1024, chunk_size // 2))
+            min_keep = max(32 * 1024, piece // 2)
+            max_new = min(idle_count, 4)
+            created = 0
+            candidates = [i for i in list(in_flight) if seg_list[i].done < seg_list[i].length]
+            candidates.sort(
+                key=lambda i: seg_list[i].end - seg_list[i].start - seg_list[i].done,
+                reverse=True,
+            )
+            for idx in candidates:
+                if created >= max_new:
+                    break
+                seg = seg_list[idx]
+                if not seg.write_lock.acquire(blocking=False):
+                    continue
+                try:
+                    cur_offset = seg.start + seg.done
+                    rem = seg.end - cur_offset + 1
+                    if rem < piece + min_keep:
+                        continue
+                    cut_end = cur_offset + (rem // 2)
+                    if cut_end - cur_offset < min_keep or (seg.end - cut_end + 1) < min_keep:
+                        continue
+                    old_end = seg.end
+                    seg.end = cut_end - 1
+                    seg_list.append(_Segment(start=cut_end, end=old_end, done=0))
+                    pending.append(len(seg_list) - 1)
+                    created += 1
+                finally:
+                    seg.write_lock.release()
+            if created:
+                logger.debug("tail split: added {} sub-segment(s)", created)
+                cond.notify_all()
+
+        workers = max(1, min(segment_count, len(pending) if pending else segment_count))
+        pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="ota-dl")
+        try:
+            for _ in range(workers):
+                pool.submit(worker)
+            while True:
+                with cond:
+                    done_all = all(s.done >= s.length for s in seg_list)
+                    if errors or (done_all and not in_flight):
+                        stop.set()
+                        cond.notify_all()
+                        break
+                    if not pending and not in_flight:
+                        remaining_bad = [i for i, s in enumerate(seg_list) if s.done < s.length]
+                        if remaining_bad:
+                            pending.extend(remaining_bad)
+                            cond.notify_all()
+                        else:
+                            stop.set()
+                            cond.notify_all()
+                            break
+                    elif not pending and len(in_flight) < workers:
+                        split_tail_locked(workers - len(in_flight))
+                time.sleep(0.05)
+        finally:
+            stop.set()
+            with cond:
+                cond.notify_all()
+            pool.shutdown(wait=True)
+            # Close handles only after all worker threads have exited.
+            for fh in list(handles.values()):
+                try:
+                    fh.close()
+                except OSError:
+                    pass
+            handles.clear()
 
         if errors:
             raise errors[0]
-        if stop.is_set():
-            raise DownloadError("下载被中止")
         missing = [seg for seg in seg_list if seg.done < seg.length]
         if missing:
             raise DownloadError("下载未完成：仍有未完成分段")
-        with lock:
-            save_state(force=True)
+        save_state(force=True)
+        with cond:
             emit(force=True)
 
     # ------------------------------------------------------------ single flow
+    @staticmethod
+    def _load_single_done(
+        state_path: Path,
+        part_path: Path,
+        total: int | None,
+        etag: str | None,
+    ) -> int:
+        # Cross-run single-stream resume is only enabled when total size is known.
+        # Never infer progress from getsize(): parallel mode preallocates the full size.
+        if total is None or total <= 0 or not state_path.exists() or not part_path.exists():
+            return 0
+        try:
+            data = json.loads(state_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return 0
+        if not isinstance(data, dict) or data.get("version") != 1 or data.get("mode") != "single":
+            return 0
+        if data.get("total_size") != total:
+            return 0
+        saved_etag = data.get("etag")
+        if etag and saved_etag and saved_etag != etag:
+            return 0
+        done = data.get("done")
+        if isinstance(done, bool) or not isinstance(done, int):
+            return 0
+        if done <= 0 or done >= total:
+            return 0
+        try:
+            if part_path.stat().st_size < done:
+                return 0
+        except OSError:
+            return 0
+        return done
+
+    @staticmethod
+    def _save_single_state(state_path: Path, total: int | None, etag: str | None, done: int) -> None:
+        payload = {
+            "version": 1,
+            "mode": "single",
+            "total_size": total,
+            "etag": etag,
+            "done": done,
+            "updated_at": utcnow().isoformat(timespec="seconds"),
+        }
+        tmp = state_path.with_name(state_path.name + f".{os.getpid()}.{threading.get_ident()}.tmp")
+        try:
+            tmp.write_text(json.dumps(payload), encoding="utf-8")
+            os.replace(tmp, state_path)
+        except OSError as exc:  # pragma: no cover - disk errors surface on write
+            logger.warning("failed to persist single-stream state: {}", type(exc).__name__)
+        finally:
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+
     def _download_single(
         self,
         *,
@@ -808,61 +1474,166 @@ class Downloader:
         total: int | None,
         re_resolve: ReResolveCallback | None,
         progress: ProgressCallback | None,
-    ) -> int:
+        state_path: Path | None = None,
+        etag: str | None = None,
+        controller: _RefreshController | None = None,
+    ) -> tuple[int, bool]:
+        """Single-connection download with contiguous byte tracking and resume.
+
+        Returns ``(bytes_written, resumed_from_previous_offset)``.
+        """
+        state_path = state_path or part_path.with_name(part_path.name + ".json")
+        ctrl = controller or _RefreshController(url, headers, self._sleep, self.settings.download.retries)
         max_failures = max(1, self.settings.download.retries)
         failures = 0
-        refreshes = 0
-        current_url = url
-        current_headers = dict(headers)
+
+        offset = self._load_single_done(state_path, part_path, total, etag)
+        resumed_from_previous = offset > 0
+        if resumed_from_previous:
+            self._check_space(part_path.parent, total or 0, offset)
+            logger.info("resuming single stream {} at {} / {} bytes", part_path.name, offset, total)
+
+        durable_done = offset
         while True:
+            done = offset
+            durable_done = offset
+            done_at_start = offset
+            current_url, current_headers, _ = ctrl.current()
+            request_headers = dict(current_headers)
+            if offset > 0:
+                request_headers["Range"] = f"bytes={offset}-"
             try:
-                with self._client.stream("GET", current_url, headers=current_headers, follow_redirects=True) as resp:
+                with self._client.stream("GET", current_url, headers=request_headers, follow_redirects=True) as resp:
                     status = resp.status_code
-                    if status in (401, 403, 410) and re_resolve is not None and refreshes < 2:
-                        refreshes += 1
-                        refreshed = re_resolve()
-                        current_url = refreshed.url
-                        current_headers = {**headers, **(refreshed.required_headers or {})}
-                        continue
                     if status in (401, 403, 410):
-                        raise LinkExpiredError(f"下载直链不可用（HTTP {status}）")
+                        if re_resolve is None:
+                            raise LinkExpiredError(
+                                f"下载直链不可用（HTTP {status}）",
+                                hint="进度已保留，重跑同一命令可继续断点续传。",
+                            )
+                        current_url, current_headers, _ = ctrl.refresh(
+                            re_resolve=re_resolve,
+                            reason=f"single-stream HTTP {status}",
+                        )
+                        continue
+                    if status == 416:
+                        if offset > 0:
+                            logger.warning("single-stream offset {} rejected with 416; restarting from 0", offset)
+                            offset = 0
+                            self._remove(state_path)
+                            continue
+                        raise DownloadError("服务器返回 416（Range 不被接受）")
                     if status in (429, 500, 502, 503, 504):
                         failures += 1
                         if failures > max_failures:
                             raise DownloadError(f"CDN 连续返回 HTTP {status}，已放弃")
-                        self._sleep(min(20.0, 1.5 ** failures))
+                        self._sleep(min(20.0, 1.5 ** failures + random.uniform(0.0, 0.4)))
                         continue
                     if status >= 400:
                         raise DownloadError(f"CDN 返回 HTTP {status}")
-                    length = resp.headers.get("content-length")
-                    if length and length.isdigit():
-                        total = int(length)
+
+                    cr_start: int | None = None
+                    cr_total: int | None = None
+                    cr = resp.headers.get("content-range") or ""
+                    m = re.match(r"\s*bytes\s+(\d+)-(\d+)/(\d+|\*)", cr, re.I)
+                    if m:
+                        cr_start = int(m.group(1))
+                        if m.group(3).isdigit():
+                            cr_total = int(m.group(3))
+
+                    # Append ONLY when the server explicitly confirms our exact byte offset.
+                    can_append = bool(
+                        offset > 0
+                        and status == 206
+                        and cr_start == offset
+                        and total is not None
+                        and (cr_total is None or cr_total == total)
+                    )
+                    if can_append:
+                        if cr_total is not None:
+                            total = cr_total
+                        write_mode = "r+b"
+                    else:
+                        if offset > 0 and status == 200:
+                            logger.warning("server ignored single-stream Range (HTTP 200); restarting from byte 0")
+                        offset = 0
+                        write_mode = "wb"
+                        cl = resp.headers.get("content-length")
+                        if cl and cl.isdigit():
+                            total = int(cl)
+                        # Persist reset immediately so an interruption cannot resume from a stale offset.
+                        self._save_single_state(state_path, total, etag, 0)
+                        resumed_from_previous = False
+
                     started = time.monotonic()
-                    done = 0
+                    initial_offset = offset
+                    done_at_start = offset
+                    done = offset
+                    durable_done = 0 if write_mode == "wb" else offset
                     last_cb = 0.0
-                    with open(part_path, "wb") as fh:
-                        for chunk in resp.iter_bytes(_IO_CHUNK):
-                            if not chunk:
-                                continue
-                            fh.write(chunk)
-                            done += len(chunk)
-                            if progress is not None:
+                    last_save = started
+                    try:
+                        with open(part_path, write_mode, buffering=0) as fh:
+                            if write_mode == "r+b":
+                                fh.seek(offset)
+                                fh.truncate()  # drop any partial tail beyond recorded durable `done`
+                                fh.flush()
+                            for chunk in resp.iter_bytes(_IO_CHUNK):
+                                if not chunk:
+                                    continue
+                                _write_all(fh, chunk)
+                                done += len(chunk)
+                                ctrl.note_bytes(len(chunk))
                                 now = time.monotonic()
-                                if now - last_cb >= 0.2:
+                                if now - last_save >= 1.0:
+                                    # Flush file BEFORE recording `done` in JSON so JSON <= durable bytes.
+                                    fh.flush()
+                                    durable_done = done
+                                    self._save_single_state(state_path, total, etag, done)
+                                    last_save = now
+                                if progress is not None and now - last_cb >= 0.2:
                                     last_cb = now
                                     try:
-                                        progress(done, total or done, done / max(now - started, 1e-6))
+                                        speed = max(0.0, (done - initial_offset) / max(now - started, 1e-6))
+                                        progress(done, total or max(done, 1), speed)
                                     except Exception:  # pragma: no cover
                                         pass
+                            fh.flush()
+                            durable_done = done
+                    except BaseException:
+                        # File handle is closed & flushed on scope exit; record actual written bytes.
+                        durable_done = done
+                        self._save_single_state(state_path, total, etag, done)
+                        raise
+
+                    self._save_single_state(state_path, total, etag, done)
+
+                    if total is not None and done < total:
+                        # Count only consecutive stalls with zero bytes transferred; partial
+                        # progress on each connection must not accumulate into a fatal failure.
+                        failures = 0 if done > done_at_start else failures + 1
+                        if failures > max_failures:
+                            raise DownloadError(f"下载数据流提前结束（已接收 {done} / {total} 字节）")
+                        logger.warning("single stream ended early at {}/{} bytes; resuming remainder", done, total)
+                        offset = done
+                        self._sleep(min(20.0, 1.5 ** max(1, failures)))
+                        continue
+
+                    failures = 0
                     if progress is not None:
                         try:
-                            progress(done, total or done, 0.0)
+                            progress(done, total or max(done, 1), 0.0)
                         except Exception:  # pragma: no cover
                             pass
-                    return done
+                    return done, resumed_from_previous
             except httpx.TransportError as exc:
-                failures += 1
+                made_progress = done > done_at_start
+                failures = 0 if made_progress else failures + 1
                 if failures > max_failures:
                     raise DownloadError(f"下载网络失败（{type(exc).__name__}）") from exc
-                self._sleep(min(20.0, 1.5 ** failures))
+                # File handle was flushed/closed by context manager on exception;
+                # durable_done tracks exact bytes written to disk (never raw getsize of preallocated files).
+                offset = durable_done if (total is not None and 0 < durable_done < total) else 0
+                self._save_single_state(state_path, total, etag, offset)
+                self._sleep(min(20.0, 1.5 ** max(1, failures) + random.uniform(0.0, 0.4)))
                 continue

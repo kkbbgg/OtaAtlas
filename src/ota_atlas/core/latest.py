@@ -23,7 +23,6 @@ import os
 import re
 import ssl
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -1142,6 +1141,50 @@ class LatestPackageResolver:
             "可稍后重试、切换网络，或改用 ota download <官方链接> / ota extract <官方链接> 指定包链接。"
         )
 
+    def _official_list_items_readonly(
+        self,
+        *,
+        adapter_id: str,
+        brand: str | None,
+        model_code: str,
+        region: str,
+    ) -> list[VersionListItem]:
+        """Query vendor official OTA API without touching last_query or history tables."""
+        from ..adapters import build_default_registry
+        from .adapter import AdapterContext
+
+        is_oplus = adapter_id in ("oppo", "oneplus", "realme")
+        q_brand = (brand or adapter_id) if is_oplus else "xiaomi"
+        seed_ota_ver = f"{model_code.strip()}_11.A.1_0001_202501010000" if is_oplus else ""
+        q = DeviceQuery(
+            brand=q_brand,
+            model=model_code.strip(),
+            region=region or "cn",
+            branch="stable",
+            current_version=seed_ota_ver,
+        )
+        registry = getattr(self.rt, "registry", None) or build_default_registry()
+        adapter = registry.for_brand(q_brand)
+        pkgs = adapter.search(q, AdapterContext(http=self.rt.http, now=utcnow))
+        items: list[VersionListItem] = []
+        seen_labels: set[str] = set()
+        for pkg in pkgs:
+            cand = self._candidate_from_package(pkg, adapter_id, region)
+            if not cand or cand.version_label in seen_labels:
+                continue
+            seen_labels.add(cand.version_label)
+            items.append(
+                VersionListItem(
+                    version_label=cand.version_label,
+                    url=cand.url,
+                    size_bytes=cand.size_bytes,
+                    region=cand.region,
+                    source="官方 OTA 接口直查",
+                )
+            )
+        items.sort(key=lambda x: version_sort_key(x.version_label), reverse=True)
+        return items
+
     def list_versions(
         self,
         *,
@@ -1150,6 +1193,8 @@ class LatestPackageResolver:
         region: str = "cn",
         allow_index: bool = True,
         limit: int = 20,
+        brand: str | None = None,
+        allow_official_fallback: bool = True,
     ) -> tuple[list[VersionListItem], list[str]]:
         """Read-only listing of known versions + official links (never downloads ROM).
 
@@ -1273,6 +1318,24 @@ class LatestPackageResolver:
                     continue
                 existing_keys.add(skey)
             items.append(s)
+
+        if not items and allow_official_fallback:
+            # Align read-only listing with download/parts/extract: when neither community
+            # indexes nor the bundled snapshot cover a model, fall back to vendor OTA API.
+            try:
+                official_items = self._official_list_items_readonly(
+                    adapter_id=adapter_id,
+                    brand=brand,
+                    model_code=model_code,
+                    region=region,
+                )
+                if official_items:
+                    items.extend(official_items)
+                    notes.append("社区索引与内置快照均未收录该型号，已自动通过官方 OTA 接口直查到当前可用版本（只读，不下载）")
+                else:
+                    notes.append("社区索引与内置快照均未收录该型号，官方 OTA 接口本次也未返回可用版本")
+            except Exception as exc:
+                notes.append(f"社区索引与内置快照均未收录该型号；官方 OTA 接口直查未成功（{type(exc).__name__}）")
 
         # Sort all listed versions newest-first by numeric version tuple before recommending.
         items.sort(key=lambda x: version_sort_key(x.version_label), reverse=True)

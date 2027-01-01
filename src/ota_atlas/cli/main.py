@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import re
 import shutil
 import sys
 import time
@@ -31,12 +32,18 @@ from rich.table import Table
 from .. import __version__
 from ..adapters import build_default_registry
 from ..core.errors import DownloadError, InvalidQueryError, OtaError, UnsupportedCapabilityError
-from ..core.latest import LatestLookupError, LatestPackageResolver, LocatedPackage, VersionListItem, version_sort_key
+from ..core.latest import LatestPackageResolver, LocatedPackage, VersionListItem
 from ..core.link_input import normalize_link_input
 from ..core.models import Capability, DeviceQuery, OtaPackage, brand_label
 from ..core.naming import humanize_fallback_reason
 from ..core.runtime import Runtime, build_runtime
-from ..download.downloader import Downloader, filename_from_url
+from ..download.downloader import (
+    MAX_CHUNK_SIZE,
+    MIN_CHUNK_SIZE,
+    Downloader,
+    filename_from_url,
+    normalize_proxy_url,
+)
 from ..download.verify import verify_file
 from ..infra.clipboard import ClipboardError, read_clipboard_text, set_clipboard_text
 from ..infra.config import AppSettings, load_settings
@@ -1173,6 +1180,31 @@ def _extract_local_partitions(
         opened.close()
 
 
+def _parse_chunk_size(value: str | None) -> int | None:
+    """Parse --chunk-size accepting raw bytes or K/M/G suffixes (64 KiB..256 MiB)."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    m = re.fullmatch(r"(\d+)\s*([kmg](?:i?b)?|b)?", text, flags=re.IGNORECASE)
+    if not m:
+        raise ValueError(f"--chunk-size 格式无效：{value!r}（示例：8388608、4M、16M）")
+    num = int(m.group(1))
+    unit = (m.group(2) or "b").lower()
+    mult = 1
+    if unit.startswith("k"):
+        mult = 1024
+    elif unit.startswith("m"):
+        mult = 1024**2
+    elif unit.startswith("g"):
+        mult = 1024**3
+    size = num * mult
+    if size < MIN_CHUNK_SIZE or size > MAX_CHUNK_SIZE:
+        raise ValueError("--chunk-size 超出允许范围（64K ~ 256M，即 65536 ~ 268435456 字节）")
+    return size
+
+
 @app.command("download")
 def download_cmd(
     target: Optional[str] = typer.Argument(None, help="官方 OTA 动态链接或直链"),
@@ -1191,9 +1223,14 @@ def download_cmd(
     use_clipboard: bool = typer.Option(False, "--clipboard", "-c", help="从系统剪贴板读取官方链接作为下载目标（无需手动粘贴，与位置参数 TARGET、--device、--package-id 互斥）"),
     extract_after: Optional[str] = typer.Option(None, "--extract", help="整包下载完成后顺便从本地 zip 提取指定分区（逗号分隔，如 boot,init_boot；不额外消耗网络流量）"),
     output_dir: Optional[Path] = typer.Option(None, "--output-dir", "-o", help="下载目录（默认 config 中的 downloads）"),
-    md5: Optional[str] = typer.Option(None, "--md5", help="期望的整包 MD5（可选）"),
-    sha256: Optional[str] = typer.Option(None, "--sha256", help="期望的整包 SHA256（可选）"),
+    md5: Optional[str] = typer.Option(None, "--md5", help="期望的整包 MD5（可选，指定后必校验）"),
+    sha256: Optional[str] = typer.Option(None, "--sha256", help="期望的整包 SHA256（可选，指定后必校验）"),
     segments: Optional[int] = typer.Option(None, "--segments", help="并发分段数（默认取配置）"),
+    chunk_size: Optional[str] = typer.Option(None, "--chunk-size", help="分段大小（字节整数或 K/M/G 后缀，如 4M、16M；范围 64K~256M，默认取配置）"),
+    hash_output: bool = typer.Option(False, "--hash", help="强制计算并显示整包 MD5 与 SHA256（即使无期望哈希用于比对）"),
+    skip_verify: bool = typer.Option(False, "--skip-verify", help="跳过整包哈希校验（不能与显式 --md5/--sha256 同时使用）"),
+    no_proxy: bool = typer.Option(False, "--no-proxy", help="本次强制直连，忽略系统代理与环境变量代理（对 TUN 模式不保证生效）"),
+    proxy_url: Optional[str] = typer.Option(None, "--proxy", help="指定本次使用的代理地址（如 http://127.0.0.1:7890），与 --no-proxy 互斥"),
     probe_only: bool = typer.Option(False, "--probe", help="只解析并探测大小/断点续传支持，不下载"),
     original_name: bool = typer.Option(False, "--original-name", help="保留原始文件名（不使用“英文设备名+版本+地区”友好命名）"),
     mirror: Optional[list[str]] = typer.Option(None, "--mirror", help="备用镜像 URL（可多次指定；主链接失败时自动切换）"),
@@ -1224,6 +1261,20 @@ def download_cmd(
             raise typer.BadParameter("请提供 TARGET 链接，或使用 --package-id（二选一）")
         if device and (target or package_id):
             raise typer.BadParameter("--device 与位置参数链接、--package-id 互斥，请只提供一种来源")
+        if no_proxy and proxy_url is not None:
+            raise typer.BadParameter("--no-proxy 与 --proxy 不能同时使用")
+        if skip_verify and (md5 or sha256):
+            raise typer.BadParameter("--skip-verify 不能与显式指定的 --md5/--sha256 同时使用")
+        if segments is not None and not (1 <= segments <= 256):
+            raise typer.BadParameter("--segments 超出允许范围（1 ~ 256，家用宽带推荐 4 ~ 32）")
+        try:
+            chunk_bytes = _parse_chunk_size(chunk_size)
+        except ValueError as exc:
+            raise typer.BadParameter(str(exc)) from exc
+        try:
+            proxy_norm = normalize_proxy_url(proxy_url) if proxy_url is not None else None
+        except ValueError as exc:
+            raise typer.BadParameter(str(exc)) from exc
 
         rt = _runtime()
         downloader: Downloader | None = None
@@ -1253,6 +1304,7 @@ def download_cmd(
                         region=eff_region,
                         allow_index=not no_index,
                         limit=eff_limit,
+                        brand=b_label,
                     )
                     if eff_limit > 0:
                         items = items[:eff_limit]
@@ -1301,7 +1353,7 @@ def download_cmd(
                     for n in notes:
                         console.print(f"[dim]{escape(n)}[/dim]")
                     if not items:
-                        console.print("[yellow]未在实时索引或内置快照中找到该机型收录的版本记录。[/yellow]")
+                        console.print("[yellow]未在实时索引、内置快照或官方接口中找到该机型收录的版本记录。[/yellow]")
                         return
                     console.print(f"[dim]共列出 {len(items)} 个收录版本" + ("（已按 --limit 0 全部列出）" if version_limit == 0 else "（可用 -n 0 全部列出）") + "[/dim]")
                     table = Table(box=box.SIMPLE_HEAVY, header_style="bold cyan")
@@ -1382,7 +1434,8 @@ def download_cmd(
                 target = _clean_cli_link(target, json_output=json_output)
                 resolved_result = rt.resolver.resolve_text(target)
                 resolved = resolved_result.resolved
-                expected_md5 = md5
+                # Keep official MD5 found during --device resolution so download.verify can auto-verify.
+                expected_md5 = md5 or (located.md5 if located is not None else None)
                 expected_sha256 = sha256
                 mirror_list = list(mirror or [])
 
@@ -1407,6 +1460,19 @@ def download_cmd(
                     )
 
             downloader = Downloader(rt.settings)
+            configure_net = getattr(downloader, "configure_proxy", None)
+            if callable(configure_net):
+                configure_net(trust_env=not no_proxy, proxy=proxy_norm, max_workers=segments)
+            describe_net = getattr(downloader, "describe_proxy_path", None)
+
+            def net_label() -> str:
+                if callable(describe_net):
+                    try:
+                        return str(describe_net(url=resolved.url))
+                    except Exception:
+                        return "默认网络路径"
+                return "跟随系统代理（默认）"
+
             if probe_only:
                 info = downloader.probe(url=resolved.url, headers=resolved.required_headers, re_resolve=re_resolve)
                 if json_output:
@@ -1423,29 +1489,50 @@ def download_cmd(
                 table.add_row("文件大小", _fmt_size(info["total_size"]))
                 table.add_row("支持 Range", "是" if info["accept_ranges"] else "否")
                 table.add_row("ETag", escape(str(info["etag"] or "-")))
+                table.add_row("网络路径", escape(net_label()))
                 console.print(table)
                 return
+
+            # Checksum policy: explicit --md5/--sha256 always verified > package-provided hash
+            # (when config download.verify is true) > no expected hash (skipped unless --hash).
+            user_explicit_hash = bool(md5 or sha256)
+            settings_verify = bool(getattr(getattr(getattr(rt, "settings", None), "download", None), "verify", True))
+            final_md5 = expected_md5
+            final_sha256 = expected_sha256
+            if skip_verify or (not user_explicit_hash and not settings_verify):
+                final_md5 = None
+                final_sha256 = None
+            compute_hash_flag = bool(hash_output)
+            skipped_by_flag = bool(skip_verify)
 
             if not json_output:
                 console.print(f"[bold]下载[/bold] {escape(filename or '-')}")
                 console.print(f"[dim]直链主机：{escape(url_for_log(resolved.url))}[/dim]")
+                console.print(f"[dim]网络路径：{escape(net_label())}[/dim]")
                 if resolved.expires_at:
                     console.print(f"[dim]直链过期：{_fmt_dt(resolved.expires_at)}（剩余 {resolved.ttl_seconds} 秒）[/dim]")
+                if compute_hash_flag and not (final_md5 or final_sha256):
+                    console.print("[dim]已开启 --hash：下载完成后将计算并展示整包 MD5 与 SHA256（无期望值时不做比对）。[/dim]")
 
             progress_cb = None
+            verify_progress_cb = None
+            status_cb = None
             progress: Progress | None = None
             task_id = None
+            verify_state = {"announced": False, "last_cb": 0.0}
             if not json_output:
                 progress = Progress(
                     SpinnerColumn(),
                     TextColumn("[bold blue]{task.description}"),
-                    BarColumn(bar_width=36),
+                    BarColumn(bar_width=16),
                     DownloadColumn(),
                     TransferSpeedColumn(),
                     TimeRemainingColumn(),
                     console=console,
                 )
-                task_id = progress.add_task(escape(filename or "download"), total=resolved.size_bytes or None)
+                raw_label = filename or "download"
+                short_label = raw_label if len(raw_label) <= 26 else raw_label[:25] + "…"
+                task_id = progress.add_task(escape(short_label), total=resolved.size_bytes or None)
                 progress.start()
 
                 def progress_cb(done: int, total: int, speed: float) -> None:  # type: ignore[misc]
@@ -1453,18 +1540,41 @@ def download_cmd(
                         return
                     progress.update(task_id, completed=done, total=total or None)
 
+                def status_cb(msg: str) -> None:  # type: ignore[misc]
+                    if not json_output:
+                        console.print(f"[yellow]{escape(msg)}[/yellow]")
+
+                def verify_progress_cb(hashed: int, v_total: int) -> None:  # type: ignore[misc]
+                    if progress is None or task_id is None:
+                        return
+                    now = time.monotonic()
+                    if not verify_state["announced"]:
+                        verify_state["announced"] = True
+                        verify_state["last_cb"] = now
+                        progress.update(task_id, description="校验哈希", completed=hashed, total=v_total or None)
+                        console.print(f"[dim]下载完成，正在本地计算/校验哈希（{escape(_fmt_size(v_total))}）…[/dim]")
+                        return
+                    if now - verify_state["last_cb"] < 0.2 and (not v_total or hashed < v_total):
+                        return
+                    verify_state["last_cb"] = now
+                    progress.update(task_id, description="校验哈希", completed=hashed, total=v_total or None)
+
             try:
                 result = downloader.download(
                     url=resolved.url,
                     mirror_urls=mirror_list,
-                    expected_md5=expected_md5,
-                    expected_sha256=expected_sha256,
+                    expected_md5=final_md5,
+                    expected_sha256=final_sha256,
                     headers=resolved.required_headers,
                     dest_dir=output_dir or rt.settings.downloads_path,
                     re_resolve=re_resolve,
                     progress=progress_cb,
                     segments=segments,
+                    chunk_size=chunk_bytes,
                     naming_plan=plan,
+                    compute_hash=compute_hash_flag,
+                    verify_progress=verify_progress_cb,
+                    status_cb=status_cb,
                 )
             finally:
                 if progress is not None:
@@ -1543,8 +1653,14 @@ def download_cmd(
                 table.add_row("校验", "[green]通过[/green]")
             elif result.verified is False:
                 table.add_row("校验", "[red]失败[/red]")
+            elif skipped_by_flag and compute_hash_flag:
+                table.add_row("校验", "[yellow]已按 --skip-verify 跳过哈希比对（--hash 仅计算展示）[/yellow]")
+            elif skipped_by_flag:
+                table.add_row("校验", "[yellow]已按 --skip-verify 跳过哈希校验[/yellow]")
+            elif compute_hash_flag:
+                table.add_row("校验", "已计算哈希（未提供期望值比对）")
             else:
-                table.add_row("校验", "[yellow]未提供官方哈希，仅完成下载与大小检查[/yellow]")
+                table.add_row("校验", "[yellow]未提供官方哈希，未执行整包哈希计算（可加 --hash 计算）[/yellow]")
             table.add_row("续传", "是" if result.resumed else "否")
             table.add_row("耗时", f"{result.elapsed_seconds:.1f} 秒")
             console.print(table)
@@ -1699,13 +1815,44 @@ def _env_row(name: str) -> dict[str, Any]:
 
 @app.command("doctor")
 def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 输出")) -> None:
-    """环境自检：Python 虚拟环境、缓存环境变量、运行目录与磁盘空间、适配器状态（只读）。"""
+    """环境自检：运行模式、内置数据完整性、缓存环境变量、运行目录与磁盘空间、适配器状态（只读）。"""
+    from ..core.catalog import CatalogService
+    from ..infra.config import default_data_dir, is_frozen
+
     settings: AppSettings = load_settings()
+    frozen = is_frozen()
     env_rows = [_env_row(name) for name in ("TEMP", "TMP", "PIP_CACHE_DIR", "UV_CACHE_DIR")]
     try:
         free = shutil.disk_usage(settings.root).free
     except OSError:
         free = None
+
+    # Read-only bundled dataset health check (pure file reads; never opens SQLite).
+    data_dir = default_data_dir()
+    catalog_entries = CatalogService().entries
+    snapshot_generated_at: str | None = None
+    snapshot_models = 0
+    snapshot_ok = False
+    snap_path = data_dir / "latest_snapshot.json"
+    try:
+        if snap_path.is_file():
+            snap_raw = json.loads(snap_path.read_text(encoding="utf-8"))
+            if isinstance(snap_raw, dict):
+                snapshot_generated_at = str(snap_raw.get("generated_at") or "")[:10] or None
+                snapshot_models = len(snap_raw.get("oplus") or {}) + len(snap_raw.get("xiaomi") or {})
+                snapshot_ok = isinstance(snap_raw.get("oplus") or {}, dict) and isinstance(snap_raw.get("xiaomi") or {}, dict)
+    except (OSError, ValueError):
+        snapshot_ok = False
+    data_health = {
+        "data_dir": str(data_dir),
+        "catalog_count": len(catalog_entries),
+        "catalog_ok": len(catalog_entries) > 0,
+        "snapshot_path": str(snap_path),
+        "snapshot_generated_at": snapshot_generated_at,
+        "snapshot_models": snapshot_models,
+        "snapshot_ok": snapshot_ok,
+    }
+
     report: dict[str, Any] = {
         "version": __version__,
         "python": {
@@ -1714,6 +1861,7 @@ def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 
             "prefix": sys.prefix,
             "base_prefix": sys.base_prefix,
             "in_venv": sys.prefix != sys.base_prefix,
+            "frozen": frozen,
         },
         "env": env_rows,
         "paths": {
@@ -1728,6 +1876,7 @@ def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 
             "db_exists": settings.db_path.exists(),
             "free_bytes": free,
         },
+        "bundled_data": data_health,
         "adapters": [
             {
                 "adapter_id": adapter.adapter_id,
@@ -1746,7 +1895,19 @@ def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 
     table.add_column("结果", overflow="fold")
     table.add_row("版本", escape(report["version"]))
     table.add_row("Python", escape(f"{report['python']['version']} · {report['python']['executable']}"))
-    table.add_row("虚拟环境", ("[green]已启用[/green] " if report["python"]["in_venv"] else "[red]未启用[/red] ") + escape(report["python"]["prefix"]))
+    if frozen:
+        table.add_row("运行模式", "[green]免安装版（内置 Python 运行时，无需虚拟环境）[/green]")
+    else:
+        table.add_row("虚拟环境", ("[green]已启用[/green] " if report["python"]["in_venv"] else "[red]未启用[/red] ") + escape(report["python"]["prefix"]))
+    if data_health["catalog_ok"]:
+        table.add_row("内置机型目录", f"[green]正常[/green] {data_health['catalog_count']} 个机型条目 · {escape(data_health['data_dir'])}")
+    else:
+        table.add_row("内置机型目录", f"[red]未加载到机型数据[/red] · {escape(data_health['data_dir'])}")
+    if data_health["snapshot_ok"]:
+        snap_date = data_health["snapshot_generated_at"] or "未知日期"
+        table.add_row("内置官方快照", f"[green]正常[/green] 生成日期 {escape(snap_date)} · 收录 {data_health['snapshot_models']} 个型号")
+    else:
+        table.add_row("内置官方快照", f"[red]快照文件缺失或损坏[/red] · {escape(data_health['snapshot_path'])}")
     for row in env_rows:
         status = "[green]已设置[/green]" if row["set"] else "[dim]未设置（可选）[/dim]"
         table.add_row(row["name"], f"{escape(row['value'] or '(默认)')} · {status}")
@@ -1757,6 +1918,8 @@ def doctor_cmd(json_output: bool = typer.Option(False, "--json", help="以 JSON 
     if free is not None:
         table.add_row("运行目录磁盘可用空间", _fmt_size(free))
     console.print(table)
+    if not (data_health["catalog_ok"] and data_health["snapshot_ok"]):
+        console.print("[yellow]提示：内置只读数据不完整，请确认 data/ 目录随软件完整分发，或通过 OTA_ATLAS_HOME/data 指定有效数据目录。[/yellow]")
     console.print("[dim]doctor 为只读检查，不会修改系统环境变量。[/dim]")
 
 

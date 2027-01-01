@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "OtaAtlas"
-version = "0.1.1"
+version = "0.1.2"
 description = "OtaAtlas: multi-brand Android official OTA full-package query, downloadCheck direct-link resolver and verified downloader"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -37,7 +37,7 @@ class Runtime:
 def build_runtime(settings: AppSettings | None = None) -> Runtime:
     settings = settings or load_settings()
     settings.ensure_dirs()
-    store = Store(settings.db_path)
+    store = Store(settings.db_path, history_retention_days=settings.cache.history_retention_days)
     http = HttpTransport(settings)
     registry = build_default_registry()
     catalog = CatalogService()
